@@ -17,30 +17,32 @@
     "noteStrumline": {
       "assetPath": "gameplay/notestyles/funkin/note-strumline",
       "scale": 0.7,
-      "offsets": [0, 0],
+      "renderType": "animateatlas",
+      "offsets": [-6, -14],
       "data": {
-        "leftStatic": { "prefix": "staticLeft0" },
-        "leftPress": { "prefix": "pressLeft0" },
-        "leftConfirm": { "prefix": "confirmLeft0" },
-        "leftConfirmHold": { "prefix": "confirmLeft0" },
-        "downStatic": { "prefix": "staticDown0" },
-        "downPress": { "prefix": "pressDown0" },
-        "downConfirm": { "prefix": "confirmDown0" },
-        "downConfirmHold": { "prefix": "confirmDown0" },
-        "upStatic": { "prefix": "staticUp0" },
-        "upPress": { "prefix": "pressUp0" },
-        "upConfirm": { "prefix": "confirmUp0" },
-        "upConfirmHold": { "prefix": "confirmUp0" },
-        "rightStatic": { "prefix": "staticRight0" },
-        "rightPress": { "prefix": "pressRight0" },
-        "rightConfirm": { "prefix": "confirmRight0" },
-        "rightConfirmHold": { "prefix": "confirmRight0" }
+        "leftStatic": { "prefix": "Left Static" },
+        "leftPress": { "prefix": "Left Pressed" },
+        "leftConfirm": { "prefix": "Left Confirm" },
+        "leftConfirmHold": { "prefix": "Left Confirm Hold" },
+        "downStatic": { "prefix": "Down Static" },
+        "downPress": { "prefix": "Down Pressed" },
+        "downConfirm": { "prefix": "Down Confirm" },
+        "downConfirmHold": { "prefix": "Down Confirm Hold" },
+        "upStatic": { "prefix": "Up Static" },
+        "upPress": { "prefix": "Up Pressed" },
+        "upConfirm": { "prefix": "Up Confirm" },
+        "upConfirmHold": { "prefix": "Up Confirm Hold" },
+        "rightStatic": { "prefix": "Right Static" },
+        "rightPress": { "prefix": "Right Pressed" },
+        "rightConfirm": { "prefix": "Right Confirm" },
+        "rightConfirmHold": { "prefix": "Right Confirm Hold" }
       }
     },
     "holdNote": {
       "assetPath": "gameplay/notestyles/funkin/note-holds",
       "scale": 0.7,
-      "data": {}
+      "data": {},
+      "offsets": [0, 0]
     },
     "noteSplash": {
       "assetPath": "gameplay/notestyles/funkin/note-splashes",
@@ -68,7 +70,6 @@
     },
     "holdNoteCover": {
       "assetPath": "",
-      "offsets": [0, 0],
       "data": {
         "enabled": true,
         "left": {
