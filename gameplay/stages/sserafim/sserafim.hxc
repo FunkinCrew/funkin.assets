@@ -722,7 +722,7 @@ class SserafimStage extends Stage
     #end
 
     @:privateAccess
-    if ((PlayState.instance.controls.CUTSCENE_ADVANCE || isMobilePauseButtonPressed) && !cutsceneSkipped)
+    if ((PlayState.instance.controls.CUTSCENE_NEXT || isMobilePauseButtonPressed) && !cutsceneSkipped)
     {
       if (!canSkipCutscene)
       {
@@ -743,7 +743,7 @@ class SserafimStage extends Stage
       }
     }
     @:privateAccess
-    if ((PlayState.instance.controls.CUTSCENE_ADVANCE || isMobilePauseButtonPressed) && !cutsceneSkipped && canSkipCutscene)
+    if ((PlayState.instance.controls.CUTSCENE_NEXT || isMobilePauseButtonPressed) && !cutsceneSkipped && canSkipCutscene)
     {
       skipCutscene();
       trace('skipped');
@@ -943,7 +943,7 @@ class SserafimStage extends Stage
       936 * FullScreenScaleMode.wideScale.x,
       618 * FullScreenScaleMode.wideScale.y,
       0,
-      'Skip [ ' + PlayState.instance.controls.getDialogueNameFromToken("CUTSCENE_ADVANCE", true) + ' ]',
+      'Skip [ ' + PlayState.instance.controls.getDialogueNameFromToken("CUTSCENE_NEXT", true) + ' ]',
       20
     );
 
