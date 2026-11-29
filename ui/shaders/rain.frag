@@ -1,4 +1,6 @@
 #pragma header
+#define RUNTIME_POST_EFFECT_SHADER
+
 // TODO: shouldn't this be isolated?
 //
 // Description : Array and textureless GLSL 2D/3D/4D simplex

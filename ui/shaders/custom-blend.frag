@@ -1,4 +1,5 @@
 #pragma header
+#define RUNTIME_POST_EFFECT_SHADER
 
 uniform sampler2D sourceSwag;
 uniform sampler2D backgroundSwag;
