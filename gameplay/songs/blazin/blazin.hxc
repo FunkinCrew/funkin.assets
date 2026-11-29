@@ -76,6 +76,8 @@ class BlazinSong extends Song
       {
         arrow.visible = false;
       }
+
+      PlayState.instance.opponentStrumline.background.visible = false;
     }
   }
 

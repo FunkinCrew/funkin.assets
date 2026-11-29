@@ -258,6 +258,8 @@ class SserafimStage extends Stage
       {
         arrow.visible = false;
       }
+
+      PlayState.instance.opponentStrumline.background.visible = false;
     }
   }
 
