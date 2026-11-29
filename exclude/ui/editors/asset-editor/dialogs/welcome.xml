@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<dialog width="640" height="420" title="Asset Editor">
+	<hbox width="100%" height="100%">
+		<vbox width="35%" height="100%">
+			<card width="100%" height="50%" text="Create New">
+				<vbox width="100%" style="spacing: 6px;">
+					<link id="welcomeNewCharacter" width="100%" text="New Character" tooltip="Make a character from a texture atlas or spritesheet." />
+					<link id="welcomeNewStage" width="100%" text="New Stage" tooltip="Make an empty stage to build on." />
+					<spacer height="12" />
+					<link id="welcomeStartEmpty" width="100%" text="Start Empty" tooltip="Start with a blank workspace." />
+				</vbox>
+			</card>
+			<card width="100%" height="50%" text="Open From File">
+				<vbox width="100%" style="spacing: 6px;">
+					<link id="welcomeOpenCharacter" width="100%" text="Open Character..." tooltip="Open a .fnfchar, or a character JSON saved from the editor with its textures beside it." />
+					<link id="welcomeOpenStage" width="100%" text="Open Stage..." tooltip="Open a .fnfs or a stage JSON. Textures inside or beside it are used, or the game's if they aren't there." />
+				</vbox>
+			</card>
+		</vbox>
+		<vbox width="65%" height="100%">
+			<card width="100%" height="32%" text="Drop File">
+				<box width="100%" id="welcomeDropBox" height="100%" styleName="upload-bg" style="border: 2px dotted #DDDDDD; padding: 5px;">
+					<label width="100%" verticalAlign="center" horizontalAlign="center" textAlign="center" text="Drag and drop a character/stage file here, or click to browse." />
+				</box>
+			</card>
+			<card width="100%" height="68%" text="Load Stage">
+				<vbox width="100%" height="100%" style="spacing: 4px;">
+					<textfield id="welcomeStageSearch" width="100%" placeholder="Search stages" />
+					<scrollview width="100%" height="100%" contentWidth="100%">
+						<vbox id="welcomeStageList" width="100%" style="spacing: 2px; padding-right: 16px;" />
+					</scrollview>
+				</vbox>
+			</card>
+		</vbox>
+	</hbox>
+</dialog>
