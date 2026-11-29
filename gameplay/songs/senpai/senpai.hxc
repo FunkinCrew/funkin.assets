@@ -11,6 +11,8 @@ import flixel.util.FlxTimer;
 import funkin.data.dialogue.ConversationRegistry;
 import funkin.effects.RetroCameraFade;
 import funkin.assets.Assets.AssetType;
+import funkin.play.cutscene.CutsceneQueue;
+import funkin.play.cutscene.CutsceneType;
 
 class SenpaiSong extends Song
 {
@@ -107,7 +109,11 @@ class SenpaiSong extends Song
   function startDialogue()
   {
     PlayState.instance.disableKeys = false;
-    PlayState.instance.startConversation('senpai');
+    //PlayState.instance.startConversation('senpai');
+
+    var queue:CutsceneQueue = new CutsceneQueue('Fuck you little shit');
+    queue.queueCutscene('senpai', CutsceneType.CONVERSATION);
+    queue.startQueue();
   }
 
   /**
