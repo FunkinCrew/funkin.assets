@@ -61,17 +61,23 @@ class TwoHOTSong extends Song
         results.push(NewPaths.sound('gameplay/songs/2hot/sounds/darnell-lighter'));
         results.push(NewPaths.sound('gameplay/songs/2hot/sounds/kick-can-forward'));
         results.push(NewPaths.sound('gameplay/songs/2hot/sounds/kick-can-up'));
+
       case 'JSON':
         results = results.concat(NewPaths.animateAtlas('gameplay/songs/2hot/spraycan').json());
+
       case 'IMAGE':
         results = results.concat(NewPaths.animateAtlas('gameplay/songs/2hot/spraycan').image());
         results.push(NewPaths.image('gameplay/songs/2hot/graphics/spraycan-explosion-ez'));
         results.push(NewPaths.image('gameplay/songs/2hot/graphics/spraycan-explosion'));
         results.push(NewPaths.image('gameplay/characters/pico-playable/pico-casing'));
+
       case 'XML':
         results.push(NewPaths.xml('gameplay/songs/2hot/graphics/spraycan-explosion-ez'));
         results.push(NewPaths.xml('gameplay/songs/2hot/graphics/spraycan-explosion'));
         results.push(NewPaths.xml('gameplay/characters/pico-playable/pico-casing'));
+
+      case "VIDEO":
+        results.push(NewPaths.video('gameplay/songs/2hot/cutscene'));
     }
 
     return results;

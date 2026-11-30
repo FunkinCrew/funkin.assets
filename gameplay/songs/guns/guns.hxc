@@ -16,16 +16,15 @@ class GunsSong extends Song
     hasPlayedCutscene = false;
   }
 
-  function queryAssets(type:AssetType):Array<AssetPath>
+  public static function queryAssets(type:funkin.assets.Assets.AssetType, entryId:String, ?params:SongEntryParams):Array<AssetPath>
   {
-    var results = super.queryAssets(type);
+    var results:Array<AssetPath> = Song.queryAssets(type, entryId, params);
 
     switch (type)
     {
+      // Nothing more lul!
       case "VIDEO":
-        results = results.concat([NewPaths.video('gameplay/songs/guns/cutscene', 'mkv')]);
-      default:
-        // nothing
+        results.push(NewPaths.video('gameplay/songs/guns/cutscene', 'mkv'));
     }
 
     return results;
