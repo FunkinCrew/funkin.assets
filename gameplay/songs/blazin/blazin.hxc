@@ -21,6 +21,20 @@ class BlazinSong extends Song
     this.hasPlayedCutscene = false;
   }
 
+  public static function queryAssets(type:funkin.assets.Assets.AssetType, entryId:String, ?params:SongEntryParams):Array<AssetPath>
+  {
+    var results:Array<AssetPath> = Song.queryAssets(type, entryId, params);
+
+    switch (type)
+    {
+      // Nothing more lul!
+      case "VIDEO":
+        results.push(NewPaths.video('gameplay/songs/blazin/cutscene'));
+    }
+
+    return results;
+  }
+
   override function onCreate(event:ScriptEvent):Void
   {
     super.onCreate(event);

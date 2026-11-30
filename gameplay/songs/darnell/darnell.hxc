@@ -44,18 +44,26 @@ class DarnellSong extends Song
         results.push(NewPaths.sound('gameplay/songs/darnell/cutscene/darnell-laugh'));
         results.push(NewPaths.sound('gameplay/songs/darnell/cutscene/nene-laugh'));
         results.push(NewPaths.music("gameplay/songs/darnell/cutscene/darnell-can-cutscene").audio());
+
       case "JSON":
         results.push(NewPaths.music("gameplay/songs/darnell/cutscene/darnell-can-cutscene").metadata());
         results = results.concat(NewPaths.animateAtlas('gameplay/songs/2hot/spraycan').json());
+
       case "IMAGE":
         results.push(NewPaths.image('gameplay/songs/darnell/cutscene/cutscene-can'));
         results.push(NewPaths.image('gameplay/characters/pico-playable/pico-casing'));
         results.push(NewPaths.image('gameplay/songs/2hot/graphics/spraycan-explosion'));
         results = results.concat(NewPaths.animateAtlas('gameplay/songs/2hot/spraycan').image());
+
       case "XML":
         results.push(NewPaths.xml('gameplay/songs/2hot/graphics/spraycan-explosion'));
         results.push(NewPaths.xml('gameplay/songs/darnell/cutscene/cutscene-can'));
         results.push(NewPaths.xml('gameplay/characters/pico-playable/pico-casing'));
+
+      case "VIDEO":
+        if (Constants.CENSOR_EXPLETIVES) results.push(NewPaths.video('gameplay/songs/darnell/story/cutscene-censored'));
+        else
+          results.push(NewPaths.video('gameplay/songs/darnell/story/cutscene'));
     }
 
     return results;
