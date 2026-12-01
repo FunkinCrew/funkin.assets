@@ -28,6 +28,16 @@ class ThornsSong extends Song
 
     results = results.concat(ConversationRegistry.instance.queryAssets(type, 'thorns'));
 
+    switch (type)
+    {
+      case "IMAGE":
+        results.push(NewPaths.image('gameplay/songs/thorns/default/cutscene/senpai-fucking-dies'));
+      case "XML":
+        results.push(NewPaths.xml('gameplay/songs/thorns/default/cutscene/senpai-fucking-dies'));
+      case "SOUND":
+        results.push(NewPaths.sound('gameplay/songs/thorns/default/cutscene/senpai-fucking-dies'));
+    }
+
     return results;
   }
 

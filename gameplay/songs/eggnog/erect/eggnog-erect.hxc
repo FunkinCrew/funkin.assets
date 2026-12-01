@@ -143,7 +143,7 @@ class EggnogErectSong extends Song
     santaSound.volume = 1;
     santaSound.play(false);
 
-    if (Preferences.subtitles) PlayState.instance.subtitles.assignSubtitles('gameplay/songs/eggnog/subtitles/erect/santa-emotions', santaSound);
+    if (Preferences.subtitles) PlayState.instance.subtitles.assignSubtitles('gameplay/songs/eggnog/erect/subtitles/santa-emotions', santaSound);
 
     shootSound = FunkinSound.loadSound(NewPaths.sound('gameplay/stages/mallXmasErect/cutscene/parents-shoot'), {volume: 1});
     shootSound.volume = 1;
