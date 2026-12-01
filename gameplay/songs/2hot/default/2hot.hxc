@@ -213,7 +213,7 @@ class TwoHOTSong extends Song
 
   function startVideo():Void
   {
-    VideoCutscene.play(NewPaths.video('gameplay/songs/2hot/cutscene'), CutsceneType.ENDING);
+    VideoCutscene.play(NewPaths.video('gameplay/songs/2hot/default/cutscene'), CutsceneType.ENDING);
   }
 
   function removeCans():Void

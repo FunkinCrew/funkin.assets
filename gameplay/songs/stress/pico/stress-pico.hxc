@@ -245,7 +245,7 @@ class StressPicoMixSong extends Song
       PlayState.instance.subtitles.offsets = [0, 42];
       PlayState.instance.subtitles.alignment = 'bottom';
       PlayState.instance.subtitles.assignSubtitles(
-        'gameplay/songs/stress/subtitles/end-cutscene-pico',
+        'gameplay/songs/stress/pico/subtitles/end-cutscene-pico',
         PlayState.instance.currentStage.getDad().picoEndingSound
       );
     }
