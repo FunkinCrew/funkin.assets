@@ -83,6 +83,9 @@
                     <button allowFocus="false" id="buttonPreviewToSelection" text="To selection" width="100%" tooltip="Set the preview start and length to the stretch selected with Tab." />
                 </grid>
             </frame>
+            <frame text="Alt Instrumentals" width="100%" id="frameAltInstrumentals">
+                <vbox id="altInstrumentalRows" width="100%" style="spacing: 1px;" />
+            </frame>
         </vbox>
     </scrollview>
 </collapsible-dialog>
