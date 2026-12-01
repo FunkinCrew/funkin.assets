@@ -61,6 +61,8 @@
       <menu-item id="menuBarItemNoteSnapDecrease" text="Decrease Note Snap Precision" shortcutText="Left Arrow" />
       <menu-item id="menuBarItemNoteSnapIncrease" text="Increase Note Snap Precision" shortcutText="Right Arrow" />
     </menu>
+    <menu-separator />
+    <menu-item id="menubarItemAcceptAllComments" text="Accept all Comments" tooltip="Accept all suggested changes in this difficulty." disabled="true" />
   </menu>
   <menu text="View">
     <menu-item id="menubarItemCommandPalette" text="Open Command Palette" shortcutText="Ctrl+P" />
