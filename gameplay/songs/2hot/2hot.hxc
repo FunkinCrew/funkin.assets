@@ -15,6 +15,8 @@ import funkin.play.stage.StageProp;
 import funkin.save.Save;
 import funkin.ui.FullScreenScaleMode;
 import funkin.memory.FunkinMemory;
+import funkin.play.cutscene.CutsceneType;
+
 //
 // ~Imports for the new Paths system.~
 // Temporary import aliases until we decide to remove backwards compatibility for mods.
