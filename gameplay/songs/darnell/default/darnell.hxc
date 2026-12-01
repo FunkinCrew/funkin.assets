@@ -40,23 +40,22 @@ class DarnellSong extends Song
         results.push(NewPaths.sound('gameplay/songs/2hot/sounds/darnell-lighter'));
         results.push(NewPaths.sound('gameplay/songs/2hot/sounds/kick-can-forward'));
         results.push(NewPaths.sound('gameplay/songs/2hot/sounds/kick-can-up'));
-        results.push(NewPaths.sound('gameplay/songs/darnell/cutscene/darnell-laugh'));
-        results.push(NewPaths.sound('gameplay/songs/darnell/cutscene/nene-laugh'));
-        results.push(NewPaths.music("gameplay/songs/darnell/cutscene/darnell-can-cutscene").audio());
-
+        results.push(NewPaths.sound('gameplay/songs/darnell/default/cutscene/darnell-laugh'));
+        results.push(NewPaths.sound('gameplay/songs/darnell/default/cutscene/nene-laugh'));
+        results.push(NewPaths.music("gameplay/songs/darnell/default/cutscene/darnell-can-cutscene").audio());
       case "JSON":
-        results.push(NewPaths.music("gameplay/songs/darnell/cutscene/darnell-can-cutscene").metadata());
+        results.push(NewPaths.music("gameplay/songs/darnell/default/cutscene/darnell-can-cutscene").metadata());
         results = results.concat(NewPaths.animateAtlas('gameplay/songs/2hot/spraycan').json());
 
       case "IMAGE":
-        results.push(NewPaths.image('gameplay/songs/darnell/cutscene/cutscene-can'));
+        results.push(NewPaths.image('gameplay/songs/darnell/default/cutscene/cutscene-can'));
         results.push(NewPaths.image('gameplay/characters/pico-playable/pico-casing'));
         results.push(NewPaths.image('gameplay/songs/2hot/graphics/spraycan-explosion'));
         results = results.concat(NewPaths.animateAtlas('gameplay/songs/2hot/spraycan').image());
 
       case "XML":
         results.push(NewPaths.xml('gameplay/songs/2hot/graphics/spraycan-explosion'));
-        results.push(NewPaths.xml('gameplay/songs/darnell/cutscene/cutscene-can'));
+        results.push(NewPaths.xml('gameplay/songs/darnell/default/cutscene/cutscene-can'));
         results.push(NewPaths.xml('gameplay/characters/pico-playable/pico-casing'));
 
       case "VIDEO":
@@ -167,13 +166,13 @@ class DarnellSong extends Song
 
     var cutsceneDelay:Float = 2;
 
-    cutsceneMusic = FunkinSound.loadSound(NewPaths.music("gameplay/songs/darnell/cutscene/darnell-can-cutscene").audio(), {autoPlay: true});
+    cutsceneMusic = FunkinSound.loadSound(NewPaths.music("gameplay/songs/darnell/default/cutscene/darnell-can-cutscene").audio(), {autoPlay: true});
     cutsceneMusic.volume = 1;
 
     cutsceneConductor = new Conductor();
 
     var songMusicData:Null<SongMusicData> = SongRegistry.instance.parseMusicData(
-      NewPaths.music("gameplay/songs/darnell/cutscene/darnell-can-cutscene").metadata()
+      NewPaths.music("gameplay/songs/darnell/default/cutscene/darnell-can-cutscene").metadata()
     );
     if (songMusicData != null)
     {
@@ -182,7 +181,7 @@ class DarnellSong extends Song
 
     cutsceneConductor.onBeatHit.add(onCutsceneBeatHit);
 
-    var cutsceneCan:FunkinSprite = new FunkinSprite(darnellPos[0], darnellPos[1]).loadSparrow('gameplay/songs/darnell/cutscene/cutscene-can');
+    var cutsceneCan:FunkinSprite = new FunkinSprite(darnellPos[0], darnellPos[1]).loadSparrow('gameplay/songs/darnell/default/cutscene/cutscene-can');
     cutsceneCan.animation.addByPrefix('forward', "can kick quick0", 24, false);
     cutsceneCan.animation.addByPrefix('up', "can kicked up0", 24, false);
     PlayState.instance.currentStage.add(cutsceneCan);
@@ -287,14 +286,14 @@ class DarnellSong extends Song
     new FlxTimer().start(cutsceneDelay + 5.9, function(tmr)
     {
       PlayState.instance.currentStage.getDad().playAnimation('laughCutscene', true);
-      FunkinSound.playSoundOnce(NewPaths.sound('gameplay/songs/darnell/cutscene/darnell-laugh'), {volume: 0.6});
+      FunkinSound.playSoundOnce(NewPaths.sound('gameplay/songs/darnell/default/cutscene/darnell-laugh'), {volume: 0.6});
     });
 
     // nene spits and laughs
     new FlxTimer().start(cutsceneDelay + 6.2, function(tmr)
     {
       PlayState.instance.currentStage.getGirlfriend().playAnimation('laughCutscene', true);
-      FunkinSound.playSoundOnce(NewPaths.sound('gameplay/songs/darnell/cutscene/nene-laugh'), {volume: 0.6});
+      FunkinSound.playSoundOnce(NewPaths.sound('gameplay/songs/darnell/default/cutscene/nene-laugh'), {volume: 0.6});
     });
 
     // camera returns to normal, cutscene flags set and countdown starts.
@@ -363,7 +362,7 @@ class DarnellSong extends Song
 
   function startVideo()
   {
-    var videoPath = 'gameplay/songs/darnell/story/cutscene';
+    var videoPath = 'gameplay/songs/darnell/default/story/cutscene';
     if (Constants.CENSOR_EXPLETIVES)
     {
       videoPath += '-censored';

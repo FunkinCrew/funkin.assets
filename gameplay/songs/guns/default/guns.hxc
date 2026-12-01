@@ -24,7 +24,9 @@ class GunsSong extends Song
     {
       // Nothing more lul!
       case "VIDEO":
-        results.push(NewPaths.video('gameplay/songs/guns/cutscene', 'mkv'));
+        results.push(NewPaths.video('gameplay/songs/guns/default/cutscene', 'mkv'));
+      default:
+        // nothing
     }
 
     return results;
@@ -64,7 +66,7 @@ class GunsSong extends Song
 
   function startVideo()
   {
-    VideoCutscene.play(NewPaths.video('gameplay/songs/guns/cutscene', 'mkv'));
+    VideoCutscene.play(NewPaths.video('gameplay/songs/guns/default/cutscene', 'mkv'));
   }
 
   /**
