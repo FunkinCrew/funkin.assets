@@ -2,6 +2,106 @@
   background-color: $solid-background-color;
   padding: 8px;
 }
+.playbarMixer {
+  padding: 0px;
+}
+.playbarMixerStrip {
+  background-color: $tertiary-background-color;
+  border: 1px solid $normal-border-color;
+  border-radius: 3px;
+  padding-left: 4px;
+  padding-right: 4px;
+  padding-top: 0px;
+  padding-bottom: 0px;
+  spacing: 3px;
+}
+.playbarMixerStripFocused {
+  background-color: $tertiary-background-color;
+  border: 1px solid $accent-color;
+  border-radius: 3px;
+  padding-left: 4px;
+  padding-right: 4px;
+  padding-top: 0px;
+  padding-bottom: 0px;
+  spacing: 3px;
+}
+.playbarMixerStep {
+  background-color: $solid-background-color;
+  border: 1px solid $normal-border-color;
+  border-radius: 2px;
+  padding: 0px;
+}
+.playbarMixerStepHover {
+  background-color: $solid-background-color-hover;
+  border: 1px solid $accent-color;
+  border-radius: 2px;
+  padding: 0px;
+}
+.playbarMixerStepGlyph {
+  background-color: $normal-text-color;
+}
+.playbarMixerTag {
+  word-wrap: false;
+  font-size: 11px;
+  font-bold: true;
+  font-family: 'Inconsolata';
+  color: $lighter-text-color;
+}
+.playbarMixerReadout {
+  word-wrap: false;
+  font-size: 12px;
+  font-bold: true;
+  font-family: 'Inconsolata';
+}
+.playbarMixerReadoutBoost {
+  word-wrap: false;
+  font-size: 12px;
+  font-bold: true;
+  font-family: 'Inconsolata';
+  color: #FFA040;
+}
+.playbarMixerReadoutCut {
+  word-wrap: false;
+  font-size: 12px;
+  font-bold: true;
+  font-family: 'Inconsolata';
+  color: #4FC3F7;
+}
+.playbarMixerReadoutMuted {
+  word-wrap: false;
+  font-size: 12px;
+  font-bold: true;
+  font-family: 'Inconsolata';
+  color: #E05050;
+}
+.mixerFaderTrack {
+  background-color: $normal-border-color;
+  border-radius: 2px;
+}
+.mixerFaderTrackMuted {
+  background-color: #6A2A2A;
+  border-radius: 2px;
+}
+.mixerFaderFillBoost {
+  background-color: #FFA040;
+  border-radius: 2px;
+}
+.mixerFaderFillCut {
+  background-color: #4FC3F7;
+  border-radius: 2px;
+}
+.mixerFaderFillMuted {
+  background-color: #E05050;
+  border-radius: 2px;
+}
+.mixerFaderCenter {
+  background-color: $lighter-text-color;
+}
+.mixerFaderThumb {
+  background-color: #E8E8E8;
+  border: 1px solid #202020;
+  border-radius: 2px;
+}
 .playbarDuration {
   font-size: 24px;
   font-bold: true;
