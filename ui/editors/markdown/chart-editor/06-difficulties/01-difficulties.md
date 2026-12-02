@@ -48,7 +48,7 @@ A `.fnfc` file holds everything at once. If you are putting a song into a mod, y
 
 Right click a variation's name in the Difficulty window.
 
-![variation menu](images/variation-menu.png "left")
+![variation menu](images/variation-menu.png "right")
 
 - **Save Metadata File**: Save the variation's metadata, like `mysong-metadata.json`.
 - **Save Chart File**: Save the variation's notes and events for every difficulty, like `mysong-chart.json`.
