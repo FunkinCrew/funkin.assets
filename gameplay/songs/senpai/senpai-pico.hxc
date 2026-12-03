@@ -5,12 +5,14 @@ import funkin.play.cutscene.dialogue.DialogueBox;
 import funkin.play.PlayState;
 import funkin.play.PlayStatePlaylist;
 import funkin.play.song.Song;
+import funkin.play.song.Song.SongState;
 import funkin.save.Save;
 import flixel.FlxSprite;
 import flixel.util.FlxTimer;
 import funkin.effects.RetroCameraFade;
 import funkin.assets.Assets.AssetType;
-import funkin.data.dialogue.ConversationRegistry;
+import funkin.play.cutscene.CutsceneQueue;
+import funkin.play.cutscene.type.CutsceneType;
 
 class SenpaiPicoMixSong extends Song
 {
@@ -86,17 +88,12 @@ class SenpaiPicoMixSong extends Song
       startDelay: 0.25,
       onComplete: function(input)
       {
-        startDialogue();
+        var queue:CutsceneQueue = new CutsceneQueue('senpaiIntro');
+        queue.queueCutscene('senpai-pico', CutsceneType.CONVERSATION, false);
+        PlayState.instance.cutscenePlayer.playQueue(queue);
       }
     }, tweenFunction);
   }
-
-  function startDialogue()
-  {
-    PlayState.instance.disableKeys = false;
-    PlayState.instance.startConversation('senpai-pico');
-  }
-
   /**
    * Don't replay the cutscene between restarts.
    */

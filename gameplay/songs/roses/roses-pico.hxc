@@ -1,4 +1,5 @@
 import funkin.play.song.Song;
+import funkin.play.song.Song.SongState;
 import funkin.play.PlayState;
 import flixel.FlxSprite;
 import funkin.graphics.FunkinSprite;
@@ -11,6 +12,8 @@ import funkin.ui.options.PreferencesMenu;
 import funkin.data.dialogue.ConversationRegistry;
 import funkin.assets.Assets.AssetType;
 import funkin.assets.Paths as NewPaths;
+import funkin.play.cutscene.CutsceneQueue;
+import funkin.play.cutscene.type.CutsceneType;
 
 class RosesPicoMixSong extends Song
 {
@@ -75,7 +78,9 @@ class RosesPicoMixSong extends Song
     if (!Preferences.naughtyness) targetDialogue += "-censored";
 
     trace('Playing dialogue...');
-    PlayState.instance.startConversation(targetDialogue);
+    var queue:CutsceneQueue = new CutsceneQueue('rosesIntro');
+    queue.queueCutscene(targetDialogue, CutsceneType.CONVERSATION, false);
+    PlayState.instance.cutscenePlayer.playQueue(queue);
   }
 
   /**
