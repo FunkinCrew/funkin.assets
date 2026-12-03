@@ -25,6 +25,7 @@
       "box": "roses",
       "boxAnimation": "angrySenpai",
       "sounds": ["gameplay/dialogue/boxes/roses/angry-click"],
+      "typingVolume": 0.4,
 
       "text": ["You disgusting orange boy and your awful way of 'singing'."]
     },
@@ -34,6 +35,7 @@
       "box": "roses",
       "boxAnimation": "idle",
       "sounds": ["gameplay/dialogue/boxes/roses/angry-click"],
+      "typingVolume": 0.4,
 
       "text": ["You'll ruin the neighborhood acting like that."]
     },
@@ -43,6 +45,7 @@
       "box": "roses",
       "boxAnimation": "idle",
       "sounds": ["gameplay/dialogue/boxes/roses/angry-click"],
+      "typingVolume": 0.4,
 
       "text": [
         "Keep it up and I'll show your girlfriend here a better time tonight than you ever could."
@@ -62,6 +65,7 @@
       "box": "roses",
       "boxAnimation": "idle",
       "sounds": ["gameplay/dialogue/boxes/roses/angry-click"],
+      "typingVolume": 0.4,
 
       "text": [
         "I'll enjoy watching you both cry like dogs once I tell the authorities you brought a fake gun to school!"

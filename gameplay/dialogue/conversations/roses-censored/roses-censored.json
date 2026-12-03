@@ -25,6 +25,7 @@
       "box": "roses",
       "boxAnimation": "angrySenpai",
       "sounds": ["gameplay/dialogue/boxes/roses/angry-click"],
+      "typingVolume": 0.4,
 
       "text": ["Not bad for an ugly worm."]
     },
@@ -34,6 +35,7 @@
       "box": "roses",
       "boxAnimation": "idle",
       "sounds": ["gameplay/dialogue/boxes/roses/angry-click"],
+      "typingVolume": 0.4,
 
       "text": ["But this time I'm gonna make you scream..."],
       "speed": 0.5
@@ -44,6 +46,7 @@
       "box": "roses",
       "boxAnimation": "idle",
       "sounds": ["gameplay/dialogue/boxes/roses/angry-click"],
+      "typingVolume": 0.4,
 
       "text": [
         "Almost as loud as I'll make your girlfriend scream later tonight, you fat midget."
