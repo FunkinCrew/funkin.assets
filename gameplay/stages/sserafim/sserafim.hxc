@@ -6,7 +6,7 @@ import flixel.util.FlxColor;
 import flixel.util.FlxTimer;
 import flixel.FlxSprite;
 import flixel.util.FlxTimerManager;
-import funkin.data.character.CharacterDataParser;
+import funkin.data.character.CharacterRegistry;
 import funkin.graphics.shaders.DropShadowShader;
 import funkin.graphics.shaders.SserafimShader;
 import funkin.play.character.BaseCharacter;
@@ -20,11 +20,14 @@ import funkin.audio.FunkinSound;
 import funkin.play.cutscene.CutsceneType;
 import funkin.play.PlayStatePlaylist;
 import funkin.play.stage.Stage;
+import funkin.play.event.CustomSongEvent;
 import funkin.tweens.FunkinTween;
 import funkin.tweens.FunkinVarTween;
 import funkin.Conductor;
 import funkin.util.HapticUtil;
 import funkin.util.TouchUtil;
+import funkin.assets.Paths as NewPaths;
+import funkin.data.character.CharacterRegistry;
 
 class SserafimStage extends Stage
 {
@@ -60,7 +63,7 @@ class SserafimStage extends Stage
   // Tracked FunkinTweens so we can cancel them on event reset without relying on FlxTween.cancelTweensOf.
   var _activeFunkinTweens:Array<FunkinVarTween> = [];
 
-  function new()
+  public function new()
   {
     super('sserafim');
 
@@ -68,7 +71,50 @@ class SserafimStage extends Stage
     hasPlayedCutscene = false;
   }
 
-  function onCreate(event:ScriptEvent):Void
+  public static function queryAssets(type:String, id:String, params:Dynamic):Array<AssetPath>
+  {
+    var results = Stage.queryAssets(type, id, params);
+
+    results = results.concat(CharacterRegistry.instance.queryAssets(type, "sserafim-yunjin"));
+    results = results.concat(CharacterRegistry.instance.queryAssets(type, "sserafim-chaewon"));
+    results = results.concat(CharacterRegistry.instance.queryAssets(type, "sserafim-eunchae"));
+    //TODO: Maybe move animateAtlas cases into their own scripted classes and then do this ^
+    switch (type)
+    {
+      case "IMAGE":
+        results.push(NewPaths.image('gameplay/stages/sserafim/dust/dust-mid'));
+        results.push(NewPaths.image('gameplay/stages/sserafim/dust/dust-back'));
+        results.push(NewPaths.image('gameplay/stages/sserafim/cutscene/floor-cutscene'));
+        results.push(NewPaths.image('gameplay/stages/sserafim/end/end-1'));
+        results.push(NewPaths.image('gameplay/stages/sserafim/end/end-2'));
+
+        results = results.concat(NewPaths.animateAtlas('gameplay/stages/sserafim/sserafim-lipsync').image());
+        results = results.concat(NewPaths.animateAtlas('gameplay/stages/sserafim/sserafim-lipsync-yunjin').image());
+        results = results.concat(NewPaths.animateAtlas('gameplay/stages/sserafim/cutscene/cutscene-main').image());
+        results = results.concat(NewPaths.animateAtlas('gameplay/stages/sserafim/cutscene/bf-get-up').image());
+        results = results.concat(NewPaths.animateAtlas('gameplay/stages/sserafim/cutscene/gf-get-up').image());
+
+      case 'JSON':
+        results = results.concat(NewPaths.animateAtlas('gameplay/stages/sserafim/sserafim-lipsync').json());
+        results = results.concat(NewPaths.animateAtlas('gameplay/stages/sserafim/sserafim-lipsync-yunjin').json());
+        results = results.concat(NewPaths.animateAtlas('gameplay/stages/sserafim/cutscene/cutscene-main').json());
+        results = results.concat(NewPaths.animateAtlas('gameplay/stages/sserafim/cutscene/bf-get-up').json());
+        results = results.concat(NewPaths.animateAtlas('gameplay/stages/sserafim/cutscene/gf-get-up').json());
+
+      case 'SOUND':
+        results.push(NewPaths.sound('gameplay/stages/sserafim/sounds/door-kick-1'));
+        results.push(NewPaths.sound('gameplay/stages/sserafim/sounds/door-kick-2'));
+        results.push(NewPaths.sound('gameplay/stages/sserafim/sounds/cutscene/end-1'));
+        results.push(NewPaths.sound('gameplay/stages/sserafim/sounds/cutscene/end-2'));
+        results.push(NewPaths.sound('gameplay/stages/sserafim/sounds/cutscene/start-cutscene'));
+      default:
+        // nothing
+    }
+
+    return results;
+  }
+
+  override function onCreate(event:ScriptEvent):Void
   {
     super.onCreate(event);
 
@@ -79,15 +125,17 @@ class SserafimStage extends Stage
     cutsceneTimerManager = null;
   }
 
-  override public function onSongLoaded(event:SongLoadScriptEvent):Void
+  override function onSongLoaded(event:SongLoadScriptEvent):Void
   {
     super.onSongLoaded(event);
 
+    // @:privateAccess
     // PlayState.instance.comboPopUps.offsets = [510, 320]; actual values for if we ever wanna use it
+
     PlayState.instance.remove(PlayState.instance.comboPopUps);
   }
 
-  function onDestroy(event:ScriptEvent):Void
+  override function onDestroy(event:ScriptEvent):Void
   {
     super.onDestroy(event);
 
@@ -100,7 +148,7 @@ class SserafimStage extends Stage
   var dust3:FlxBackdrop;
   var dust4:FlxBackdrop;
 
-  function buildStage()
+  override function buildStage()
   {
     characterShader = new SserafimShader(true);
     stageShader = new SserafimShader();
@@ -160,9 +208,9 @@ class SserafimStage extends Stage
 
     hideDust(false);
 
-    yunjin = CharacterDataParser.fetchCharacter('sserafim-yunjin');
-    chaewon = CharacterDataParser.fetchCharacter('sserafim-chaewon');
-    eunchae = CharacterDataParser.fetchCharacter('sserafim-eunchae');
+    yunjin = CharacterRegistry.instance.fetchEntry('sserafim-yunjin');
+    chaewon = CharacterRegistry.instance.fetchEntry('sserafim-chaewon');
+    eunchae = CharacterRegistry.instance.fetchEntry('sserafim-eunchae');
 
     addCharacter(yunjin, CharacterType.OTHER);
     addCharacter(chaewon, CharacterType.OTHER);
@@ -193,7 +241,7 @@ class SserafimStage extends Stage
     if (PlayState.instance != null) createCutsceneSprites();
   }
 
-  function onNoteHit(event:HitNoteScriptEvent)
+  override function onNoteHit(event:HitNoteScriptEvent)
   {
     super.onNoteHit(event);
   }
@@ -236,29 +284,23 @@ class SserafimStage extends Stage
 
   // Reset events (like shown characters, singing, lights, dark, flash, etc)
 
-  public override function onEventReset():Void
+  override function onEventReset():Void
   {
     super.onEventReset();
 
-    // Cancel FunkinTweens first so they don't write stale values after the reset.
     cancelAllEventTweens();
 
-    if (PlayState.instance == null)
-    {
-      getBoyfriend()?.visible = true;
-      getGirlfriend()?.visible = true;
-    }
+    setCutsceneVisibility(false);
+    resetClear();
 
     setCoverVisible(false);
     setGirlsVisible(baseVisible);
     setGirlsSinging(baseSinging);
     setLightState(false);
 
-    // Also cancel any legacy FlxTweens still on the shaders (e.g. from introCutscene).
     FlxTween.cancelTweensOf(characterShader);
     FlxTween.cancelTweensOf(stageShader);
 
-    // Set shader values directly — no tween, no flicker.
     characterShader.darkenAmount = 0;
     stageShader.darkenAmount = 0;
 
@@ -270,96 +312,110 @@ class SserafimStage extends Stage
     getNamedProp('backLightColor').alpha = 0.0;
     getNamedProp('backLightWhite').alpha = 0.0;
 
-    // Reset shader light strengths to match the zeroed props.
     characterShader.truckLightStrength = 0;
     stageShader.truckLightStrength = 0;
     characterShader.pulseLightStrength = 0;
     stageShader.pulseLightStrength = 0;
   }
 
-  /**
-   * Called when the chart hits a song event.
-   */
-  public override function onSongEvent(scriptEvent:SongEventScriptEvent)
-  {
-    super.onSongEvent(scriptEvent);
+  var darkFrom:Float = 0;
 
-    switch (scriptEvent.eventData.eventKind)
+  /**
+   * Called every frame while a Custom Event runs.
+   */
+  override function onCustomEvent(event:CustomEventScriptEvent)
+  {
+    super.onCustomEvent(event);
+
+    var data = event.eventData;
+    switch (event.name)
     {
       case 'sserafimGuitarVibration':
-        HapticUtil.increasingVibrate(Constants.MIN_VIBRATION_AMPLITUDE, Constants.MAX_VIBRATION_AMPLITUDE / 2, scriptEvent.eventData.getFloat('duration'));
+        HapticUtil.increasingVibrate(Constants.MIN_VIBRATION_AMPLITUDE, Constants.MAX_VIBRATION_AMPLITUDE / 2, CustomSongEvent.paramFloat(data, 'duration'));
       case 'sserafimShow':
-        setGirlsVisible(scriptEvent.eventData.getBoolArray('visible'));
+        if (event.isFirst) setGirlsVisible(CustomSongEvent.paramBoolList(data, 'visible'));
       case 'sserafimSing':
-        setGirlsSinging(scriptEvent.eventData.getBoolArray('singing'));
+        if (event.isFirst) setGirlsSinging(CustomSongEvent.paramBoolList(data, 'singing'));
       case 'sserafimDark':
-        setDarkenAmt(scriptEvent.eventData.getFloat('amount'), scriptEvent.eventData.getFloat('duration'));
+        if (event.isFirst) darkFrom = characterShader.darkenAmount;
+        var dark:Float = darkFrom + (CustomSongEvent.paramFloat(data, 'amount') - darkFrom) * event.eased;
+        characterShader.darkenAmount = dark;
+        stageShader.darkenAmount = dark;
       case 'sserafimLights':
-        flashTruckLights(scriptEvent.eventData.getFloat('amount'), scriptEvent.eventData.getFloat('duration'));
+        var amount:Float = CustomSongEvent.paramFloat(data, 'amount');
+        if (event.isFirst) HapticUtil.vibrate(0, event.durationMs / 2000, amount / 2, 0);
+        var light:Float = amount * (1 - event.eased);
+        getNamedProp('truckLight1').alpha = light;
+        getNamedProp('truckLight2').alpha = light;
+        characterShader.truckLightStrength = light;
+        stageShader.truckLightStrength = light;
       case 'sserafimCover':
-        setCoverVisible(scriptEvent.eventData.getBool('visible'));
+        if (event.isFirst) setCoverVisible(CustomSongEvent.paramBool(data, 'visible'));
       case 'sserafimFlash':
-        if (PlayState.instance != null) flashScreen(scriptEvent.eventData.getFloat('duration'));
+        if (event.isFirst && PlayState.instance != null) flashScreen(CustomSongEvent.paramFloat(data, 'duration'));
       case 'sserafimPulseLights':
-        setLightState(
-          scriptEvent.eventData.getBool('enabled'),
-          scriptEvent.eventData.getArray('colors'),
-          scriptEvent.eventData.getArray('durations'),
-          scriptEvent.eventData.getArray('intensities')
-        );
-      case 'sserafimKick':
-        if (PlayState.instance != null)
+        if (event.isFirst)
         {
-          if (scriptEvent.eventData.getBool('final'))
-          {
-            // play second kick anim + reset her idle back to normal
-            yunjin.playAnimation('kick2', true, false);
-            FunkinSound.playOnce(Paths.sound('gameplay/stages/sserafim/sounds/door-kick-2'), 1.0);
-            yunjin.danceEvery = 1;
-
-            HapticUtil.vibrate(0, 0.2, 0.8, 0);
-
-            // Show the opponent health icon at this point
-            PlayState.instance.iconP2.visible = true;
-
-            // hide the cutscene characters if theyre present!
-            if (sserafimGf != null)
-            {
-              // and show the REAL gf
-              getGirlfriend()?.visible = true;
-
-              sserafimGf.visible = false;
-              sserafimBf.visible = false;
-            }
-
-            yunjin.animation.onFrameChange.removeAll();
-
-            yunjin.animation.onFrameChange.add(function(animName:String, frameNumber:Int, index:Int)
-            {
-              // at this point in the animation, the door is no longer part of her animation...
-              // show a static one!
-              if (frameNumber == 23) getNamedProp('truckDoor').visible = true;
-            });
-
-            yunjin.animation.onFinish.addOnce(function(animName:String)
-            {
-              yunjin.animation.onFrameChange.removeAll();
-            });
-
-            // start the dust clearing
-            if (PlayState.instance != null) startClear();
-          }
-          else
-          {
-            // play first kick anim
-            yunjin.playAnimation('kick1', true, false);
-            FunkinSound.playOnce(Paths.sound('gameplay/stages/sserafim/sounds/door-kick-1'), 1.0);
-
-            HapticUtil.vibrate(0, 0.2, 0.4, 0);
-          }
+          var colors:Array<String> = CustomSongEvent.paramList(data, 'colors');
+          setLightState(CustomSongEvent.paramBool(data, 'enabled'), colors.length > 0 ? colors : null, CustomSongEvent.paramFloatList(data, 'durations'),
+            CustomSongEvent.paramFloatList(data, 'intensities'));
         }
+      case 'sserafimKick':
+        var isFinal:Bool = CustomSongEvent.paramBool(data, 'final');
+        if (event.isFirst) kick(isFinal);
+        if (isFinal) applyClear(event.elapsedMs);
       case 'sserafimEnd':
-        if (PlayState.instance != null) endStuff();
+        if (event.isFirst && PlayState.instance != null) endStuff();
+    }
+  }
+
+  function kick(isFinal:Bool):Void
+  {
+    if (isFinal)
+    {
+      // play second kick anim + reset her idle back to normal
+      yunjin.playAnimation('kick2', true, false);
+      FunkinSound.playOnce(Paths.sound('gameplay/stages/sserafim/sounds/door-kick-2'), 1.0);
+      yunjin.danceEvery = 1;
+
+      HapticUtil.vibrate(0, 0.2, 0.8, 0.25);
+
+      // Show the opponent health icon at this point
+      if (PlayState.instance != null) PlayState.instance.iconP2.visible = true;
+
+      // show the REAL gf
+      getGirlfriend()?.visible = true;
+
+      // hide the cutscene characters if theyre present!
+      if (sserafimGf != null)
+      {
+        sserafimGf.visible = false;
+        sserafimBf.visible = false;
+      }
+
+      yunjin.animation.onFrameChange.removeAll();
+
+      yunjin.animation.onFrameChange.add(function(animName:String, frameNumber:Int, index:Int)
+      {
+        // at this point in the animation, the door is no longer part of her animation...
+        // show a static one!
+        // At or past it, seeking can land beyond frame 23.
+        if (frameNumber >= 23) getNamedProp('truckDoor').visible = true;
+      });
+
+      yunjin.animation.onFinish.addOnce(function(animName:String)
+      {
+        yunjin.animation.onFrameChange.removeAll();
+      });
+
+    }
+    else
+    {
+      // play first kick anim
+      yunjin.playAnimation('kick1', true, false);
+      FunkinSound.playOnce(Paths.sound('gameplay/stages/sserafim/sounds/door-kick-1'), 1.0);
+
+      HapticUtil.vibrate(0, 0.2, 0.4, 0.1);
     }
   }
 
@@ -431,7 +487,7 @@ class SserafimStage extends Stage
     character.shader = characterShader;
   }
 
-  function onSongRetry(event:ScriptEvent)
+  override function onSongRetry(event:ScriptEvent)
   {
     super.onSongRetry(event);
     setCoverVisible(false);
@@ -622,7 +678,7 @@ class SserafimStage extends Stage
     });
   }
 
-  function onBeatHit(event:SongTimeScriptEvent)
+  override function onBeatHit(event:SongTimeScriptEvent)
   {
     super.onBeatHit(event);
 
@@ -636,7 +692,7 @@ class SserafimStage extends Stage
 
   var isMobilePauseButtonPressed:Bool = false;
 
-  function onUpdate(event:UpdateScriptEvent):Void
+  override function onUpdate(event:UpdateScriptEvent):Void
   {
     super.onUpdate(event);
 
@@ -661,6 +717,7 @@ class SserafimStage extends Stage
     isMobilePauseButtonPressed = TouchUtil.overlapsComplex(PlayState.instance.pauseButton) && TouchUtil.justPressed;
     #end
 
+    @:privateAccess
     if ((PlayState.instance.controls.CUTSCENE_ADVANCE || isMobilePauseButtonPressed) && !cutsceneSkipped)
     {
       if (!canSkipCutscene)
@@ -681,6 +738,7 @@ class SserafimStage extends Stage
         }
       }
     }
+    @:privateAccess
     if ((PlayState.instance.controls.CUTSCENE_ADVANCE || isMobilePauseButtonPressed) && !cutsceneSkipped && canSkipCutscene)
     {
       skipCutscene();
@@ -698,12 +756,12 @@ class SserafimStage extends Stage
   var canSkipCutscene:Bool = false;
   var cutsceneTimerManager:FlxTimerManager;
 
-  public function cancelCutsceneSounds():Void
+  function cancelCutsceneSounds():Void
   {
     if (cutsceneSounds != null) cutsceneSounds.destroy();
   }
 
-  public override function onCountdownStart(event:CountdownScriptEvent):Void
+  override function onCountdownStart(event:CountdownScriptEvent):Void
   {
     super.onCountdownStart(event);
 
@@ -878,6 +936,7 @@ class SserafimStage extends Stage
     PlayState.instance.isInCutscene = true;
     PlayState.instance.mayPauseGame = false;
 
+    @:privateAccess
     skipText = new FlxText(
       936 * FullScreenScaleMode.wideScale.x,
       618 * FullScreenScaleMode.wideScale.y,
@@ -910,13 +969,13 @@ class SserafimStage extends Stage
 
     new FlxTimer(cutsceneTimerManager).start(14.5 / 24, function(tmr)
     {
-      cutsceneSounds = FunkinSound.load(Paths.sound('gameplay/stagescutscene/startCutscene'), 1.0, false, true, true);
+      cutsceneSounds = FunkinSound.load(Paths.sound('gameplay/stages/sserafim/sounds/cutscene/start-cutscene'), 1.0, false, true, true);
 	  if (Preferences.subtitles)
      {
-		     PlayState.instance.subtitles.offsets = [0, 42];
-             var subtitlesFile:String = 'songs/spaghetti/subtitles/start-cutscene';
+		     PlayState.instance.subtitles.offsets = [0, 40];
+             var subtitlesFile:String = 'gameplay/songs/spaghetti/subtitles/start-cutscene.srt';
              if (PlayState.instance.subtitles != null) PlayState.instance.subtitles.assignSubtitles(subtitlesFile, cutsceneSounds);
-		 }	 
+		 }	   
     });
 
     PlayState.instance.tweenCameraZoom(0.7, 3, true, FlxEase.circOut);
@@ -1060,9 +1119,9 @@ class SserafimStage extends Stage
     new FlxTimer(cutsceneTimerManager).start(730 / 24, function(tmr)
     {
       PlayState.instance.isInCutscene = false;
-      if (Preferences.subtitles)
+	  if (Preferences.subtitles)
       {
-	        PlayState.instance.subtitles.offsets = [0, 130];
+	      PlayState.instance.subtitles.offsets = [0, 120];
           PlayState.instance.subtitles.assignedSound = PlayState.instance.subtitles.subtitlesData = null;
           PlayState.instance.subtitles.setText([], true);
       }
@@ -1071,6 +1130,12 @@ class SserafimStage extends Stage
 
       PlayState.instance.togglePauseButton(true);
       PlayState.instance.isInCutscene = false;
+	  if (Preferences.subtitles)
+      {
+	      PlayState.instance.subtitles.offsets = [0, 120];
+          PlayState.instance.subtitles.assignedSound = PlayState.instance.subtitles.subtitlesData = null;
+          PlayState.instance.subtitles.setText([], true);
+      }
       PlayState.instance.mayPauseGame = true;
     });
   }
@@ -1092,12 +1157,6 @@ class SserafimStage extends Stage
       cutsceneSounds.stop();
 
       PlayState.instance.isInCutscene = false;
-      if (Preferences.subtitles)
-      {
-	        PlayState.instance.subtitles.offsets = [0, 130];
-          PlayState.instance.subtitles.assignedSound = PlayState.instance.subtitles.subtitlesData = null;
-          PlayState.instance.subtitles.setText([], true);
-      }
       PlayState.instance.mayPauseGame = true;
       PlayState.instance.startCountdown();
 
@@ -1157,6 +1216,30 @@ class SserafimStage extends Stage
     dust2.alpha = 1;
     dust3.alpha = 1;
     dust4.alpha = 1;
+  }
+
+  /**
+   * The dust clearing after the final kick, from how long ago it was. Same timings and eases as startClear's tweens.
+   */
+  function applyClear(elapsedMs:Float):Void
+  {
+    var seconds:Float = elapsedMs / 1000;
+    var shade:Float = 1 - FlxEase.sineOut(Math.min(1, seconds / 24));
+    stageShader.setAdjustColor(-24 * shade, 6 * shade, -26 * shade, -74 * shade);
+    characterShader.setAdjustColor(-24 * shade, 6 * shade, -26 * shade, -74 * shade);
+
+    clearDust(dust1, seconds / 20, -400, 100, 350);
+    clearDust(dust2, seconds / 16, -450, 200, -300);
+    clearDust(dust3, seconds / 24, -600, 150, -200);
+    clearDust(dust4, seconds / 16, -1500, 100, -150);
+  }
+
+  function clearDust(dust:FlxBackdrop, progress:Float, startY:Float, drop:Float, speed:Float):Void
+  {
+    var eased:Float = FlxEase.sineOut(Math.min(1, Math.max(0, progress)));
+    dust.alpha = 1 - eased;
+    dust.y = startY + drop * eased;
+    dust.velocity.x = speed * (1 - eased);
   }
 
   function startClear()
