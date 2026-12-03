@@ -150,6 +150,7 @@ class DarnellSong extends Song
     PlayState.instance.togglePauseButton();
 
     PlayState.instance.gameplayState.enterCutscene();
+    PlayState.instance.legacyCutscenePlaying = true;
 
     var picoPos:Array<Float> = [
       PlayState.instance.currentStage.getBoyfriend().cameraFocusPoint.x,
@@ -299,6 +300,7 @@ class DarnellSong extends Song
     // camera returns to normal, cutscene flags set and countdown starts.
     new FlxTimer().start(cutsceneDelay + 8, function(tmr)
     {
+      PlayState.instance.legacyCutscenePlaying = false;
       PlayState.instance.tweenCameraZoom(0.77, 2, true, FlxEase.sineInOut);
       PlayState.instance.tweenCameraToPosition(darnellPos[0] + 180, darnellPos[1], 2, FlxEase.sineInOut);
       PlayState.instance.startCountdown();
