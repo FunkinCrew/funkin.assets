@@ -6,7 +6,7 @@ There are a lot of ways to move through your song -
 
 - **Mouse wheel**: Scroll by one snap. Hold <kbd>Shift</kbd> to scroll faster, or <kbd>Ctrl</kbd> to zoom in and out.
 - **Measure numbers**: Click or drag on the left side of the grid.
-- **Note preview**: Click or drag on the strip on the right.
+- **Minimap**: Click or drag on the preview strip to the left of the grid.
 - **Middle click**: Move the mouse up or down to scroll, then middle click again to stop.
 
 ## With the Keyboard
@@ -21,4 +21,4 @@ There are a lot of ways to move through your song -
 Press <kbd>Ctrl</kbd> + <kbd>G</kbd>, type a measure number, then press <kbd>Enter</kbd>. See [Command Palette](/chart-editor/10-tools/01-command-palette.md).
 
 > [!NOTE]
-> If the game's **Auto Pause** option is on, clicking outside the game window pauses the song.
+> If the game's **Pause on Unfocus** option is on, clicking outside the game window pauses the song.
