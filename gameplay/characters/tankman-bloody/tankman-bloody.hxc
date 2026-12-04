@@ -54,7 +54,7 @@ class TankmanBloodyCharacter extends MultiAnimateAtlasCharacter
 
     if (name == 'redheadsAnim') isBloody = true;
 
-    if (name == 'stressPicoEnding')
+    if (name == 'stressPicoEnding' && !this.debug)
     {
       picoEndingSound = FunkinSound.loadSound(NewPaths.sound('gameplay/songs/stress/pico/sounds/end-cutscene'), {volume: 1.0, looped: false, autoDestroy: true, autoPlay: true});
     }
