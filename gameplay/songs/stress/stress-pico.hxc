@@ -1,7 +1,4 @@
-import funkin.play.song.Song;
-import funkin.play.PlayState;
 import funkin.save.Save;
-import funkin.play.cutscene.VideoCutscene;
 import openfl.filters.ShaderFilter;
 import flixel.FlxCamera;
 import flixel.math.FlxPoint;
@@ -14,6 +11,11 @@ import flixel.util.FlxTimer;
 import flixel.util.FlxTimerManager;
 import funkin.assets.Paths as NewPaths;
 import funkin.assets.Assets.AssetType;
+import funkin.play.cutscene.CutsceneQueue;
+import funkin.play.cutscene.type.CutsceneType;
+import funkin.play.song.Song;
+import funkin.play.song.Song.SongState;
+import funkin.play.PlayState;
 
 class StressPicoMixSong extends Song
 {
@@ -119,7 +121,9 @@ class StressPicoMixSong extends Song
     }
 
     // Use MKV for subtitles.
-    VideoCutscene.play(NewPaths.video(videoPath, 'mkv'));
+    var queue:CutsceneQueue = new CutsceneQueue();
+    queue.queueCutscene('stressPicoIntro', CutsceneType.VIDEO, {storyOnly: false, videoAsset: NewPaths.video(videoPath, 'mkv')});
+    PlayState.instance.cutscenePlayer.playQueue(queue);
   }
 
   /**
