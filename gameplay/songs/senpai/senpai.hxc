@@ -17,6 +17,8 @@ import funkin.play.cutscene.type.CutsceneType;
 
 class SenpaiSong extends Song
 {
+  var hasPlayedCutscene:Bool;
+
   public static function queryAssets(type:funkin.assets.Assets.AssetType, entryId:String, ?params:SongEntryParams):Array<AssetPath>
   {
     var results:Array<AssetPath> = Song.queryAssets(type, entryId, params);
@@ -43,33 +45,33 @@ class SenpaiSong extends Song
     return results;
   }
 
-  /**
-   * Replay the cutscene after leaving the song.
-   */
-  override function onCreate(event:ScriptEvent):Void
-  {
-    super.onCreate(event);
-
-    var queue:CutsceneQueue = new CutsceneQueue('senpaiIntro');
-    queue.queueCutscene('senpai', CutsceneType.CONVERSATION);
-    PlayState.instance.cutscenePlayer.setAutoPlayQueue(queue, SongState.Starting);
-  }
-
   override function onCountdownStart(event:CountdownScriptEvent):Void
   {
     super.onCountdownStart(event);
 
-    // TODO:Implement transitions!
-    //transitionToDialogue();
+    // Skip the cutscene if we're playtesting in the Chart Editor.
+    if (PlayState.instance.isChartingMode && !hasPlayedCutscene) hasPlayedCutscene = true;
+
+    if (!hasPlayedCutscene)
+    {
+      trace('Pausing countdown to play cutscene.');
+
+      hasPlayedCutscene = true;
+
+      event.cancel(); // CANCEL THE COUNTDOWN!
+
+      //  pausing is breaking a lot in the erect stage for some reason disabling this for the sake of not running into issues atm
+      //  PlayState.instance.currentStage.pause();
+
+      transitionToDialogue();
+    }
   }
 
   function transitionToDialogue()
   {
     trace('Transitioning to dialogue.');
 
-    PlayState.instance.disableKeys = true;
-
-    PlayState.instance.camCutscene.visible = true;
+    PlayState.instance.gameplayState.enterCutscene();
 
     var black:FlxSprite = new FunkinSprite(-20, -20).makeSolidColor(FlxG.width * 1.5, FlxG.height * 1.5, 0xFF000000);
     black.cameras = [PlayState.instance.camCutscene];
@@ -95,8 +97,30 @@ class SenpaiSong extends Song
       startDelay: 0.25,
       onComplete: function(input)
       {
-        startDialogue();
+        var queue:CutsceneQueue = new CutsceneQueue('senpaiIntro');
+        queue.queueCutscene('senpai', CutsceneType.CONVERSATION);
+        PlayState.instance.cutscenePlayer.playQueue(queue);
       }
     }, tweenFunction);
+  }
+
+  /**
+   * Don't replay the cutscene between restarts.
+   */
+  override function onSongRetry(event:ScriptEvent)
+  {
+    super.onSongRetry(event);
+
+    hasPlayedCutscene = true;
+  }
+
+  /**
+   * Replay the cutscene after leaving the song.
+   */
+  override function onCreate(event:ScriptEvent):Void
+  {
+    super.onCreate(event);
+
+    hasPlayedCutscene = false;
   }
 }
