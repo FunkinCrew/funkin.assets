@@ -377,7 +377,7 @@ class TwoHOTSong extends Song
     super.onCreate(event);
 
     var endingQueue:CutsceneQueue = new CutsceneQueue('2hotEnding');
-    endingQueue.queueCutscene('2hot-ending', CutsceneType.CUSTOM, null, true);
+    endingQueue.queueCutscene('2hot-ending', CutsceneType.CUSTOM);
     PlayState.instance.cutscenePlayer.setAutoPlayQueue(endingQueue, SongState.Ending);
 
     // Precache the assets for the song.

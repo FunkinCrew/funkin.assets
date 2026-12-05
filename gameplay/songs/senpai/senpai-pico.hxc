@@ -89,7 +89,7 @@ class SenpaiPicoMixSong extends Song
       onComplete: function(input)
       {
         var queue:CutsceneQueue = new CutsceneQueue('senpaiIntro');
-        queue.queueCutscene('senpai-pico', CutsceneType.CONVERSATION, false);
+        queue.queueCutscene('senpai-pico', CutsceneType.CONVERSATION, {storyOnly: false});
         PlayState.instance.cutscenePlayer.playQueue(queue);
       }
     }, tweenFunction);

@@ -79,7 +79,7 @@ class RosesPicoMixSong extends Song
 
     trace('Playing dialogue...');
     var queue:CutsceneQueue = new CutsceneQueue('rosesIntro');
-    queue.queueCutscene(targetDialogue, CutsceneType.CONVERSATION, false);
+    queue.queueCutscene(targetDialogue, CutsceneType.CONVERSATION, {storyOnly: false});
     PlayState.instance.cutscenePlayer.playQueue(queue);
   }
 
