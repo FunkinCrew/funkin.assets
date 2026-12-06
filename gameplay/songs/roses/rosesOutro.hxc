@@ -46,7 +46,7 @@ class RosesOutro extends Cutscene
     red = new FunkinSprite(-20, -20).makeSolidColor(FlxG.width * 1.5, FlxG.height * 1.5, 0xFFFFFFFF);
     red.color = 0xFFFF1B31;
     red.cameras = [PlayState.instance.camCutscene];
-    red.alpha = 1.0;
+    red.alpha = 0;
     PlayState.instance.add(red);
 
     if (senpaiCrazy != null)
@@ -96,7 +96,9 @@ class RosesOutro extends Cutscene
     final fadeTicks:Int = 10;
     final fadeTickInterval:Float = 0.15;
     final fadeAlphaPerTick:Float = 1 / fadeTicks;
+    final fadeDuration:Float = fadeTicks * fadeTickInterval;
 
+    // cam hud fades out while red fades in
     for (i in 0...fadeTicks)
     {
       final currentTick:Int = i + 1;
@@ -105,7 +107,6 @@ class RosesOutro extends Cutscene
       addSequenceEvent(targetTime, () -> {
         if (currentTick >= fadeTicks)
         {
-          // Final tick: snap to exact values to avoid float drift.
           PlayState.instance.camHUD.alpha = 0;
           red.alpha = 1;
         }
@@ -117,20 +118,20 @@ class RosesOutro extends Cutscene
       });
     }
 
+    // senpaiCrazy fades in after the fade finishes
     final alphaPerTick:Float = 0.15;
     final senpaiAppearTicks:Int = Math.round(1 / alphaPerTick);
     for (i in 0...senpaiAppearTicks)
     {
       final currentTick:Int = i + 1;
-      final targetTime:Float = currentTick * 0.3;
+      final targetTime:Float = fadeDuration + currentTick * 0.3;
+
       addSequenceEvent(targetTime, () -> {
         senpaiCrazy.alpha += alphaPerTick;
 
         if (alphaPerTick * currentTick >= 1)
         {
           senpaiCrazy.alpha = 1;
-
-          // Play the actual animation.
           senpaiCrazy.animation.play('idle');
           trace('Playing senpai death SFX.');
           senpaiSound.play();
@@ -147,8 +148,8 @@ class RosesOutro extends Cutscene
             red.color = 0xFFFFFFFF;
             PlayState.instance.remove(senpaiCrazy);
 
-            PlayState.instance.camCutscene.filters = [];
-            PlayState.instance.camGame.filters = [];
+            RetroCameraFade.cancelFade(PlayState.instance.camCutscene);
+            RetroCameraFade.cancelFade(PlayState.instance.camGame);
             RetroCameraFade.fadeToBlack(PlayState.instance.camCutscene, 8, 0.8);
         });
 
@@ -166,8 +167,14 @@ class RosesOutro extends Cutscene
   {
     super.onCutsceneStart(event);
     senpaiSound.stop();
+    RetroCameraFade.cancelFade(PlayState.instance.camCutscene);
+    RetroCameraFade.cancelFade(PlayState.instance.camGame);
     PlayState.instance.camCutscene.filters = [];
     PlayState.instance.camGame.filters = [];
+    if (red != null)
+      red.alpha = 0;
+    if (senpaiCrazy != null)
+      senpaiCrazy.alpha = 0;
     prepareSprites();
 
     startSequence();
@@ -175,9 +182,12 @@ class RosesOutro extends Cutscene
 
   public function onCutsceneEnd(event:CutsceneScriptEvent):Void
   {
-    // red.color = 0xFFFFFFFF;
-    PlayState.instance.remove(senpaiCrazy);
-    PlayState.instance.remove(red);
+    if (senpaiCrazy != null)
+      PlayState.instance.remove(senpaiCrazy);
+    if (red != null)
+      PlayState.instance.remove(red);
+    RetroCameraFade.cancelFade(PlayState.instance.camCutscene);
+    RetroCameraFade.cancelFade(PlayState.instance.camGame);
     PlayState.instance.camCutscene.filters = [];
     PlayState.instance.camGame.filters = [];
     senpaiSound.destroy();
