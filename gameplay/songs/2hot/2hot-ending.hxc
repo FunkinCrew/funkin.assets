@@ -118,7 +118,10 @@ class TwoHotEndingCutscene extends Cutscene
       trace('Revealing thevideo');
 
       if (blackScreen != null) blackScreen.visible = true;
-      if (video != null) video.showBitmap();
+      if (video != null) {
+        video.alpha = 1;
+        video.showBitmap();
+      }
     });
   }
 
@@ -133,7 +136,7 @@ class TwoHotEndingCutscene extends Cutscene
     if (blackScreen != null) blackScreen.visible = false;
     if (video != null)
     {
-      video.hideBitmap();
+      // remove(video);
       if (restarting) video.restartPlayback();
       else
         video.startPlayback();
@@ -144,7 +147,8 @@ class TwoHotEndingCutscene extends Cutscene
       cutsceneConductor.forceBPM(86.5);
       cutsceneConductor.update(0);
     }
-
+    PlayState.instance.currentStage.getBoyfriend().playAnimation('idle', true, true);
+    PlayState.instance.currentStage.getDad().playAnimation('idle', true, true);
     startSequence();
   }
 
@@ -206,6 +210,7 @@ class TwoHotEndingCutscene extends Cutscene
     if (event.eventCanceled) return;
 
     if (video != null) video.pausePlayback();
+    PlayState.instance.camHUD.visible = true;
   }
 
   override function onCutsceneResume(event):Void
@@ -214,6 +219,7 @@ class TwoHotEndingCutscene extends Cutscene
     if (event.eventCanceled) return;
 
     if (video != null) video.resumePlayback();
+    PlayState.instance.camHUD.visible = false;
   }
 
   override function onUpdate(event):Void

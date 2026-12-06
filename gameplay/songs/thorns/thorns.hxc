@@ -13,15 +13,20 @@ import funkin.play.cutscene.type.CutsceneType;
 import funkin.play.song.Song;
 import funkin.play.song.Song.SongState;
 import funkin.play.PlayState;
+import flixel.tweens.FlxEase;
+import funkin.graphics.FunkinSprite;
+import flixel.tweens.FlxTween;
 
 class ThornsSong extends Song
 {
+
+  var hasPlayedCutscene:Bool = false;
+
   public static function queryAssets(type:funkin.assets.Assets.AssetType, entryId:String, ?params:SongEntryParams):Array<AssetPath>
   {
     var results:Array<AssetPath> = Song.queryAssets(type, entryId, params);
 
     results = results.concat(ConversationRegistry.instance.queryAssets(type, 'thorns'));
-    results = results.concat(Cutscene.queryAssets('thornsIntro', type));
 
     return results;
   }
@@ -31,13 +36,70 @@ class ThornsSong extends Song
     super('thorns');
   }
 
+  override function onCountdownStart(event:CountdownScriptEvent):Void
+  {
+    super.onCountdownStart(event);
+
+    // Skip the cutscene if we're playtesting in the Chart Editor.
+    if (PlayState.instance.isChartingMode && !hasPlayedCutscene) hasPlayedCutscene = true;
+
+    if (!hasPlayedCutscene)
+    {
+      trace('Pausing countdown to play cutscene.');
+
+      hasPlayedCutscene = true;
+
+      event.cancel(); // CANCEL THE COUNTDOWN!
+
+      //  pausing is breaking a lot in the erect stage for some reason disabling this for the sake of not running into issues atm
+      //  PlayState.instance.currentStage.pause();
+
+      transitionToDialogue();
+    }
+  }
+
+
   public function onCreate(event:ScriptEvent):Void
   {
     super.onCreate(event);
+  }
 
-    var queue:CutsceneQueue = new CutsceneQueue();
-    queue.queueCutscene('thornsIntro');
-    queue.queueCutscene('thorns', CutsceneType.CONVERSATION);
-    PlayState.instance.cutscenePlayer.setAutoPlayQueue(queue, SongState.Starting);
+  function transitionToDialogue() {
+
+    trace('Transitioning to dialogue.');
+
+    PlayState.instance.gameplayState.enterCutscene();
+    PlayState.instance.legacyCutscenePlaying = true;
+
+    var black:FlxSprite = new FunkinSprite(-20, -20).makeSolidColor(FlxG.width * 1.5, FlxG.height * 1.5, 0xFF000000);
+    black.cameras = [PlayState.instance.camCutscene];
+    black.zIndex = 1000000;
+    PlayState.instance.add(black);
+
+    black.alpha = 1.0;
+
+    var tweenFunction = function(x)
+    {
+      var xSnapped = Math.floor(x * 8) / 8;
+      // black.alpha = 1.0 - xSnapped;
+    };
+
+    new FlxTimer().start(0.25, _ ->
+    {
+      PlayState.instance.remove(black);
+      RetroCameraFade.fadeBlack(PlayState.instance.camGame, 12, 2);
+    });
+
+    FlxTween.num(0.0, 1.0, 2.0, {
+      ease: FlxEase.linear,
+      startDelay: 0.25,
+      onComplete: function(input)
+      {
+        PlayState.instance.legacyCutscenePlaying = false;
+        var queue:CutsceneQueue = new CutsceneQueue('thornsIntro');
+        queue.queueCutscene('thorns', CutsceneType.CONVERSATION);
+        PlayState.instance.cutscenePlayer.playQueue(queue);
+      }
+    }, tweenFunction);
   }
 }

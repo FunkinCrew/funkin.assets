@@ -57,7 +57,7 @@ class RosesSong extends Song
     return results;
   }
 
-    override function onCreate(event:ScriptEvent):Void
+  override function onCreate(event:ScriptEvent):Void
   {
     var targetDialogue:String = 'roses';
 
@@ -76,23 +76,11 @@ class RosesSong extends Song
       HapticUtil.vibrate(0.1, 0.5, 1, 1);
     });
     PlayState.instance.cutscenePlayer.setAutoPlayQueue(queue, SongState.Starting);
-    }
-  }
-  /**
-   * Don't replay the cutscene between restarts.
-   */
-  override function onSongRetry(event:ScriptEvent)
-  {
-    super.onSongRetry(event);
 
-    hasPlayedCutscene = true;
-  }
+    var endingQueue:CutsceneQueue = new CutsceneQueue('rosesOutro');
+    endingQueue.queueCutscene('rosesOutro');
+    PlayState.instance.cutscenePlayer.setAutoPlayQueue(endingQueue, SongState.Ending);
 
-  /**
-   * Replay the cutscene after leaving the song.
-   */
-  override function onCreate(event:ScriptEvent):Void
-  {
     super.onCreate(event);
   }
 

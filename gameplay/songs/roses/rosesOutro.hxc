@@ -7,7 +7,7 @@ import funkin.play.PlayState;
 import funkin.assets.Assets.AssetType;
 import funkin.assets.Paths as NewPaths;
 
-class ThornsIntro extends Cutscene
+class RosesOutro extends Cutscene
 {
   var red:FunkinSprite;
   var senpaiCrazy:FunkinSprite;
@@ -32,7 +32,7 @@ class ThornsIntro extends Cutscene
 
   public function new()
   {
-    super('thornsIntro');
+    super('rosesOutro');
   }
 
   public function prepareSprites():Void
@@ -92,6 +92,30 @@ class ThornsIntro extends Cutscene
     initializeSequence();
 
     sequence.onComplete.removeAll();
+
+    final fadeTicks:Int = 10;
+    final fadeTickInterval:Float = 0.15;
+    final fadeAlphaPerTick:Float = 1 / fadeTicks;
+
+    for (i in 0...fadeTicks)
+    {
+      final currentTick:Int = i + 1;
+      final targetTime:Float = currentTick * fadeTickInterval;
+
+      addSequenceEvent(targetTime, () -> {
+        if (currentTick >= fadeTicks)
+        {
+          // Final tick: snap to exact values to avoid float drift.
+          PlayState.instance.camHUD.alpha = 0;
+          red.alpha = 1;
+        }
+        else
+        {
+          PlayState.instance.camHUD.alpha = 1 - (fadeAlphaPerTick * currentTick);
+          red.alpha = fadeAlphaPerTick * currentTick;
+        }
+      });
+    }
 
     final alphaPerTick:Float = 0.15;
     final senpaiAppearTicks:Int = Math.round(1 / alphaPerTick);
