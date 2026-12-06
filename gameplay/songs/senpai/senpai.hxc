@@ -72,6 +72,7 @@ class SenpaiSong extends Song
     trace('Transitioning to dialogue.');
 
     PlayState.instance.gameplayState.enterCutscene();
+    PlayState.instance.legacyCutscenePlaying = true;
 
     var black:FlxSprite = new FunkinSprite(-20, -20).makeSolidColor(FlxG.width * 1.5, FlxG.height * 1.5, 0xFF000000);
     black.cameras = [PlayState.instance.camCutscene];
@@ -97,6 +98,7 @@ class SenpaiSong extends Song
       startDelay: 0.25,
       onComplete: function(input)
       {
+        PlayState.instance.legacyCutscenePlaying = false;
         var queue:CutsceneQueue = new CutsceneQueue('senpaiIntro');
         queue.queueCutscene('senpai', CutsceneType.CONVERSATION);
         PlayState.instance.cutscenePlayer.playQueue(queue);
