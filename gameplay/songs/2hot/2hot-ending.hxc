@@ -136,7 +136,7 @@ class TwoHotEndingCutscene extends Cutscene
     if (blackScreen != null) blackScreen.visible = false;
     if (video != null)
     {
-      // remove(video);
+      video.alpha = 0;
       if (restarting) video.restartPlayback();
       else
         video.startPlayback();
@@ -158,7 +158,10 @@ class TwoHotEndingCutscene extends Cutscene
     FullScreenScaleMode.removeCutouts();
     resetPauseButton();
     if (blackScreen != null) blackScreen.visible = false;
-    if (video != null) video.hideBitmap();
+    if (video != null) {
+      video.alpha = 0;
+      video.hideBitmap();
+    }
 
     restoreStageState();
   }
