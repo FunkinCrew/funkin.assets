@@ -9,7 +9,6 @@ import funkin.graphics.FunkinSprite;
 import funkin.play.cutscene.CutsceneQueue;
 import funkin.play.cutscene.type.CutsceneType;
 import funkin.play.cutscene.VideoCutscene;
-import funkin.play.song.LitUpSong;
 import funkin.play.GameOverSubState;
 import funkin.play.PlayState;
 import funkin.play.PlayStatePlaylist;
