@@ -59,6 +59,12 @@ class RosesPicoMixSong extends Song
 
       HapticManager.instance.playVibration(0.1, 0.5, 1, 0);
     });
+
+    queue.cutsceneList[0].onCutsceneRestarted.add(() -> {
+      FunkinSound.playSoundOnce(NewPaths.sound('gameplay/dialogue/boxes/roses/angry-appear'), {volume: 1.0});
+
+      HapticManager.instance.playVibration(0.1, 0.5, 1, 0);
+    });
     PlayState.instance.cutscenePlayer.setAutoPlayQueue(queue, SongState.Starting);
 
     super.onCreate(event);
