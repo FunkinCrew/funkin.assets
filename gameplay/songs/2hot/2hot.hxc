@@ -28,7 +28,6 @@ class TwoHOTSong extends Song
 {
   var hasPlayedCutscene:Bool = false;
   var cutsceneConductor:Null<Conductor>;
-  var gunTimer:FlxTimer;
   var canVibrationPreset:VibrationPreset = {
     period: 0.1,
     duration: 0.1,
@@ -106,7 +105,7 @@ class TwoHOTSong extends Song
     super.onSongRetry(event);
 
     removeCans();
-    gunCocked = false;
+    bulletsCocked = 0;
   }
 
   override function onSongEnd(event:CountdownScriptEvent):Void
@@ -235,10 +234,10 @@ class TwoHOTSong extends Song
   {
     removeCans();
 
-    gunCocked = false;
+    bulletsCocked = 0;
   }
 
-  var gunCocked:Bool = false;
+  var bulletsCocked:Int = 0;
   var spawnedCans:Array<SpraycanAtlasSprite> = [];
 
   override function onNoteHit(event:HitNoteScriptEvent):Void
@@ -270,13 +269,10 @@ class TwoHOTSong extends Song
       case 'weekend-1-kneecan':
         // Do nothing, but place this such that the animation plays at the right time.
       case 'weekend-1-cockgun': // lol
-        gunCocked = true;
-        gunTimer = new FlxTimer().start(1.0, function()
-        {
-          gunCocked = false;
-        });
+        bulletsCocked++;
+
       case 'weekend-1-firegun':
-        if (gunCocked)
+        if (bulletsCocked > 0)
         {
           trace('Firing gun!');
           shootNextCan();
@@ -388,6 +384,8 @@ class TwoHOTSong extends Song
   {
     var can = getNextCanWithState(STATE_ARCING);
 
+    bulletsCocked--;
+
     if (can != null)
     {
       can.currentState = STATE_SHOT;
@@ -441,17 +439,14 @@ class TwoHOTSong extends Song
       case 'weekend-1-cockgun':
         event.healthChange = 0.0; // We cause health loss later.
       case 'weekend-1-firegun':
-        gunCocked = false;
         event.healthChange = 0.0; // We cause health loss elsewhere.
         missNextCan();
         takeCanDamage();
       case 'weekend-1-firegun-hip':
-        gunCocked = false;
         event.healthChange = 0.0; // We cause health loss elsewhere.
         missNextCan();
         takeCanDamage();
       case 'weekend-1-firegun-far':
-        gunCocked = false;
         event.healthChange = 0.0; // We cause health loss elsewhere.
         missNextCan();
         takeCanDamage();
@@ -527,19 +522,5 @@ class TwoHOTSong extends Song
     warmUpCan.alpha = 0.000001;
     PlayState.instance.currentStage.add(warmUpCan);
     warmUpCan.playCanStart();
-  }
-
-  override function onPause(event:PauseScriptEvent)
-  {
-    super.onPause();
-
-    gunTimer?.active = false;
-  }
-
-  override function onResume(event:ScriptEvent)
-  {
-    super.onResume();
-
-    gunTimer?.active = true;
   }
 }
