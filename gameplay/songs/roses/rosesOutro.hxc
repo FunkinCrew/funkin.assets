@@ -192,8 +192,6 @@ class RosesOutro extends Cutscene
     PlayState.instance.camGame.filters = [];
     senpaiSound.destroy();
 
-    trace("Im frickin ending!");
-
     super.onCutsceneEnd(event);
   }
 }
