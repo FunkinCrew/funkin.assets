@@ -58,10 +58,24 @@ class ThornsSong extends Song
     }
   }
 
+  /**
+   * Don't replay the cutscene between restarts.
+   */
+  override function onSongRetry(event:ScriptEvent)
+  {
+    super.onSongRetry(event);
 
-  public function onCreate(event:ScriptEvent):Void
+    hasPlayedCutscene = true;
+  }
+
+  /**
+   * Replay the cutscene after leaving the song.
+   */
+  override function onCreate(event:ScriptEvent):Void
   {
     super.onCreate(event);
+
+    hasPlayedCutscene = false;
   }
 
   function transitionToDialogue() {
