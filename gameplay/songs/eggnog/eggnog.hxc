@@ -60,7 +60,7 @@ class EggnogSong extends Song
       PlayState.instance.isInCutscene = true;
       PlayState.instance.camHUD.visible = false;
 
-      FunkinSound.playSoundOnce(Paths.sound('gameplay/stages/mallEvil/sounds/lights-off'), 1.0, () ->
+      FunkinSound.playOnce(Paths.sound('gameplay/stages/mallEvil/sounds/lights-off'), 1.0, () ->
       {
         shouldEndSong = true;
         PlayState.instance.endSong(true);
