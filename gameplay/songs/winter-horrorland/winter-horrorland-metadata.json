@@ -5,17 +5,19 @@
   "charter": "ninjamuffin99 + MtH",
   "offsets": {},
   "playData": {
+    "songVariations": [],
     "difficulties": ["easy", "normal", "hard"],
     "characters": {
       "player": "bf-christmas",
       "girlfriend": "gf-christmas",
       "opponent": "monster-christmas",
+      "altInstrumentals": [],
       "opponentVocals": ["monster-christmas"],
       "playerVocals": ["bf-christmas"]
     },
     "stage": "mallEvil",
     "noteStyle": "funkin",
-    "ratings": { "easy": 1, "normal": 2, "hard": 2 },
+    "ratings": { "easy": 1, "normal": 2, "hard": 3 },
     "album": "volume2"
   },
   "generatedBy": "Friday Night Funkin' - v0.8.1",

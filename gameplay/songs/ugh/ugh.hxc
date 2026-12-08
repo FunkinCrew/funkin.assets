@@ -16,14 +16,14 @@ class UghSong extends Song
     hasPlayedCutscene = false;
   }
 
-  function queryAssets(type:AssetType):Array<AssetPath>
+  public static function queryAssets(type:funkin.assets.Assets.AssetType, entryId:String, ?params:SongEntryParams):Array<AssetPath>
   {
-    var results = super.queryAssets(type);
+    var results:Array<AssetPath> = Song.queryAssets(type, entryId, params);
 
     switch (type)
     {
       case "VIDEO":
-        results = results.concat([NewPaths.video('gameplay/songs/ugh/cutscene', 'mkv')]);
+        results.push(NewPaths.video('gameplay/songs/ugh/cutscene', 'mkv'));
       default:
         // nothing
     }
@@ -35,7 +35,7 @@ class UghSong extends Song
   {
     var results:Array<String> = super.listAltInstrumentalIds(difficultyId, variationId);
 
-    if (difficultyId == 'easy' || difficultyId == 'normal' || difficultyId == 'hard')
+    if (Constants.DEFAULT_DIFFICULTY_LIST.contains(difficultyId))
     {
       var hasBeatenPicoMix = Save.instance.hasBeatenSong(this.id, null, 'pico');
 

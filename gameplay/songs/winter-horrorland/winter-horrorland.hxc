@@ -56,7 +56,8 @@ class WinterHorrorlandSong extends Song
    */
   function playHorrorStartCutscene():Void
   {
-    PlayState.instance.isInCutscene = true;
+    PlayState.instance.gameplayState.enterCutscene();
+    PlayState.instance.camHUD.visible = false;
 
     blackScreen = new FlxSprite(-200, -200).makeGraphic(FlxG.width * 2, FlxG.height * 2, FlxColor.BLACK);
     blackScreen.scrollFactor.set(0, 0);
@@ -75,7 +76,8 @@ class WinterHorrorlandSong extends Song
 
       // Play the Sound effect.
       HapticUtil.vibrate(0.1, 0.5, 1, 1);
-      if (!Assets.exists(Paths.sound('gameplay/stages/mallEvil/sounds/lights-on')))
+
+      FunkinSound.playSoundOnce(NewPaths.sound('gameplay/stages/mallEvil/sounds/lights-on'), {volume: 1.0, onComplete: function()
       {
         startHorrorland();
       }

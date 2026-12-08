@@ -1,24 +1,28 @@
 {
-  "version": "2.2.4",
+  "version": "2.2.8",
   "songName": "Monster",
   "artist": "Bassetfilms",
-  "charter": "ChaoticGamerCG + MtH + Spazkid",
+  "charter": "Kade",
   "offsets": {},
   "playData": {
+    "songVariations": [],
     "difficulties": ["easy", "normal", "hard"],
     "characters": {
       "player": "bf",
       "girlfriend": "gf",
       "opponent": "monster",
+      "altInstrumentals": [],
       "opponentVocals": ["monster"],
       "playerVocals": ["bf"]
     },
     "stage": "spookyMansion",
     "noteStyle": "funkin",
-    "ratings": { "easy": 1, "normal": 2, "hard": 2 },
-    "album": "volume2"
+    "ratings": { "easy": 1, "normal": 1, "hard": 3 },
+    "album": "volume2",
+    "previewStart": 0.234602668755228,
+    "previewEnd": 0.299483667829459
   },
-  "generatedBy": "Friday Night Funkin' - v0.8.1",
+  "generatedBy": "Friday Night Funkin' - v0.8.7",
   "timeChanges": [
     { "t": 0, "b": 0, "bpm": 95, "bt": [4, 4, 4, 4] },
     { "t": 41770, "b": 66.1358, "bpm": 95, "bt": [4, 4, 4, 4] },
