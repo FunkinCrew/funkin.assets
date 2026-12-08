@@ -13,6 +13,7 @@ import funkin.effects.RetroCameraFade;
 import funkin.assets.Assets.AssetType;
 import funkin.play.cutscene.CutsceneQueue;
 import funkin.play.cutscene.type.CutsceneType;
+import funkin.data.dialogue.ConversationRegistry;
 
 class SenpaiPicoMixSong extends Song
 {
