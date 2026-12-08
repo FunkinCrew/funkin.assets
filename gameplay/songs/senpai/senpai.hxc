@@ -49,6 +49,8 @@ class SenpaiSong extends Song
   {
     super.onCountdownStart(event);
 
+    if (!PlayStatePlaylist.isStoryMode) hasPlayedCutscene = true;
+
     // Skip the cutscene if we're playtesting in the Chart Editor.
     if (PlayState.instance.isChartingMode && !hasPlayedCutscene) hasPlayedCutscene = true;
 
