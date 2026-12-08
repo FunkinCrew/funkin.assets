@@ -12,7 +12,6 @@ import funkin.assets.Assets.AssetType;
 import funkin.assets.Assets as NewAssets;
 import funkin.assets.Paths as NewPaths;
 
-
 class WinterHorrorlandSong extends Song
 {
   static var blackScreen:FlxSprite;
@@ -77,7 +76,7 @@ class WinterHorrorlandSong extends Song
       // Play the Sound effect.
       HapticUtil.vibrate(0.1, 0.5, 1, 1);
 
-      FunkinSound.playSoundOnce(NewPaths.sound('gameplay/stages/mallEvil/sounds/lights-on'), {volume: 1.0, onComplete: function()
+      if (!Assets.exists(Paths.sound('gameplay/stages/mallEvil/sounds/lights-on')))
       {
         startHorrorland();
       }
