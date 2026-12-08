@@ -82,7 +82,7 @@ class WinterHorrorlandSong extends Song
       }
       else
       {
-        FunkinSound.playSoundOnce(Paths.sound('gameplay/stages/mallEvil/sounds/lights-on'), 1.0, () ->
+        FunkinSound.playOnce(Paths.sound('gameplay/stages/mallEvil/sounds/lights-on'), 1.0, () ->
         {
           startHorrorland();
         });
