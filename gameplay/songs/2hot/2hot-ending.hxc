@@ -9,7 +9,7 @@ import funkin.ui.FullScreenScaleMode;
 import funkin.assets.Paths as NewPaths;
 
 /**
- * The ending cutscene for 2ho
+ * The ending cutscene for 2hot
  */
 class TwoHotEndingCutscene extends Cutscene
 {
@@ -115,7 +115,7 @@ class TwoHotEndingCutscene extends Cutscene
 
     addSequenceEvent(VIDEO_REVEAL_TIME, function()
     {
-      trace('Revealing thevideo');
+      trace('Revealing the video');
 
       if (blackScreen != null) blackScreen.visible = true;
       if (video != null) {
