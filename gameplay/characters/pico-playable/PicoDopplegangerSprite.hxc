@@ -71,7 +71,7 @@ class PicoDopplegangerSprite extends FunkinSprite
 
         new FlxTimer(timerManager).start(3.7, _ ->
         {
-          cutsceneSounds = FunkinSound.load(NewPaths.sound('gameplay/stages/phillyTrainErect/cutscene/pico-cigarette-2'), {volume: 1.0, looped: false, autoDestroy: true, autoPlay: true});
+          cutsceneSounds = FunkinSound.loadSound(NewPaths.sound('gameplay/stages/phillyTrainErect/cutscene/pico-cigarette-2'), {volume: 1.0, looped: false, autoDestroy: true, autoPlay: true});
         });
         new FlxTimer(timerManager).start(8.75, _ ->
         {
