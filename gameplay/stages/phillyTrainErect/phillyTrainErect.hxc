@@ -245,7 +245,7 @@ class PhillyTrainErectStage extends Stage
     }
     else
     {
-      cutsceneMusic = FunkinSound.loadSound(NewPaths.sound("gameplay/stages/phillyTrainErect/cutscene/cutscene/cutscene2"), {looped: true});
+      cutsceneMusic = FunkinSound.loadSound(NewPaths.sound("gameplay/stages/phillyTrainErect/cutscene/cutscene/cutscene2"), {looped: false});
     }
     cutsceneMusic.volume = 1;
     cutsceneMusic.play(false);
