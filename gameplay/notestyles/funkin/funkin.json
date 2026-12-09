@@ -18,7 +18,7 @@
       "assetPath": "gameplay/notestyles/funkin/note-strumline",
       "scale": 0.7,
       "renderType": "animateatlas",
-      "offsets": [-6, -14],
+      "offsets": [-9, -4],
       "data": {
         "leftStatic": { "prefix": "Left Static" },
         "leftPress": { "prefix": "Left Pressed" },
@@ -41,8 +41,7 @@
     "holdNote": {
       "assetPath": "gameplay/notestyles/funkin/note-holds",
       "scale": 0.7,
-      "data": {},
-      "offsets": [0, 0]
+      "offsets": [3, 0]
     },
     "noteSplash": {
       "assetPath": "gameplay/notestyles/funkin/note-splashes",
@@ -70,6 +69,7 @@
     },
     "holdNoteCover": {
       "assetPath": "",
+      "offsets": [-1, 0],
       "data": {
         "enabled": true,
         "left": {
