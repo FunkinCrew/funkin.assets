@@ -22,6 +22,7 @@
     <menu-item id="menubarItemOpenCharacter" text="Open Character..." />
     <menu-item id="menubarItemOpenStage" text="Open Stage..." />
     <menu id="menubarOpenRecent" text="Open Recent" />
+    <menu-item id="menubarItemOpenBackups" text="Open Backups Folder" tooltip="Show the folder auto-saves and crash backups are written to." />
     <menu-separator />
     <menu-item id="menubarItemSave" text="Save" shortcutText="Ctrl+S" />
     <menu text="Save As">

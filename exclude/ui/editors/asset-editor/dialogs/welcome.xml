@@ -14,6 +14,7 @@
 				<vbox width="100%" style="spacing: 6px;">
 					<link id="welcomeOpenCharacter" width="100%" text="Open Character..." tooltip="Open a .fnfchar, or a character JSON saved from the editor with its textures beside it." />
 					<link id="welcomeOpenStage" width="100%" text="Open Stage..." tooltip="Open a .fnfs or a stage JSON. Textures inside or beside it are used, or the game's if they aren't there." />
+					<link id="welcomeRestoreBackup" width="100%" text="Restore Backup" tooltip="Open the characters and stages from the latest auto-save." hidden="true" />
 				</vbox>
 			</card>
 		</vbox>
