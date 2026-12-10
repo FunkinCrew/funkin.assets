@@ -52,7 +52,7 @@
   </menu>
 
   <menu text="Help">
-    <menu-item id="menubarItemWelcomeDialog" text="Welcome Dialog" />
+    <menu-item id="menubarItemWelcomeDialog" text="Welcome Dialog" shortcutText="Ctrl+N" />
     <menu-item id="menubarItemUserGuide" text="User Guide" shortcutText="F1" />
   </menu>
 </menubar>

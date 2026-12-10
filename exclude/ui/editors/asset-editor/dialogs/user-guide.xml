@@ -12,6 +12,7 @@
 				</header>
 				<data>
 					<item action="Show User Guide" keybind="F1" />
+					<item action="Open Welcome Dialog" keybind="Ctrl + N" />
 					<item action="Save Selected Object" keybind="Ctrl + S" />
 					<item action="Save Selected Object As..." keybind="Ctrl + Shift + S" />
 					<item action="Undo" keybind="Ctrl + Z" />
@@ -45,6 +46,27 @@
 					<item action="Flip Character (Metadata or Animation tab)" keybind="G" />
 					<item action="Toggle Preview (Animation tab)" keybind="P" />
 					<item action="Toggle Onion Skin (Animation tab)" keybind="F" />
+					<item action="Drag Offset (Animation tab)" keybind="Left Click and Drag on the Character" />
+					<item action="Move Character (Metadata tab)" keybind="Left Click and Drag on the Selected Character" />
+					<item action="Select Prop or Character (Build tab)" keybind="Left Click" />
+					<item action="Move Prop or Character (Build tab)" keybind="Left Click and Drag" />
+					<item action="Select Prop Underneath (Build tab)" keybind="Alt + Left Click" />
+					<item action="Select Character Outside the Stage (Build tab)" keybind="Double Click" />
+					<item action="Move Selection by 5 (Build tab)" keybind="Arrow Keys" />
+					<item action="Move Selection by 1 (Build tab)" keybind="Ctrl + Arrow Keys" />
+					<item action="Move Selection by 10 (Build tab)" keybind="Shift + Arrow Keys" />
+					<item action="Move Selection Forward/Back a Layer (Build tab)" keybind="Shift + Mouse Wheel" />
+					<item action="Reorder Props and Characters (Build tab)" keybind="Drag Rows in the List" />
+					<item action="Copy/Paste/Hide/Lock/Delete Prop (Build tab)" keybind="Right Click" />
+					<item action="Next Prop Animation (Build tab, Animations open)" keybind="E/]" />
+					<item action="Previous Prop Animation (Build tab, Animations open)" keybind="Q/[" />
+					<item action="Play Prop Idle (Build tab, Animations open)" keybind="Space" />
+					<item action="Replay Prop Animation (Build tab, Animations open)" keybind="Enter" />
+					<item action="Move Prop Animation Offset (Build tab, Animations open)" keybind="Arrow Keys (Ctrl for 1, Shift for 10)" />
+					<item action="Flip Prop (Build tab, Animations open)" keybind="G" />
+					<item action="Move Game Camera (Show Game Camera)" keybind="Left Click and Drag" />
+					<item action="Move Game Camera Without Snapping (Show Game Camera)" keybind="Alt + Left Click and Drag" />
+					<item action="Click Through the Game Camera (Show Game Camera)" keybind="Shift + Left Click" />
 				</data>
 			</tableview>
 		</box>
