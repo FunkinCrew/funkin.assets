@@ -135,6 +135,11 @@
                             <number-stepper id="metaOffsetY" pos="0" step="1" min="-9999" max="9999" width="50%" tooltip="The global offset to the character's position." />
                         </hbox>
                         <hbox width="100%">
+                            <label text="Workspace X/Y" width="110" verticalAlign="center" />
+                            <number-stepper id="metaWorkspaceX" pos="0" step="1" min="-99999" max="99999" width="50%" tooltip="Where the character is in the workspace. Not saved. Locked while the character is on a stage." />
+                            <number-stepper id="metaWorkspaceY" pos="0" step="1" min="-99999" max="99999" width="50%" tooltip="Where the character is in the workspace. Not saved. Locked while the character is on a stage." />
+                        </hbox>
+                        <hbox width="100%">
                             <label text="Camera offsets" width="110" verticalAlign="center" />
                             <number-stepper id="metaCameraOffsetX" pos="0" step="1" min="-9999" max="9999" width="50%" tooltip="Moves the camera while it focuses on this character." />
                             <number-stepper id="metaCameraOffsetY" pos="0" step="1" min="-9999" max="9999" width="50%" tooltip="Moves the camera while it focuses on this character." />
