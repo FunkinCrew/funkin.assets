@@ -48,7 +48,7 @@ class RosesPicoMixSong extends Song
   {
     var targetDialogue:String = 'roses-pico';
 
-    if (!Preferences.value) targetDialogue += "-censored";
+    if (!Preferences.naughtyness) targetDialogue += "-censored";
 
     trace('Playing dialogue...');
 
