@@ -6,16 +6,19 @@ import funkin.util.HapticUtil;
 import funkin.audio.FunkinSound;
 import funkin.Conductor;
 import funkin.graphics.FunkinSprite;
-import funkin.play.cutscene.CutsceneType;
+import funkin.play.cutscene.CutsceneQueue;
+import funkin.play.cutscene.type.CutsceneType;
 import funkin.play.cutscene.VideoCutscene;
 import funkin.play.GameOverSubState;
 import funkin.play.PlayState;
 import funkin.play.PlayStatePlaylist;
 import funkin.play.song.Song;
+import funkin.play.song.Song.SongState;
 import funkin.play.stage.StageProp;
 import funkin.save.Save;
 import funkin.ui.FullScreenScaleMode;
 import funkin.memory.FunkinMemory;
+
 //
 // ~Imports for the new Paths system.~
 // Temporary import aliases until we decide to remove backwards compatibility for mods.
@@ -85,8 +88,6 @@ class TwoHOTSong extends Song
   public function new()
   {
     super('2hot');
-
-    hasPlayedCutscene = false;
   }
 
   override function listDifficulties(variationId:String, variationIds:Array<String>, showLocked:Bool, showHidden:Bool):Array<String>
@@ -106,119 +107,6 @@ class TwoHOTSong extends Song
 
     removeCans();
     bulletsCocked = 0;
-  }
-
-  override function onSongEnd(event:CountdownScriptEvent):Void
-  {
-    super.onSongEnd(event);
-
-    if (!PlayStatePlaylist.isStoryMode) hasPlayedCutscene = true;
-
-    if (!hasPlayedCutscene)
-    {
-      PlayState.instance.gameplayState.enterCutscene();
-
-      hasPlayedCutscene = true;
-
-      event.cancel();
-
-      // start the video cutscene and hide it so the other stuff can happen after
-      startCutscene();
-    }
-    else
-    {
-      // Make sure the cutscene can play again next time!
-      hasPlayedCutscene = false;
-      // DO NOT CANCEL THE EVENT!
-    }
-  }
-
-  function endCutscene():Void
-  {
-    VideoCutscene.onVideoStarted.removeAll();
-    VideoCutscene.hideVideo();
-
-    // This ensures Nene plays 'danceLeft' so that she syncs correctly with the cutscene video
-    @:privateAccess
-    PlayState.instance.currentStage.getGirlfriend().hasDanced = false;
-    PlayState.instance.currentStage.getGirlfriend().dance(true);
-
-    new FlxTimer().start(1, function(tmr)
-    {
-      PlayState.instance.tweenCameraToPosition(1539, 833.5, 2, FlxEase.quadInOut);
-      PlayState.instance.tweenCameraZoom(0.69, 2, true, FlxEase.quadInOut);
-    });
-
-    new FlxTimer().start(2, function(tmr)
-    {
-      PlayState.instance.currentStage.getBoyfriend().playAnimation('intro1', true, true);
-      #if mobile
-      FlxTween.tween(PlayState.instance.pauseButton, {
-        x: (FlxG.width - PlayState.instance.pauseButton.width) - (40 + (FullScreenScaleMode.gameCutoutSize.x / 2))
-      }, 3.0, {
-        ease: FlxEase.quintOut
-      });
-      #end
-      FullScreenScaleMode.addCutouts(3.0, FlxEase.quintOut);
-    });
-
-    new FlxTimer().start(2.5, function(tmr)
-    {
-      PlayState.instance.currentStage.getDad().playAnimation('pissed', true, true);
-    });
-
-    new FlxTimer().start(6, function(tmr)
-    {
-      trace('Pausing ending to play a video cutscene (`2hot`)');
-
-      var bgSprite = new FunkinSprite(-100, -100);
-      bgSprite.makeSolidColor(2000, 2500, 0xFF000000);
-      bgSprite.cameras = [PlayState.instance.camHUD]; // Show over the HUD.
-      bgSprite.zIndex = 1000000;
-      PlayState.instance.add(bgSprite);
-      PlayState.instance.refresh();
-
-      VideoCutscene.showVideo();
-    });
-  }
-
-  function startCutscene():Void
-  {
-    VideoCutscene.onVideoStarted.add(endCutscene);
-    VideoCutscene.onVideoEnded.addOnce(function()
-    {
-      #if mobile
-      PlayState.instance.pauseButton.x = (FlxG.width - PlayState.instance.pauseButton.width) - Math.max(40, FullScreenScaleMode.gameNotchSize.x);
-      #end
-
-      FullScreenScaleMode.removeCutouts();
-    });
-
-    cutsceneConductor = new Conductor();
-    cutsceneConductor.forceBPM(86.5);
-    cutsceneConductor.onBeatHit.add(() ->
-    {
-      if (PlayState.instance.currentStage.getGirlfriend().isAnimationFinished())
-      {
-        PlayState.instance.currentStage.getGirlfriend().dance(true);
-      }
-    });
-
-    PlayState.instance.camHUD.visible = false;
-
-    PlayState.instance.gameplayState.enterCutscene();
-
-    hasPlayedCutscene = true;
-
-    PlayState.instance.currentStage.getBoyfriend().danceEvery = 0;
-    PlayState.instance.currentStage.getDad().danceEvery = 0;
-
-    startVideo();
-  }
-
-  function startVideo():Void
-  {
-    VideoCutscene.play(NewPaths.video('gameplay/songs/2hot/cutscene'), CutsceneType.ENDING);
   }
 
   function removeCans():Void
@@ -301,11 +189,6 @@ class TwoHOTSong extends Song
     }
 
     return null;
-  }
-
-  override function onUpdate(event:UpdateScriptEvent):Void
-  {
-    cutsceneConductor?.update(cutsceneConductor.songPosition + event.elapsed * 1000);
   }
 
   function darkenStageProps():Void
@@ -490,8 +373,9 @@ class TwoHOTSong extends Song
   {
     super.onCreate(event);
 
-    hasPlayedCutscene = false;
-    cutsceneConductor = null;
+    var endingQueue:CutsceneQueue = new CutsceneQueue('2hotEnding');
+    endingQueue.queueCutscene('2hot-ending', CutsceneType.CUSTOM);
+    PlayState.instance.cutscenePlayer.setAutoPlayQueue(endingQueue, SongState.Ending);
 
     // Precache the assets for the song.
     NewAssets.cacheFlxGraphic(NewPaths.image('gameplay/songs/2hot/graphics/can-impact'));

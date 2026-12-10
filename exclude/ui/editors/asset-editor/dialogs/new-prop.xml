@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<dialog width="460" title="New Prop">
+	<vbox width="100%" style="spacing: 6px; padding: 4px;">
+		<hbox width="100%">
+			<label text="Kind" width="100" verticalAlign="center" />
+			<dropdown id="newPropKind" width="100%">
+				<data>
+					<item text="Image" />
+					<item text="Animated" />
+					<item text="Solid color" />
+				</data>
+			</dropdown>
+		</hbox>
+
+		<hbox id="newPropTextureRow" width="100%">
+			<label text="Texture" width="100" verticalAlign="center" />
+			<label id="newPropTexture" text="None" width="100%" verticalAlign="center" style="color: #888888;" />
+		</hbox>
+		<hbox id="newPropBrowseRow" width="100%">
+			<button id="newPropBrowseImage" text="Load PNG..." width="100%" tooltip="Choose a PNG image." />
+			<button id="newPropBrowseXml" text="Load XML..." width="50%" tooltip="Choose a Sparrow spritesheet XML, with its PNG beside it." />
+			<button id="newPropBrowseFolder" text="Load Folder..." width="50%" tooltip="Choose a texture atlas folder, with an Animation.json in it." />
+		</hbox>
+
+		<hbox id="newPropColorRow" width="100%" hidden="true">
+			<label text="Color" width="100" verticalAlign="center" />
+			<label id="newPropColor" text="#FFFFFF" width="100%" verticalAlign="center" style="color: #888888;" />
+			<button id="newPropPickColor" text="Pick..." />
+		</hbox>
+		<hbox id="newPropSizeRow" width="100%" hidden="true">
+			<label text="Size" width="100" verticalAlign="center" />
+			<number-stepper id="newPropWidth" pos="256" step="1" min="1" max="99999" width="50%" tooltip="The width of the rectangle, in pixels." />
+			<number-stepper id="newPropHeight" pos="256" step="1" min="1" max="99999" width="50%" tooltip="The height of the rectangle, in pixels." />
+		</hbox>
+
+		<hbox width="100%">
+			<label text="Name" width="100" verticalAlign="center" />
+			<textfield id="newPropName" width="100%" placeholder="Unnamed" tooltip="Scripts find the prop by this name." />
+		</hbox>
+		<hbox width="100%">
+			<label text="Z-Index" width="100" verticalAlign="center" />
+			<number-stepper id="newPropZIndex" pos="0" step="1" min="-99999" max="99999" width="100%" tooltip="Higher z-indexes are drawn in front." />
+		</hbox>
+
+		<hbox width="100%">
+			<label id="newPropError" text="" width="100%" verticalAlign="center" style="color: #E06060;" />
+			<button id="newPropCancel" text="Cancel" />
+			<button id="newPropCreate" text="Create" />
+		</hbox>
+	</vbox>
+</dialog>

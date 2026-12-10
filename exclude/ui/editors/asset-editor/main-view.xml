@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vbox width="100%" height="100%">
 	<import source="components/menu.xml" />
-	<spacer height="100%" />
-	<import source="components/bottom-bar.xml" />
+	<CameraViewport id="mainView" width="100%" height="100%" />
 </vbox>

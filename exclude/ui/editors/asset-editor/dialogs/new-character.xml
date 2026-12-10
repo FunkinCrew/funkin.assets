@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<dialog width="520" height="640" title="New Character">
+	<vbox width="100%" height="100%" style="spacing: 6px; padding: 4px;">
+		<hbox width="100%">
+			<label text="Texture" width="100" verticalAlign="center" />
+			<textfield id="newCharacterPath" width="100%" placeholder="Texture atlas folder or spritesheet XML" tooltip="Press Enter to load it." />
+			<button id="newCharacterBrowseFolder" text="Folder..." tooltip="Choose a texture atlas folder (with an Animation.json)." />
+			<button id="newCharacterBrowseXml" text="XML..." tooltip="Choose a spritesheet XML (with a PNG of the same name)." />
+		</hbox>
+		<hbox width="100%">
+			<label text="" width="100" />
+			<label id="newCharacterStatus" text="Choose a texture to start." width="100%" style="color: #888888;" />
+		</hbox>
+		<hbox width="100%">
+			<label text="Character ID" width="100" verticalAlign="center" />
+			<textfield id="newCharacterId" width="100%" placeholder="my-character" tooltip="Lowercase letters, numbers, dashes and underscores." />
+		</hbox>
+		<hbox width="100%">
+			<label text="Name" width="100" verticalAlign="center" />
+			<textfield id="newCharacterName" width="100%" placeholder="My Character" />
+		</hbox>
+		<hbox width="100%">
+			<label text="Variation of" width="100" verticalAlign="center" />
+			<button id="newCharacterVariationOf" text="None" width="100%" tooltip="Copy another character's data, and make this a variation of it." />
+		</hbox>
+		<hbox id="newCharacterVariationNameRow" width="100%" hidden="true">
+			<label text="Variation name" width="100" verticalAlign="center" />
+			<textfield id="newCharacterVariationName" width="100%" placeholder="Dark" tooltip="The name shown when picking this variation." />
+		</hbox>
+		<label id="newCharacterVariationNote" text="" width="100%" height="100%" hidden="true" style="color: #888888; padding: 4px;" />
+
+		<frame id="newCharacterExtraFrame" text="Extra Textures" width="100%">
+			<vbox width="100%" style="spacing: 4px;">
+				<vbox id="newCharacterExtraTextures" width="100%" style="spacing: 2px;" />
+				<hbox width="100%">
+					<label id="newCharacterExtraStatus" text="For characters split across several textures." width="100%" verticalAlign="center" style="color: #888888;" />
+					<button id="newCharacterAddFolder" text="+ Folder..." tooltip="Add a texture atlas folder." />
+					<button id="newCharacterAddXml" text="+ XML..." tooltip="Add a spritesheet XML." />
+				</hbox>
+			</vbox>
+		</frame>
+
+		<frame id="newCharacterAnimationsFrame" text="Detected Animations" width="100%" height="100%">
+			<scrollview width="100%" height="100%" contentWidth="100%">
+				<vbox id="newCharacterAnimations" width="100%" style="spacing: 2px;" />
+			</scrollview>
+		</frame>
+
+		<hbox width="100%">
+			<label id="newCharacterError" text="" width="100%" verticalAlign="center" style="color: #E06060;" />
+			<button id="newCharacterCancel" text="Cancel" />
+			<button id="newCharacterCreate" text="Create" />
+		</hbox>
+	</vbox>
+</dialog>

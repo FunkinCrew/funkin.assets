@@ -2,14 +2,15 @@ import funkin.ui.quickpanel.PanelEntry;
 import funkin.ui.transition.Transition;
 import funkin.ui.transition.Transition.TransitionType;
 import funkin.ui.quickpanel.QuickPanelState;
-import funkin.ui.quickpanel.PanelActions;
 
-
-class chartEditor extends PanelEntry
+/**
+ * The Chart Editor entry in the Quick Panel.
+ */
+class ChartEditorEntry extends PanelEntry
 {
   public function new()
   {
-    super('chartEditor');
+    super('chart-editor');
   }
 
   override public function onAccept():Void

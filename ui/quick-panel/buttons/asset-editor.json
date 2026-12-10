@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
-  "text": "Animation Editor",
+  "text": "Asset Editor",
   "icon": "animation-editor",
-  "description": "Edit positions and offsets for characters.",
+  "description": "Build and modify stages and characters.",
   "action": "none",
   "panel": "mainmenu",
   "order": 2

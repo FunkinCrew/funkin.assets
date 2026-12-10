@@ -5,12 +5,15 @@ import funkin.play.cutscene.dialogue.DialogueBox;
 import funkin.play.PlayState;
 import funkin.play.PlayStatePlaylist;
 import funkin.play.song.Song;
+import funkin.play.song.Song.SongState;
 import funkin.save.Save;
 import flixel.FlxSprite;
 import flixel.util.FlxTimer;
 import funkin.data.dialogue.ConversationRegistry;
 import funkin.effects.RetroCameraFade;
 import funkin.assets.Assets.AssetType;
+import funkin.play.cutscene.CutsceneQueue;
+import funkin.play.cutscene.type.CutsceneType;
 
 class SenpaiSong extends Song
 {
@@ -19,7 +22,7 @@ class SenpaiSong extends Song
   public static function queryAssets(type:funkin.assets.Assets.AssetType, entryId:String, ?params:SongEntryParams):Array<AssetPath>
   {
     var results:Array<AssetPath> = Song.queryAssets(type, entryId, params);
-    results = results.concat(ConversationRegistry.instance.queryAssets(type, 'senpai'));
+    results = results.concat(CutsceneQueue.queryAssets(type, 'senpai', CutsceneType.CONVERSATION));
     return results;
   }
 
@@ -46,7 +49,6 @@ class SenpaiSong extends Song
   {
     super.onCountdownStart(event);
 
-    // Skip the cutscene unless we are in Story Mode, or Pico Mix specifically.
     if (!PlayStatePlaylist.isStoryMode) hasPlayedCutscene = true;
 
     // Skip the cutscene if we're playtesting in the Chart Editor.
@@ -71,9 +73,8 @@ class SenpaiSong extends Song
   {
     trace('Transitioning to dialogue.');
 
-    PlayState.instance.disableKeys = true;
-
-    PlayState.instance.camCutscene.visible = true;
+    PlayState.instance.gameplayState.enterCutscene();
+    PlayState.instance.legacyCutscenePlaying = true;
 
     var black:FlxSprite = new FunkinSprite(-20, -20).makeSolidColor(FlxG.width * 1.5, FlxG.height * 1.5, 0xFF000000);
     black.cameras = [PlayState.instance.camCutscene];
@@ -99,15 +100,12 @@ class SenpaiSong extends Song
       startDelay: 0.25,
       onComplete: function(input)
       {
-        startDialogue();
+        PlayState.instance.legacyCutscenePlaying = false;
+        var queue:CutsceneQueue = new CutsceneQueue('senpaiIntro');
+        queue.queueCutscene('senpai', CutsceneType.CONVERSATION);
+        PlayState.instance.cutscenePlayer.playQueue(queue);
       }
     }, tweenFunction);
-  }
-
-  function startDialogue()
-  {
-    PlayState.instance.disableKeys = false;
-    PlayState.instance.startConversation('senpai');
   }
 
   /**
