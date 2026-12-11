@@ -371,7 +371,7 @@ class PicoPlayerBaseCharacter extends MultiAnimateAtlasCharacter
       casingGroup.y = this.y + 100;
       casingGroup.zIndex = this.zIndex - 1;
       addToStage(casingGroup);
-      currentStage.refresh();
+      if (!this.debug) currentStage.refresh();
     }
 
     var casing:CasingSprite = new CasingSprite(0, 0);
