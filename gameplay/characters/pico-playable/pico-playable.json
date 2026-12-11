@@ -6,9 +6,14 @@
     "id": "pico",
     "flipX": false
   },
+  "pause": {
+    "musicSuffix": "-pico"
+  },
   "death": {
     "cameraOffsets": [10, -40],
-    "cameraZoom": 1.0
+    "cameraZoom": 1.0,
+    "musicSuffix": "-pico",
+    "blueBallSuffix": "-pico"
   },
   "flipX": true,
   "renderType": "multianimateatlas",
