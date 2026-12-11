@@ -1,7 +1,5 @@
 import funkin.play.character.MultiSparrowCharacter;
 import funkin.play.PlayState;
-import funkin.play.GameOverSubState;
-import funkin.play.PauseSubState;
 import funkin.util.HapticUtil;
 import flixel.FlxSprite;
 
@@ -34,11 +32,6 @@ class BFPixelCharacter extends MultiSparrowCharacter
   override function onCreate(event:ScriptEvent)
   {
     super.onCreate(event);
-
-    GameOverSubState.musicSuffix = '-pixel';
-    GameOverSubState.blueBallSuffix = '-pixel';
-
-    PauseSubState.musicSuffix = '-pixel';
   }
 
   override function playAnimation(name:String, restart:Bool = false, ignoreOther:Bool = false, reversed:Bool = false)

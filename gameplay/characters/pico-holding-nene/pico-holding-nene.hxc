@@ -8,7 +8,6 @@ import funkin.audio.FunkinSound;
 import flixel.FlxSprite;
 import flixel.group.FlxTypedSpriteGroup;
 import flixel.effects.FlxFlicker;
-import funkin.play.PauseSubState;
 import funkin.modding.module.ModuleHandler;
 import flixel.tweens.FlxTween;
 import funkin.assets.Paths as NewPaths;
@@ -39,23 +38,12 @@ class PicoHoldingNeneCharacter extends MultiAnimateAtlasCharacter
 
     // NOTE: this.x and this.y are not properly set here.
 
-    GameOverSubState.musicSuffix = '-pico';
-    GameOverSubState.blueBallSuffix = '-pico-and-nene';
-
-    PauseSubState.musicSuffix = '-pico';
-
     this.animation.onFinish.add(onAnimationComplete);
   }
 
   override function onSongRetry(event:ScriptEvent):Void
   {
     super.onSongRetry(event);
-
-    // Reset to standard death animation.
-    GameOverSubState.musicSuffix = '-pico';
-    GameOverSubState.blueBallSuffix = '-pico-and-nene';
-
-    PauseSubState.musicSuffix = '-pico';
   }
 
   override function playAnimation(name:String, restart:Bool = false, ignoreOther:Bool = false, reversed:Bool = false)
