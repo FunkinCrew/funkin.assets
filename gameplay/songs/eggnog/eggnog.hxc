@@ -66,6 +66,7 @@ class EggnogSong extends Song
         PlayState.instance.endSong(true);
       });
     }
+}
   public static function queryAssets(type:funkin.assets.Assets.AssetType, entryId:String, ?params:SongEntryParams):Array<AssetPath>
   {
     var results:Array<AssetPath> = Song.queryAssets(type, entryId, params);
