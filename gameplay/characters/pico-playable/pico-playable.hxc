@@ -2,6 +2,7 @@ package funkin.play.character;
 
 import flixel.effects.FlxFlicker;
 import flixel.group.FlxTypedSpriteGroup;
+import flixel.tweens.FlxEase;
 import flixel.tweens.FlxTween;
 import funkin.util.Sequence;
 import funkin.audio.FunkinSound;
@@ -156,30 +157,22 @@ class PicoPlayerBaseCharacter extends MultiAnimateAtlasCharacter
     // Reset the volume of the vocals to ensure that the burps always play
     if (name == 'burpShit' || name == 'burpSmile' || name == 'burpSmileLong') PlayState.instance?.vocals?.playerVolume = 1;
 
-    if (name == 'firstDeath')
+    if (name == 'firstDeath-explosion')
     {
-      if (GameOverSubState.blueBallSuffix == '-pico-explode')
-      {
-        // Explosion death animation.
-        doExplosionDeath();
-        return;
-      }
-      else
-      {
-        // Standard death animation.
-        createDeathSprites();
-
-        GameOverSubState.instance.add(deathSpriteNene);
-        deathSpriteNene.animation.play('throw');
-      }
+      // Explosion death animation.
+      doExplosionDeath();
     }
-    else if (name == 'deathConfirm')
+    else if (name == 'firstDeath')
     {
-      if (GameOverSubState.blueBallSuffix == '-pico-explode')
-      {
-        doExplosionConfirm();
-        return;
-      }
+      // Standard death animation.
+      createDeathSprites();
+
+      GameOverSubState.instance.add(deathSpriteNene);
+      deathSpriteNene.animation.play('throw');
+    }
+    else if (name == 'deathConfirm-explosion')
+    {
+      doExplosionConfirm();
     }
 
     super.playAnimation(name, restart, ignoreOther, reversed);
@@ -248,9 +241,6 @@ class PicoPlayerBaseCharacter extends MultiAnimateAtlasCharacter
     // Suffixed death sound will already play.
     GameOverSubState.instance.resetCameraZoom();
 
-    // Move the camera up.
-    GameOverSubState.instance.cameraFollowPoint.y -= 100;
-
     HapticUtil.vibrate(0, 0.5);
 
     // Death by Darnell's can.
@@ -280,8 +270,15 @@ class PicoPlayerBaseCharacter extends MultiAnimateAtlasCharacter
     // Start the (standard) death music, 3.5 seconds after the explosion starts,
     // not when the explosion sound finishes or when the loop starts.
     GameOverSubState.instance.startDeathMusic(1.0, false);
-    singed = FunkinSound.loadSound(NewPaths.sound('gameplay/characters/pico-playable/sounds/singed'), {looped: true, autoDestroy: false, autoPlay: true});
-    // singed.fadeIn(0.5, 0.3, 1.0);
+    singed = FunkinSound.loadSound(NewPaths.sound('gameplay/characters/pico-playable/sounds/singed'), {volume: 0, looped: true, autoDestroy: false, autoPlay: true});
+
+    // Use FlxTween here instead of fadeIn.
+    // The linear fade doesn't sound quite right with the music.
+    FlxTween.tween(singed, {
+      volume: 1.0
+    }, 12, {
+      ease: FlxEase.cubeIn
+    });
   }
 
   function doExplosionConfirm():Void
@@ -335,6 +332,11 @@ class PicoPlayerBaseCharacter extends MultiAnimateAtlasCharacter
       GameOverSubState.instance.boyfriend.playAnimation('deathLoop');
     }
 
+    if (name == 'firstDeath-explosion' && frameNumber == this.animation.curAnim.numFrames - 1)
+    {
+      GameOverSubState.instance.boyfriend.playAnimation('deathLoop-explosion');
+    }
+
     if (name == 'cock' && frameNumber == 3)
     {
       createCasing();
@@ -367,8 +369,9 @@ class PicoPlayerBaseCharacter extends MultiAnimateAtlasCharacter
       casingGroup = new FlxTypedSpriteGroup();
       casingGroup.x = this.x + 250;
       casingGroup.y = this.y + 100;
-      casingGroup.zIndex = 1000;
+      casingGroup.zIndex = this.zIndex - 1;
       addToStage(casingGroup);
+      currentStage.refresh();
     }
 
     var casing:CasingSprite = new CasingSprite(0, 0);

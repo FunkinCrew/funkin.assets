@@ -24,10 +24,11 @@ class ThornsDialogueBox extends DialogueBox
     }
   }
 
-  override function onTypingComplete():Void
+  override function onDialogueTypingComplete(event:DialogueScriptEvent):Void
   {
     playAnimation('sentenceEnd');
-    super.onTypingComplete();
+
+    super.onDialogueTypingComplete(event);
   }
 
   override function onDialogueLine(event:DialogueScriptEvent):Void
@@ -49,12 +50,13 @@ class ThornsDialogueBox extends DialogueBox
     }
   }
 
-  override function onDialogueEnd(event:DialogueScriptEvent):Void
+  override function onCutsceneEnd(event:CutsceneScriptEvent):Void
   {
-    super.onDialogueEnd(event);
     // Play 'enter' in reverse
     this.textDisplay.localVisible = false;
 
     playAnimation('exit', false);
+
+    super.onCutsceneEnd(event);
   }
 }

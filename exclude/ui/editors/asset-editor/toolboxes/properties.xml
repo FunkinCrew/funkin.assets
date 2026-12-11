@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<dialog id="toolboxProperties" title="Properties" width="380" height="560">
+    <vbox width="100%" height="100%" style="spacing: 6px;">
+        <label id="propertiesEmptyLabel" text="Select a character to edit its properties." width="100%" style="color: #888888; padding: 4px;" />
+
+        <vbox id="propertiesStageBox" width="100%" height="100%" style="spacing: 6px;" hidden="true">
+            <hbox width="100%" style="padding: 4px; padding-top: 2px; border-bottom: 1px solid #555555;">
+                <label id="propertiesStageTitle" text="STAGE" width="100%" verticalAlign="center" style="font-bold: true; color: #8FB8F0;" />
+            </hbox>
+
+            <tabview id="propertiesStageTabs" width="100%" height="100%">
+                <!-- METADATA -->
+                <scrollview text="Metadata" width="100%" height="100%" contentWidth="100%">
+                    <vbox width="100%" style="spacing: 6px; padding: 4px;">
+                        <frame text="Characters" width="100%">
+                            <vbox width="100%" style="spacing: 8px;">
+                                <hbox horizontalAlign="center" style="spacing: 20px;">
+                                    <vbox style="spacing: 4px;">
+                                        <label text="Opponent" width="84" style="text-align: center; color: #888888;" />
+                                        <button id="stageCharacterOpponent" width="84" height="84" padding="8" iconPosition="top" horizontalAlign="center" tooltip="The opponent to put on the stage." />
+                                    </vbox>
+                                    <vbox style="spacing: 4px;">
+                                        <label text="Girlfriend" width="84" style="text-align: center; color: #888888;" />
+                                        <button id="stageCharacterGirlfriend" width="84" height="84" padding="8" iconPosition="top" horizontalAlign="center" tooltip="The girlfriend to put on the stage." />
+                                    </vbox>
+                                    <vbox style="spacing: 4px;">
+                                        <label text="Player" width="84" style="text-align: center; color: #888888;" />
+                                        <button id="stageCharacterPlayer" width="84" height="84" padding="8" iconPosition="top" horizontalAlign="center" tooltip="The player to put on the stage." />
+                                    </vbox>
+                                </hbox>
+                                <hbox width="100%">
+                                    <button id="stagePlaceCharacters" text="Place Characters" width="50%" tooltip="Put these characters on the stage, where the game would, replacing every other character." />
+                                    <button id="stageRemoveCharacters" text="Remove Characters" width="50%" tooltip="Take every character off the stage." />
+                                </hbox>
+                            </vbox>
+                        </frame>
+
+                        <frame text="Stage" width="100%">
+                            <vbox width="100%" style="spacing: 6px;">
+                                <hbox width="100%">
+                                    <label text="Name" width="110" verticalAlign="center" />
+                                    <textfield id="stageName" width="100%" tooltip="The readable name of the stage." />
+                                </hbox>
+                                <hbox width="100%">
+                                    <label text="Camera zoom" width="110" verticalAlign="center" />
+                                    <slider id="stageCameraZoom" styleName="compact" pos="1" step="0.05" min="0.1" max="3" precision="2" width="100%" verticalAlign="center" tooltip="How zoomed in the game's camera is on this stage." />
+                                    <label id="stageCameraZoomLabel" text="1.00x" width="48" verticalAlign="center" style="text-align: right;" />
+                                </hbox>
+                            </vbox>
+                        </frame>
+
+                        <frame text="Characters" width="100%">
+                            <vbox id="stageCharacterRows" width="100%" style="spacing: 1px;" />
+                        </frame>
+                    </vbox>
+                </scrollview>
+
+                <!-- BUILD -->
+                <vbox text="Build" width="100%" height="100%" style="spacing: 6px; padding: 4px;">
+                    <hbox width="100%">
+                        <label id="stagePropsCount" text="" width="100%" verticalAlign="center" style="color: #888888;" />
+                        <button id="stageAddProp" text="Add Prop..." tooltip="Add a prop to the stage, from an image, a spritesheet, a texture atlas or a solid color." />
+                    </hbox>
+                    <scrollview id="stagePropsScroll" width="100%" height="100%" contentWidth="100%">
+                        <vbox id="stagePropsRows" width="100%" style="spacing: 1px;" />
+                    </scrollview>
+                </vbox>
+            </tabview>
+        </vbox>
+
+        <vbox id="propertiesCharacterBox" width="100%" height="100%" style="spacing: 6px;" hidden="true">
+            <hbox width="100%" style="padding: 4px; padding-top: 2px; border-bottom: 1px solid #555555;">
+                <label id="propertiesTitle" text="CHARACTER" width="100%" verticalAlign="center" style="font-bold: true; color: #8FB8F0;" />
+                <label id="propertiesSharedLabel" text="" verticalAlign="center" style="color: #888888;" />
+            </hbox>
+
+            <tabview id="propertiesTabs" width="100%" height="100%">
+                <!-- METADATA -->
+                <scrollview text="Metadata" width="100%" height="100%" contentWidth="100%">
+                    <vbox width="100%" style="spacing: 6px; padding: 4px;">
+                        <hbox width="100%">
+                            <label text="Name" width="110" verticalAlign="center" />
+                            <textfield id="metaName" width="100%" tooltip="The readable name of the character." />
+                        </hbox>
+                        <hbox id="metaVariationParentRow" width="100%" hidden="true">
+                            <label text="Variation of" width="110" verticalAlign="center" />
+                            <label id="metaVariationParent" text="" width="100%" verticalAlign="center" style="color: #888888;" />
+                        </hbox>
+                        <hbox id="metaVariationNameRow" width="100%" hidden="true">
+                            <label text="Variation name" width="110" verticalAlign="center" />
+                            <textfield id="metaVariationName" width="100%" placeholder="Default" tooltip="The name shown when picking this variation of the character." />
+                        </hbox>
+                        <hbox width="100%">
+                            <label text="" width="110" />
+                            <button id="metaNewVariation" text="New Variation..." width="100%" tooltip="Make a copy of this character as a variation of it. It uses the same textures until it's given its own." />
+                        </hbox>
+                        <vbox id="metaNewVariationBox" width="100%" style="spacing: 6px;" hidden="true">
+                            <hbox width="100%">
+                                <label text="Variation ID" width="110" verticalAlign="center" />
+                                <textfield id="metaNewVariationId" width="100%" placeholder="bf-dark" tooltip="The ID of the new character. Press Enter to make it, or Escape to cancel." />
+                            </hbox>
+                            <hbox width="100%">
+                                <label text="Variation name" width="110" verticalAlign="center" />
+                                <textfield id="metaNewVariationName" width="100%" placeholder="Dark" tooltip="The name shown when picking the variation. Press Enter to make it, or Escape to cancel." />
+                            </hbox>
+                            <hbox width="100%">
+                                <label id="metaNewVariationStatus" text="" width="100%" verticalAlign="center" style="color: #888888;" />
+                                <button id="metaNewVariationCreate" text="Create" />
+                                <button id="metaNewVariationCancel" text="Cancel" />
+                            </hbox>
+                        </vbox>
+                        <hbox width="100%">
+                            <label text="Render type" width="110" verticalAlign="center" />
+                            <label id="metaRenderType" text="" width="100%" verticalAlign="center" style="color: #888888;" />
+                        </hbox>
+                        <hbox width="100%">
+                            <label text="Asset path" width="110" verticalAlign="center" />
+                            <label id="metaAssetPath" text="" width="100%" verticalAlign="center" style="color: #888888;" />
+                        </hbox>
+                        <hbox width="100%">
+                            <label text="Scale" width="110" verticalAlign="center" />
+                            <number-stepper id="metaScale" pos="1" step="0.05" precision="2" min="0.05" max="20" width="100%" />
+                        </hbox>
+                        <hbox width="100%">
+                            <label text="Flip X" width="110" verticalAlign="center" />
+                            <checkbox id="metaFlipX" text="Flipped" tooltip="Whether the whole sprite is flipped by default." />
+                        </hbox>
+                        <hbox width="100%">
+                            <label text="Pixel art" width="110" verticalAlign="center" />
+                            <checkbox id="metaIsPixel" text="Disable anti-aliasing" />
+                        </hbox>
+                        <hbox width="100%">
+                            <label text="Offset" width="110" verticalAlign="center" />
+                            <number-stepper id="metaOffsetX" pos="0" step="1" min="-9999" max="9999" width="50%" tooltip="The global offset to the character's position." />
+                            <number-stepper id="metaOffsetY" pos="0" step="1" min="-9999" max="9999" width="50%" tooltip="The global offset to the character's position." />
+                        </hbox>
+                        <hbox width="100%">
+                            <label text="Workspace X/Y" width="110" verticalAlign="center" />
+                            <number-stepper id="metaWorkspaceX" pos="0" step="1" min="-99999" max="99999" width="50%" tooltip="Where the character is in the workspace. Not saved. Locked while the character is on a stage." />
+                            <number-stepper id="metaWorkspaceY" pos="0" step="1" min="-99999" max="99999" width="50%" tooltip="Where the character is in the workspace. Not saved. Locked while the character is on a stage." />
+                        </hbox>
+                        <hbox width="100%">
+                            <label text="Camera offsets" width="110" verticalAlign="center" />
+                            <number-stepper id="metaCameraOffsetX" pos="0" step="1" min="-9999" max="9999" width="50%" tooltip="Moves the camera while it focuses on this character." />
+                            <number-stepper id="metaCameraOffsetY" pos="0" step="1" min="-9999" max="9999" width="50%" tooltip="Moves the camera while it focuses on this character." />
+                        </hbox>
+                        <hbox width="100%">
+                            <label text="Dance every" width="110" verticalAlign="center" />
+                            <number-stepper id="metaDanceEvery" pos="1" step="0.25" precision="2" min="0" max="64" width="100%" tooltip="How often the idle animation plays, in beats." />
+                        </hbox>
+                        <hbox width="100%">
+                            <label text="Sing time" width="110" verticalAlign="center" />
+                            <number-stepper id="metaSingTime" pos="8" step="0.25" precision="2" min="0" max="64" width="100%" tooltip="How long sing animations are held, in steps." />
+                        </hbox>
+                        <hbox width="100%">
+                            <label text="Starting anim" width="110" verticalAlign="center" />
+                            <dropdown id="metaStartingAnimation" width="100%" searchable="true" searchPrompt="Search Animation">
+                                <data />
+                            </dropdown>
+                        </hbox>
+                        <hbox width="100%">
+                            <label text="Health icon" width="110" verticalAlign="center" />
+                            <textfield id="metaHealthIcon" width="100%" placeholder="icon id" tooltip="The ID of the health icon to use." />
+                        </hbox>
+                        <vbox id="metaAtlasBox" width="100%" style="spacing: 6px;" />
+                    </vbox>
+                </scrollview>
+
+                <!-- ANIMATION -->
+                <scrollview text="Animation" width="100%" height="100%" contentWidth="100%">
+                    <vbox width="100%" style="spacing: 6px; padding: 4px;">
+                        <hbox width="100%">
+                            <dropdown id="animList" width="100%" searchable="true" searchPrompt="Search Animation">
+                                <data />
+                            </dropdown>
+                            <button id="animAdd" text="+" width="28" tooltip="Add an animation." />
+                            <button id="animRemove" text="-" width="28" tooltip="Remove the selected animation." />
+                        </hbox>
+                        <hbox id="animAddBox" width="100%" hidden="true">
+                            <label text="New animation" verticalAlign="center" width="40%" />
+                            <textfield id="animAddName" placeholder="singLEFT" width="60%" tooltip="Press Enter to add it, or Escape to cancel." />
+                        </hbox>
+
+                        <vbox id="animDetails" width="100%" style="spacing: 6px;">
+                            <hbox width="100%">
+                                <label id="animTextureLabel" text="Texture" width="110" verticalAlign="center" />
+                                <label id="animTexture" text="" width="100%" verticalAlign="center" style="color: #888888;" tooltip="The texture with this prefix." />
+                            </hbox>
+                            <hbox width="100%">
+                                <label text="Prefix" width="110" verticalAlign="center" />
+                                <textfield id="animPrefix" width="100%" placeholder="BF idle dance" tooltip="The frame prefix, frame label or symbol the animation plays." />
+                            </hbox>
+                            <hbox width="100%">
+                                <label text="" width="110" verticalAlign="center" />
+                                <dropdown id="animPrefixPicker" text="Pick from texture..." width="100%" searchable="true" searchPrompt="Search Frames">
+                                    <data />
+                                </dropdown>
+                            </hbox>
+                            <hbox width="100%">
+                                <label text="" width="110" verticalAlign="center" />
+                                <label id="animPrefixStatus" text="" width="100%" />
+                            </hbox>
+                            <hbox width="100%">
+                                <label id="animTypeLabel" text="Atlas type" width="110" verticalAlign="center" />
+                                <dropdown id="animType" width="100%">
+                                    <data>
+                                        <item text="framelabel" />
+                                        <item text="symbol" />
+                                    </data>
+                                </dropdown>
+                            </hbox>
+                            <hbox width="100%">
+                                <label text="Frame indices" width="110" verticalAlign="center" />
+                                <textfield id="animIndices" width="100%" placeholder="(e.g. '0-3', '5', '7')" tooltip="Leave empty to use every frame. Supports ranges like 0-3." />
+                            </hbox>
+                            <hbox width="100%">
+                                <label text="Frame rate" width="110" verticalAlign="center" />
+                                <number-stepper id="animFrameRate" pos="24" step="1" min="1" max="240" width="100%" />
+                            </hbox>
+                            <hbox width="100%">
+                                <label text="Looped" width="110" verticalAlign="center" />
+                                <checkbox id="animLooped" text="Loop" />
+                            </hbox>
+                            <hbox width="100%">
+                                <label text="Flip" width="110" verticalAlign="center" />
+                                <hbox>
+                                    <checkbox id="animFlipX" text="X" />
+                                    <checkbox id="animFlipY" text="Y" />
+                                </hbox>
+                            </hbox>
+                            <hbox width="100%">
+                                <label text="Offset X" width="110" verticalAlign="center" />
+                                <number-stepper id="animOffsetX" pos="0" step="1" min="-9999" max="9999" width="100%" />
+                            </hbox>
+                            <hbox width="100%">
+                                <label text="Offset Y" width="110" verticalAlign="center" />
+                                <number-stepper id="animOffsetY" pos="0" step="1" min="-9999" max="9999" width="100%" />
+                            </hbox>
+
+                            <hbox width="100%">
+                                <label text="Onion skin" width="110" verticalAlign="center" />
+                                <label id="animOnionSkinLabel" text="idle" width="100%" verticalAlign="center" style="color: #888888;" />
+                                <button id="animOnionSkinSet" text="Use as Onion Skin" verticalAlign="center" tooltip="Show this animation in the onion skin, behind the character." />
+                            </hbox>
+                            <hbox width="100%">
+                                <spacer width="100%" />
+                                <checkbox id="animPreview" text="Preview" selected="true" />
+                                <checkbox id="animOnionSkin" text="Onion skin" />
+                            </hbox>
+                        </vbox>
+                    </vbox>
+                </scrollview>
+            </tabview>
+        </vbox>
+    </vbox>
+</dialog>

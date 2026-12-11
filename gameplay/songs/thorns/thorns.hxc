@@ -1,34 +1,32 @@
 import funkin.audio.FunkinSound;
 import funkin.graphics.FunkinSprite;
 import flixel.FlxSprite;
-import funkin.play.song.Song;
-import funkin.play.PlayState;
-import funkin.play.PlayStatePlaylist;
 import flixel.util.FlxTimer;
 import funkin.effects.RetroCameraFade;
 import funkin.data.dialogue.ConversationRegistry;
 import funkin.assets.Assets.AssetType;
 import funkin.assets.Paths as NewPaths;
+import funkin.play.PlayStatePlaylist;
+import funkin.play.cutscene.CutsceneQueue;
+import funkin.play.cutscene.Cutscene;
+import funkin.play.cutscene.type.CutsceneType;
+import funkin.play.song.Song;
+import funkin.play.song.Song.SongState;
+import funkin.play.PlayState;
+import flixel.tweens.FlxEase;
+import funkin.graphics.FunkinSprite;
+import flixel.tweens.FlxTween;
 
 class ThornsSong extends Song
 {
-  var hasPlayedCutscene:Bool;
+
+  var hasPlayedCutscene:Bool = false;
 
   public static function queryAssets(type:funkin.assets.Assets.AssetType, entryId:String, ?params:SongEntryParams):Array<AssetPath>
   {
     var results:Array<AssetPath> = Song.queryAssets(type, entryId, params);
 
     results = results.concat(ConversationRegistry.instance.queryAssets(type, 'thorns'));
-
-    switch (type)
-    {
-      case "IMAGE":
-        results.push(NewPaths.image('gameplay/songs/thorns/cutscene/senpai-fucking-dies'));
-      case "XML":
-        results.push(NewPaths.xml('gameplay/songs/thorns/cutscene/senpai-fucking-dies'));
-      case "SOUND":
-        results.push(NewPaths.sound('gameplay/songs/thorns/cutscene/senpai-fucking-dies'));
-    }
 
     return results;
   }
@@ -42,7 +40,6 @@ class ThornsSong extends Song
   {
     super.onCountdownStart(event);
 
-    // Skip the cutscene unless we are in Story Mode.
     if (!PlayStatePlaylist.isStoryMode) hasPlayedCutscene = true;
 
     // Skip the cutscene if we're playtesting in the Chart Editor.
@@ -54,100 +51,13 @@ class ThornsSong extends Song
 
       hasPlayedCutscene = true;
 
-      startCutscene();
       event.cancel(); // CANCEL THE COUNTDOWN!
+
+      //  pausing is breaking a lot in the erect stage for some reason disabling this for the sake of not running into issues atm
+      //  PlayState.instance.currentStage.pause();
+
+      transitionToDialogue();
     }
-  }
-
-  function startCutscene()
-  {
-    trace('Hit start of song! Starting cutscene.');
-
-    PlayState.instance.disableKeys = true;
-
-    PlayState.instance.camHUD.visible = false;
-    PlayState.instance.camCutscene.visible = true;
-
-    var red = new FunkinSprite(-20, -20).makeSolidColor(FlxG.width * 1.5, FlxG.height * 1.5, 0xFFFFFFFF);
-    red.color = 0xFFFF1B31;
-    red.cameras = [PlayState.instance.camCutscene];
-    red.alpha = 1.0;
-    PlayState.instance.add(red);
-
-    var senpaiCrazy = new FunkinSprite().loadSparrow('gameplay/songs/thorns/cutscene/senpai-fucking-dies');
-    senpaiCrazy.cameras = [PlayState.instance.camCutscene];
-    senpaiCrazy.animation.addByPrefix('idle', 'Senpai Pre Explosion instance 1', 24, false);
-    senpaiCrazy.setGraphicSize(Std.int(senpaiCrazy.width * Constants.PIXEL_ART_SCALE));
-    senpaiCrazy.antialiasing = false;
-    senpaiCrazy.pixelPerfectRender = true;
-    senpaiCrazy.pixelPerfectPosition = true;
-
-    senpaiCrazy.scrollFactor.set();
-    senpaiCrazy.updateHitbox();
-    senpaiCrazy.screenCenter();
-    senpaiCrazy.x += senpaiCrazy.width / 5;
-
-    senpaiCrazy.alpha = 0;
-
-    PlayState.instance.add(senpaiCrazy);
-
-    // Senpai fades in stepwise rather than linear.
-    new FlxTimer().start(0.3, function(timer:FlxTimer)
-    {
-      senpaiCrazy.alpha += 0.15;
-
-      if (senpaiCrazy.alpha < 1)
-      {
-        timer.reset();
-      }
-      else
-      {
-        senpaiCrazy.alpha = 1;
-
-        // Play the actual animation.
-        senpaiCrazy.animation.play('idle');
-
-        // Play the SFX alongside it.
-        trace('Playing senpai death SFX.');
-        FunkinSound.playSoundOnce(NewPaths.sound('gameplay/songs/thorns/cutscene/senpai-fucking-dies'), {volume: 1.0, onComplete: function()
-        {
-          trace('Senpai death SFX done.');
-          // Called when the sound completes. Clean up the cutscene here.
-          // Hard cut to the cutscene.
-          PlayState.instance.remove(red);
-
-          RetroCameraFade.fadeBlack(PlayState.instance.camCutscene, 6, 1.4);
-          RetroCameraFade.fadeBlack(PlayState.instance.camGame, 6, 1.4);
-          new FlxTimer().start(1.6, _ ->
-          {
-            startDialogue();
-          });
-          // PlayState.instance.camCutscene.fade(0xFFEEEEEE, 0.8, true);
-        }});
-
-        // Fade to white 3.2 seconds into the cutscene.
-        new FlxTimer().start(3.2, function(deadTime:FlxTimer)
-        {
-          RetroCameraFade.fadeWhite(PlayState.instance.camCutscene, 8, 1.4);
-          new FlxTimer().start(1.4, function(timer:FlxTimer)
-          {
-            red.color = 0xFFFFFFFF;
-            PlayState.instance.remove(senpaiCrazy);
-
-            PlayState.instance.camCutscene.filters = [];
-            RetroCameraFade.fadeToBlack(PlayState.instance.camCutscene, 8, 0.8);
-          });
-
-          // PlayState.instance.camCutscene.fade(0xFFEEEEEE, 1.6, false);
-        });
-      }
-    });
-  }
-
-  function startDialogue()
-  {
-    PlayState.instance.disableKeys = false;
-    PlayState.instance.startConversation('thorns');
   }
 
   /**
@@ -168,5 +78,44 @@ class ThornsSong extends Song
     super.onCreate(event);
 
     hasPlayedCutscene = false;
+  }
+
+  function transitionToDialogue() {
+
+    trace('Transitioning to dialogue.');
+
+    PlayState.instance.gameplayState.enterCutscene();
+    PlayState.instance.legacyCutscenePlaying = true;
+
+    var black:FlxSprite = new FunkinSprite(-20, -20).makeSolidColor(FlxG.width * 1.5, FlxG.height * 1.5, 0xFF000000);
+    black.cameras = [PlayState.instance.camCutscene];
+    black.zIndex = 1000000;
+    PlayState.instance.add(black);
+
+    black.alpha = 1.0;
+
+    var tweenFunction = function(x)
+    {
+      var xSnapped = Math.floor(x * 8) / 8;
+      // black.alpha = 1.0 - xSnapped;
+    };
+
+    new FlxTimer().start(0.25, _ ->
+    {
+      PlayState.instance.remove(black);
+      RetroCameraFade.fadeBlack(PlayState.instance.camGame, 12, 2);
+    });
+
+    FlxTween.num(0.0, 1.0, 2.0, {
+      ease: FlxEase.linear,
+      startDelay: 0.25,
+      onComplete: function(input)
+      {
+        PlayState.instance.legacyCutscenePlaying = false;
+        var queue:CutsceneQueue = new CutsceneQueue('thornsIntro');
+        queue.queueCutscene('thorns', CutsceneType.CONVERSATION);
+        PlayState.instance.cutscenePlayer.playQueue(queue);
+      }
+    }, tweenFunction);
   }
 }

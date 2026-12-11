@@ -1,16 +1,19 @@
 import funkin.play.song.Song;
+import funkin.play.song.Song.SongState;
 import funkin.play.PlayState;
 import flixel.FlxSprite;
 import funkin.graphics.FunkinSprite;
 import funkin.play.PlayStatePlaylist;
 import funkin.audio.FunkinSound;
-import flixel.tweens.FlxTween;
-import funkin.save.Save;
-import flixel.tweens.FlxEase;
-import funkin.ui.options.PreferencesMenu;
 import funkin.data.dialogue.ConversationRegistry;
 import funkin.assets.Assets.AssetType;
 import funkin.assets.Paths as NewPaths;
+import funkin.play.cutscene.CutsceneQueue;
+import funkin.play.cutscene.type.CutsceneType;
+import funkin.play.song.Song;
+import funkin.play.song.Song.SongState;
+import funkin.play.PlayState;
+import funkin.util.HapticUtil;
 
 class RosesPicoMixSong extends Song
 {
@@ -41,60 +44,29 @@ class RosesPicoMixSong extends Song
     return results;
   }
 
-  override function onCountdownStart(event:CountdownScriptEvent):Void
+  override function onCreate(event:ScriptEvent):Void
   {
-    super.onCountdownStart(event);
-
-    // Skip the cutscene if we're playtesting in the Chart Editor.
-    if (PlayState.instance.isChartingMode && !hasPlayedCutscene) hasPlayedCutscene = true;
-
-    if (!hasPlayedCutscene)
-    {
-      trace('Pausing countdown to play cutscene.');
-
-      hasPlayedCutscene = true;
-
-      event.cancel(); // CANCEL THE COUNTDOWN!
-
-      // Play a SFX
-      FunkinSound.playSoundOnce(NewPaths.sound('gameplay/dialogue/boxes/roses/angry-appear'), {volume: 1.0});
-
-      // ERIC: There's a known bug where, on the School stage, pausing the stage animations then trying
-      // to restart them causes the animations to freeze.
-      // TODO: Commenting out this line causes the animations to work but they play even during the dialogue, which is supposed to pause everything.
-      // PlayState.instance.currentStage.pause();
-
-      startDialogue();
-    }
-  }
-
-  function startDialogue()
-  {
-    var targetDialogue = 'roses-pico';
+    var targetDialogue:String = 'roses-pico';
 
     if (!Preferences.naughtyness) targetDialogue += "-censored";
 
     trace('Playing dialogue...');
-    PlayState.instance.startConversation(targetDialogue);
-  }
 
-  /**
-   * Don't replay the cutscene between restarts.
-   */
-  override function onSongRetry(event:ScriptEvent)
-  {
-    super.onSongRetry(event);
+    var queue:CutsceneQueue = new CutsceneQueue('rosesPicoIntro');
+    queue.queueCutscene(targetDialogue, CutsceneType.CONVERSATION, {storyOnly: false});
+    queue.onCutsceneQueueStarted.add(() -> {
+      FunkinSound.playSoundOnce(NewPaths.sound('gameplay/dialogue/boxes/roses/angry-appear'), {volume: 1.0});
 
-    hasPlayedCutscene = true;
-  }
+      HapticUtil.vibrate(0.1, 0.5, 1, 0);
+    });
 
-  /**
-   * Replay the cutscene after leaving the song.
-   */
-  override function onCreate(event:ScriptEvent):Void
-  {
+    queue.cutsceneList[0].onCutsceneRestarted.add(() -> {
+      FunkinSound.playSoundOnce(NewPaths.sound('gameplay/dialogue/boxes/roses/angry-appear'), {volume: 1.0});
+
+      HapticUtil.vibrate(0.1, 0.5, 1, 0);
+    });
+    PlayState.instance.cutscenePlayer.setAutoPlayQueue(queue, SongState.Starting);
+
     super.onCreate(event);
-
-    hasPlayedCutscene = false;
   }
 }

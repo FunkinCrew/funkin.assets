@@ -25,6 +25,7 @@
       "box": "roses",
       "boxAnimation": "angrySenpai",
       "sounds": ["gameplay/dialogue/boxes/roses/angry-click"],
+      "typingVolume": 0.4,
 
       "text": ["Not bad for an ugly worm."]
     },
@@ -34,6 +35,7 @@
       "box": "roses",
       "boxAnimation": "idle",
       "sounds": ["gameplay/dialogue/boxes/roses/angry-click"],
+      "typingVolume": 0.4,
 
       "text": [
         "But this time I'll rip your nuts off right after your girlfriend finishes gargling mine."

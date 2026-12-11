@@ -129,13 +129,14 @@ class PhillyTrainErectStage extends Stage
   {
     // Disable player input during cutscene, so you can't get a gameover during cutscene
     PlayState.instance.gameplayState.enterCutscene();
+    PlayState.instance.legacyCutscenePlaying = true;
 
     @:privateAccess
     skipText = new FlxText(
       936 * FullScreenScaleMode.wideScale.x,
       618 * FullScreenScaleMode.wideScale.y,
       0,
-      'Skip [ ' + PlayState.instance.controls.getDialogueNameFromToken("CUTSCENE_ADVANCE", true) + ' ]',
+      'Skip [ ' + PlayState.instance.controls.getDialogueNameFromToken("CUTSCENE_NEXT", true) + ' ]',
       20
     );
 
@@ -244,7 +245,7 @@ class PhillyTrainErectStage extends Stage
     }
     else
     {
-      cutsceneMusic = FunkinSound.loadSound(NewPaths.sound("gameplay/stages/phillyTrainErect/cutscene/cutscene/cutscene2"), {looped: true});
+      cutsceneMusic = FunkinSound.loadSound(NewPaths.sound("gameplay/stages/phillyTrainErect/cutscene/cutscene/cutscene2"), {looped: false});
     }
     cutsceneMusic.volume = 1;
     cutsceneMusic.play(false);
@@ -305,6 +306,7 @@ class PhillyTrainErectStage extends Stage
         {
           picoPlayer.visible = false;
           PlayState.instance.currentStage.getBoyfriend().visible = true;
+          PlayState.instance.legacyCutscenePlaying = false;
           PlayState.instance.startCountdown();
         }
         else
@@ -332,6 +334,7 @@ class PhillyTrainErectStage extends Stage
         picoOpponent.visible = false;
         PlayState.instance.currentStage.getDad().visible = true;
         PlayState.instance.startCountdown();
+        PlayState.instance.legacyCutscenePlaying = false;
       }
 
       cutsceneMusic.stop();
@@ -356,6 +359,7 @@ class PhillyTrainErectStage extends Stage
       cutsceneMusic.stop();
 
       PlayState.instance.startCountdown();
+      PlayState.instance.legacyCutscenePlaying = false;
 
       skipText.visible = false;
       picoPlayer.visible = false;
@@ -443,7 +447,7 @@ class PhillyTrainErectStage extends Stage
     #end
 
     @:privateAccess
-    if ((PlayState.instance.controls.CUTSCENE_ADVANCE || isMobilePauseButtonPressed) && !cutsceneSkipped)
+    if ((PlayState.instance.controls.CUTSCENE_NEXT || isMobilePauseButtonPressed) && !cutsceneSkipped)
     {
       if (!canSkipCutscene)
       {
@@ -464,7 +468,7 @@ class PhillyTrainErectStage extends Stage
       }
     }
     @:privateAccess
-    if ((PlayState.instance.controls.CUTSCENE_ADVANCE || isMobilePauseButtonPressed) && !cutsceneSkipped && canSkipCutscene)
+    if ((PlayState.instance.controls.CUTSCENE_NEXT || isMobilePauseButtonPressed) && !cutsceneSkipped && canSkipCutscene)
     {
       skipCutscene();
       trace('skipped');
