@@ -369,8 +369,9 @@ class PicoPlayerBaseCharacter extends MultiAnimateAtlasCharacter
       casingGroup = new FlxTypedSpriteGroup();
       casingGroup.x = this.x + 250;
       casingGroup.y = this.y + 100;
-      casingGroup.zIndex = 1000;
+      casingGroup.zIndex = this.zIndex - 1;
       addToStage(casingGroup);
+      currentStage.refresh();
     }
 
     var casing:CasingSprite = new CasingSprite(0, 0);
