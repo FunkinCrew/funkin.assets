@@ -12,7 +12,6 @@ import funkin.assets.Assets.AssetType;
 import funkin.assets.Assets as NewAssets;
 import funkin.assets.Paths as NewPaths;
 
-
 class WinterHorrorlandSong extends Song
 {
   static var blackScreen:FlxSprite;
@@ -45,6 +44,9 @@ class WinterHorrorlandSong extends Song
   {
     super.onCreate(event);
 
+    PlayState.instance.camHUD.visible = false;
+    PlayState.instance.camHUD.alpha = 0.0;
+
     hasPlayedCutscene = false;
   }
 
@@ -74,24 +76,39 @@ class WinterHorrorlandSong extends Song
       // Play the Sound effect.
       HapticUtil.vibrate(0.1, 0.5, 1, 1);
 
-      FunkinSound.playSoundOnce(NewPaths.sound('gameplay/stages/mallEvil/sounds/lights-on'), {volume: 1.0, onComplete: function()
+      if (!Assets.exists(Paths.sound('gameplay/stages/mallEvil/sounds/lights-on')))
       {
-        // Fade in the HUD.
-        trace('SFX done...');
-        PlayState.instance.camHUD.visible = true;
-        PlayState.instance.camHUD.alpha = 0.0; // Use alpha rather than visible to let us fade it in.
-        FlxTween.tween(PlayState.instance.camHUD, {
-          alpha: 1.0
-        }, TWEEN_DURATION, {
-          ease: FlxEase.quadInOut
+        startHorrorland();
+      }
+      else
+      {
+        FunkinSound.playOnce(Paths.sound('gameplay/stages/mallEvil/sounds/lights-on'), 1.0, () ->
+        {
+          startHorrorland();
         });
-
-        // Start the countdown.
-        trace('Zoom out done...');
-        trace('Begin countdown (ends cutscene)');
-        PlayState.instance.startCountdown();
-      }});
+      }
     });
+  }
+
+  /**
+   * Actually start Winter Horrorland.
+   */
+  function startHorrorland():Void
+  {
+    // Fade in the HUD.
+    trace('SFX done...');
+    PlayState.instance.camHUD.visible = true;
+    PlayState.instance.camHUD.alpha = 0.0; // Use alpha rather than visible to let us fade it in.
+    FlxTween.tween(PlayState.instance.camHUD, {
+      alpha: 1.0
+    }, TWEEN_DURATION, {
+      ease: FlxEase.quadInOut
+    });
+
+    // Start the countdown.
+    trace('Zoom out done...');
+    trace('Begin countdown (ends cutscene)');
+    PlayState.instance.startCountdown();
   }
 
   public static function queryAssets(type:AssetType, entryId:String, ?params:SongEntryParams):Array<AssetPath>
