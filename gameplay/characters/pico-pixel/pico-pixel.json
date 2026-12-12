@@ -7,9 +7,14 @@
     "flipX": false,
     "isPixel": true
   },
+  "pause": {
+    "musicSuffix": "-pixel"
+  },
   "death": {
     "cameraOffsets": [10, -40],
-    "cameraZoom": 1.0
+    "cameraZoom": 1.0,
+    "musicSuffix": "-pixel-pico",
+    "blueBallSuffix": "-pixel-pico"
   },
   "singTime": 8.0,
   "isPixel": true,
