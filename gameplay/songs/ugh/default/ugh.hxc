@@ -23,7 +23,7 @@ class UghSong extends Song
     switch (type)
     {
       case "VIDEO":
-        results.push(NewPaths.video('gameplay/songs/ugh/cutscene', 'mkv'));
+        results.push(NewPaths.video('gameplay/songs/ugh/default/cutscene', 'mkv'));
       default:
         // nothing
     }
@@ -65,7 +65,7 @@ class UghSong extends Song
 
   function startVideo()
   {
-    VideoCutscene.play(NewPaths.video('gameplay/songs/ugh/cutscene', 'mkv'));
+    VideoCutscene.play(NewPaths.video('gameplay/songs/ugh/default/cutscene', 'mkv'));
   }
 
   /**
