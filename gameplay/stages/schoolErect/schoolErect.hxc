@@ -138,7 +138,7 @@ class SchoolErectStage extends Stage
   override function onSongEnd(event:ScriptEvent):Void
   {
     super.onSongEnd(event);
-    if (event.eventcanceled)
+    if (event.eventCanceled)
     {
       // onSongEnd event was cancelled by the gameplay module.
       return;
