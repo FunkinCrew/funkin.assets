@@ -936,7 +936,6 @@ class SserafimStage extends Stage
   function introCutscene()
   {
     PlayState.instance.gameplayState.enterCutscene();
-    PlayState.instance.legacyCutscenePlaying = true;
 
     @:privateAccess
     skipText = new FlxText(
@@ -1115,8 +1114,6 @@ class SserafimStage extends Stage
     new FlxTimer(cutsceneTimerManager).start(730 / 24, function(tmr)
     {
       PlayState.instance.startCountdown();
-      PlayState.instance.legacyCutscenePlaying = false;
-
       PlayState.instance.togglePauseButton(true);
     });
   }
@@ -1138,7 +1135,6 @@ class SserafimStage extends Stage
       cutsceneSounds.stop();
 
       PlayState.instance.startCountdown();
-      PlayState.instance.legacyCutscenePlaying = false;
 
       skipText.visible = false;
 

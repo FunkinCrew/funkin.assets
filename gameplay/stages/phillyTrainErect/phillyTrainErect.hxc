@@ -129,7 +129,6 @@ class PhillyTrainErectStage extends Stage
   {
     // Disable player input during cutscene, so you can't get a gameover during cutscene
     PlayState.instance.gameplayState.enterCutscene();
-    PlayState.instance.legacyCutscenePlaying = true;
 
     @:privateAccess
     skipText = new FlxText(
@@ -306,7 +305,6 @@ class PhillyTrainErectStage extends Stage
         {
           picoPlayer.visible = false;
           PlayState.instance.currentStage.getBoyfriend().visible = true;
-          PlayState.instance.legacyCutscenePlaying = false;
           PlayState.instance.startCountdown();
         }
         else
@@ -334,7 +332,6 @@ class PhillyTrainErectStage extends Stage
         picoOpponent.visible = false;
         PlayState.instance.currentStage.getDad().visible = true;
         PlayState.instance.startCountdown();
-        PlayState.instance.legacyCutscenePlaying = false;
       }
 
       cutsceneMusic.stop();
@@ -359,7 +356,6 @@ class PhillyTrainErectStage extends Stage
       cutsceneMusic.stop();
 
       PlayState.instance.startCountdown();
-      PlayState.instance.legacyCutscenePlaying = false;
 
       skipText.visible = false;
       picoPlayer.visible = false;
