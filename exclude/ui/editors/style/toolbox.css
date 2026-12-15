@@ -29,3 +29,8 @@
 	font-size: 12px;
 	color: #666666;
 }
+
+.target-listview .basic-renderer-label,
+.anim-listview .basic-renderer-label {
+  word-wrap: false;
+}
