@@ -41,7 +41,11 @@
     "holdNote": {
       "assetPath": "gameplay/notestyles/funkin/note-holds",
       "scale": 0.7,
-      "offsets": [3, 0]
+      "offsets": [3, 0],
+      "data": {
+        "upOffsets": [1, 0],
+        "rightOffsets": [2, 0]
+      }
     },
     "noteSplash": {
       "assetPath": "gameplay/notestyles/funkin/note-splashes",
