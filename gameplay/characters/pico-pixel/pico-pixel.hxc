@@ -65,12 +65,7 @@ class PicoPixelCharacter extends SparrowCharacter
   override function onCreate(event:ScriptEvent):Void
   {
     super.onCreate(event);
-
-    GameOverSubState.musicSuffix = '-pixel-pico';
-    GameOverSubState.blueBallSuffix = '-pixel-pico';
-
-    PauseSubState.musicSuffix = '-pixel';
-
+    
     // Precache death sprites.
     NewAssets.cacheFlxGraphic(NewPaths.image('gameplay/characters/nene-pixel/nene-pixel-knifetoss'));
   }

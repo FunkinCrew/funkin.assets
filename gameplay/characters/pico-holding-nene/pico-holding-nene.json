@@ -8,7 +8,8 @@
   "offsets": [52, 16],
   "cameraOffsets": [-32, 24],
   "death": {
-    "cameraOffsets": [-100, 25]
+    "cameraOffsets": [-100, 25],
+    "blueBallSuffix": "-pico-and-nene"
   },
   "flipX": true,
   "variation": {
