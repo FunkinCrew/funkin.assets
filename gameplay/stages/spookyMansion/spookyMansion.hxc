@@ -16,9 +16,9 @@ class SpookyMansionStage extends Stage
     super('spookyMansion');
   }
 
-  function queryAssets(type:String):Array<AssetPath>
+  public static function queryAssets(type:AssetType, entryId:String, ?params:StageEntryParams):Array<AssetPath>
   {
-    var results:Array<AssetPath> = super.queryAssets(type);
+    var results:Array<AssetPath> = Stage.queryAssets(type, entryId, params);
 
     switch (type)
     {
@@ -28,14 +28,6 @@ class SpookyMansionStage extends Stage
     }
 
     return results;
-  }
-
-  override function onCreate(event:ScriptEvent):Void
-  {
-    super.onCreate(event);
-
-    // Precache the thunder sounds.
-    for (snd in ['thunder-1', 'thunder-2']) NewAssets.cacheSound(NewPaths.sound('gameplay/stages/spookyMansion/sounds/$snd'));
   }
 
   var lightningStrikeBeat:Int = 0;
