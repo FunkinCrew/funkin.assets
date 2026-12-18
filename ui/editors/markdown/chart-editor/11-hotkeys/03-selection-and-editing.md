@@ -20,6 +20,8 @@
 | Copy/Paste/Delete in a Picked List (Timing, Difficulty, Events Chain, Comments, Sub-Beats) | <kbd>Ctrl</kbd> + <kbd>C</kbd> / <kbd>Ctrl</kbd> + <kbd>V</kbd> / <kbd>Delete</kbd> |
 | Delete Stacked Notes | <kbd>Shift</kbd> + <kbd>Delete</kbd> |
 | Flip Selected Notes | <kbd>Ctrl</kbd> + <kbd>F</kbd> |
+| Increase Selected Notes Length | <kbd>E</kbd> |
+| Decrease Selected Notes Length | <kbd>Q</kbd> |
 | Mirror Notes Along X Axis | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd> |
 | Mirror Notes Along Y Axis | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>M</kbd> |
 | Mirror Notes Along Both Axes | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Alt</kbd> + <kbd>M</kbd> |
