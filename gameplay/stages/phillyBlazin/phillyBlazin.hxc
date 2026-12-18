@@ -45,6 +45,7 @@ class PhillyBlazinStage extends Stage
 
       case "SHADER":
         results.push(NewPaths.frag('ui/shaders/rain'));
+        results.push(NewPaths.frag('ui/shaders/gaussian-blur'));
 
       default:
         // nothing
@@ -102,6 +103,7 @@ class PhillyBlazinStage extends Stage
 
     var lightning = getNamedProp('lightning');
     lightning.visible = false;
+    lightning.shader = new GaussianBlurShader(1);
 
     var foregroundMultiply = getNamedProp('foregroundMultiply');
     foregroundMultiply.blend = 9; // MULTIPLY
