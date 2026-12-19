@@ -105,8 +105,6 @@ class SserafimStage extends Stage
         results.push(NewPaths.sound('gameplay/stages/sserafim/sounds/door-kick-2'));
         results.push(NewPaths.sound('gameplay/stages/sserafim/sounds/cutscene/end-1'));
         results.push(NewPaths.sound('gameplay/stages/sserafim/sounds/cutscene/end-2'));
-
-      case 'MUSIC': // we want to strean cutscene audio too
         results.push(NewPaths.sound('gameplay/stages/sserafim/sounds/cutscene/start-cutscene'));
       default:
         // nothing
@@ -378,7 +376,7 @@ class SserafimStage extends Stage
     {
       // play second kick anim + reset her idle back to normal
       yunjin.playAnimation('kick2', true, false);
-      FunkinSound.playSoundOnce(NewPaths.sound('gameplay/stages/sserafim/sounds/door-kick-2'), {volume: 1.0});
+      FunkinSound.playOnce(Paths.sound('gameplay/stages/sserafim/sounds/door-kick-2'), 1.0);
       yunjin.danceEvery = 1;
 
       HapticUtil.vibrate(0, 0.2, 0.8, 0.25);
@@ -416,7 +414,7 @@ class SserafimStage extends Stage
     {
       // play first kick anim
       yunjin.playAnimation('kick1', true, false);
-      FunkinSound.playSoundOnce(NewPaths.sound('gameplay/stages/sserafim/sounds/door-kick-1'), {volume: 1.0});
+      FunkinSound.playOnce(Paths.sound('gameplay/stages/sserafim/sounds/door-kick-1'), 1.0);
 
       HapticUtil.vibrate(0, 0.2, 0.4, 0.1);
     }
@@ -721,7 +719,7 @@ class SserafimStage extends Stage
     #end
 
     @:privateAccess
-    if ((PlayState.instance.controls.CUTSCENE_NEXT || isMobilePauseButtonPressed) && !cutsceneSkipped)
+    if ((PlayState.instance.controls.CUTSCENE_ADVANCE || isMobilePauseButtonPressed) && !cutsceneSkipped)
     {
       if (!canSkipCutscene)
       {
@@ -742,7 +740,7 @@ class SserafimStage extends Stage
       }
     }
     @:privateAccess
-    if ((PlayState.instance.controls.CUTSCENE_NEXT || isMobilePauseButtonPressed) && !cutsceneSkipped && canSkipCutscene)
+    if ((PlayState.instance.controls.CUTSCENE_ADVANCE || isMobilePauseButtonPressed) && !cutsceneSkipped && canSkipCutscene)
     {
       skipCutscene();
       trace('skipped');
@@ -970,7 +968,13 @@ class SserafimStage extends Stage
 
     new FlxTimer(cutsceneTimerManager).start(14.5 / 24, function(tmr)
     {
-      cutsceneSounds = FunkinSound.loadSound(NewPaths.sound('gameplay/stages/sserafim/sounds/cutscene/start-cutscene'), {volume: 1.0, looped: false, autoDestroy: true, autoPlay: true, stream: true});
+      cutsceneSounds = FunkinSound.load(Paths.sound('gameplay/stages/sserafim/sounds/cutscene/start-cutscene'), 1.0, false, true, true);
+	  if (Preferences.subtitles)
+     {
+		     PlayState.instance.subtitles.offsets = [0, 40];
+             var subtitlesFile:String = 'gameplay/songs/spaghetti/subtitles/start-cutscene.srt';
+             if (PlayState.instance.subtitles != null) PlayState.instance.subtitles.assignSubtitles(subtitlesFile, cutsceneSounds);
+		 }	   
     });
 
     PlayState.instance.tweenCameraZoom(0.7, 3, true, FlxEase.circOut);
@@ -1113,8 +1117,24 @@ class SserafimStage extends Stage
     // actually start song
     new FlxTimer(cutsceneTimerManager).start(730 / 24, function(tmr)
     {
+      PlayState.instance.isInCutscene = false;
+	  if (Preferences.subtitles)
+      {
+	      PlayState.instance.subtitles.offsets = [0, 120];
+          PlayState.instance.subtitles.assignedSound = PlayState.instance.subtitles.subtitlesData = null;
+          PlayState.instance.subtitles.setText([], true);
+      }
+
       PlayState.instance.startCountdown();
       PlayState.instance.togglePauseButton(true);
+      PlayState.instance.isInCutscene = false;
+	  if (Preferences.subtitles)
+      {
+	      PlayState.instance.subtitles.offsets = [0, 120];
+          PlayState.instance.subtitles.assignedSound = PlayState.instance.subtitles.subtitlesData = null;
+          PlayState.instance.subtitles.setText([], true);
+      }
+      PlayState.instance.mayPauseGame = true;
     });
   }
 
