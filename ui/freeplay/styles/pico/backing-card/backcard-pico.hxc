@@ -16,6 +16,7 @@ import funkin.Conductor;
 //
 import funkin.assets.Assets as NewAssets;
 import funkin.assets.Paths as NewPaths;
+import funkin.assets.Assets.AssetType;
 
 class PicoCard extends BackingCard
 {
@@ -28,12 +29,54 @@ class PicoCard extends BackingCard
   var blueBar:FlxSprite;
   var confirmAtlas:FunkinSprite;
 
+  /**
+   * Get the list of assets that are required to display the default backing card.
+   *
+   * @param type The type of asset to query for.
+   * @return A list of asset paths.
+   */
+  public static function queryAssets(type:AssetType):Array<AssetPath>
+  {
+    var results:Array<AssetPath> = [];
+
+    switch (type)
+    {
+      case 'IMAGE':
+        results.push(NewPaths.image('ui/freeplay/styles/pico/backing-card/top-loop'));
+        results.push(NewPaths.image('ui/freeplay/styles/pico/backing-card/middle-loop'));
+        results.push(NewPaths.image('ui/freeplay/styles/pico/backing-card/lower-loop'));
+        results.push(NewPaths.image('ui/freeplay/styles/pico/backing-card/glow'));
+        results.push(NewPaths.image('ui/freeplay/styles/pico/backing-card/blue-bar').withPixelData());
+        results.push(NewPaths.image('ui/freeplay/interface/confirm-glow-1'));
+        results.push(NewPaths.image('ui/freeplay/interface/glowing-text'));
+        results.push(NewPaths.image('ui/freeplay/interface/confirm-glow-2'));
+
+        results = results.concat(NewPaths.animateAtlas("ui/freeplay/styles/pico/backing-card/pico-confirm").image());
+      case 'XML':
+        results = results.concat([
+          NewPaths.xml('ui/freeplay/styles/pico/backing-card/top-loop'),
+        ]);
+      case 'JSON':
+        results = results.concat(NewPaths.animateAtlas("ui/freeplay/styles/pico/backing-card/pico-confirm").json());
+        // Nothing
+      default:
+        // Nothing
+    }
+    trace(results);
+    return results;
+  }
+
+  public static function getCharacterId():String
+  {
+    return 'pico';
+  }
+
   public function new()
   {
     super('pico');
   }
 
-  public override function enterCharSel():Void
+  override function enterCharSel():Void
   {
     FlxTween.tween(scrollBack.velocity, {
       x: 0
@@ -57,7 +100,7 @@ class PicoCard extends BackingCard
     });
   }
 
-  public override function applyExitMovers(?exitMovers:FreeplayState.ExitMoverData, ?exitMoversCharSel:FreeplayState.ExitMoverData):Void
+  override function applyExitMovers(?exitMovers:FreeplayState.ExitMoverData, ?exitMoversCharSel:FreeplayState.ExitMoverData):Void
   {
     super.applyExitMovers(exitMovers, exitMoversCharSel);
     if (exitMovers == null || exitMoversCharSel == null) return;
@@ -93,7 +136,7 @@ class PicoCard extends BackingCard
     });
   }
 
-  public override function onCreate(event:ScriptEvent):Void
+  override function onCreate(event:ScriptEvent):Void
   {
     FlxTween.tween(pinkBack, {
       x: 0
@@ -169,11 +212,7 @@ class PicoCard extends BackingCard
     glow.visible = false;
     glowDark.visible = false;
 
-    confirmAtlas = FunkinSprite.createTextureAtlas(
-      (FreeplayState.CUTOUT_WIDTH * FreeplayState.DJ_POS_MULTI) - 120,
-      55,
-      'ui/freeplay/styles/pico/backing-card/pico-confirm'
-    );
+    confirmAtlas = new FunkinSprite((FreeplayState.CUTOUT_WIDTH * FreeplayState.DJ_POS_MULTI) - 120, 55).loadTextureAtlas('ui/freeplay/styles/pico/backing-card/pico-confirm');
     confirmAtlas.animation.addBySymbol('wholeTimeline', confirmAtlas.getDefaultSymbol(), confirmAtlas.library.frameRate, false);
     confirmAtlas.visible = false;
     add(confirmAtlas);
@@ -194,7 +233,7 @@ class PicoCard extends BackingCard
     add(cardGlow);
   }
 
-  override public function confirm():Void
+  override function confirm():Void
   {
     confirmAtlas.visible = true;
     confirmAtlas.animation.play('wholeTimeline');
@@ -271,7 +310,7 @@ class PicoCard extends BackingCard
   var beatFreq:Int = 1;
   var beatFreqList:Array<Int> = [1, 2, 4, 8];
 
-  public override function beatHit():Void
+  override function beatHit():Void
   {
     // increases the amount of beats that need to go by to pulse the glow because itd flash like craazy at high bpms.....
     beatFreq = beatFreqList[Math.floor(Conductor.instance.bpm / 140)];
@@ -294,7 +333,7 @@ class PicoCard extends BackingCard
     });
   }
 
-  public override function introDone():Void
+  override function introDone():Void
   {
     pinkBack.color = 0xFF98A2F3;
 
@@ -320,7 +359,7 @@ class PicoCard extends BackingCard
     });
   }
 
-  public override function disappear():Void
+  override function disappear():Void
   {
     FlxTween.color(pinkBack, 0.25, 0xFF98A2F3, 0xFFFFD0D5, {
       ease: FlxEase.quadOut
@@ -350,7 +389,7 @@ class PicoCard extends BackingCard
     });
   }
 
-  override public function update(elapsed:Float):Void
+  override function update(elapsed:Float):Void
   {
     super.update(elapsed);
     var scrollProgress:Float = Math.abs(scrollTop.x % (scrollTop.frameWidth + 20));

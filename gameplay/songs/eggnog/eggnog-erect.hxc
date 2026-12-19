@@ -16,6 +16,10 @@ import flixel.text.FlxText;
 import flixel.text.FlxTextBorderStyle;
 import funkin.util.TouchUtil;
 import funkin.ui.FullScreenScaleMode;
+import funkin.assets.Assets.AssetType;
+import funkin.assets.Assets as NewAssets;
+import funkin.assets.Paths as NewPaths;
+
 
 class EggnogErectSong extends Song
 {
@@ -27,25 +31,25 @@ class EggnogErectSong extends Song
   var debugTesting:Bool = false;
   var isMobilePauseButtonPressed:Bool = false;
 
-  function new()
+  public function new()
   {
     super('eggnog', {
       variation: 'erect'
     });
   }
 
-  public override function onCountdownStart(event:CountdownScriptEvent):Void
+  override function onCountdownStart(event:CountdownScriptEvent):Void
   {
     super.onCountdownStart(event);
     trace(PlayState.instance.currentVariation);
   }
 
-  function onSongRetry(event:ScriptEvent)
+  override function onSongRetry(event:ScriptEvent)
   {
     super.onSongRetry(event);
   }
 
-  public override function onSongEnd(event:CountdownScriptEvent):Void
+  override function onSongEnd(event:CountdownScriptEvent):Void
   {
     super.onSongEnd(event);
 
@@ -73,11 +77,12 @@ class EggnogErectSong extends Song
 
   function startCutscene()
   {
+    @:privateAccess
     skipText = new FlxText(
       936 * FullScreenScaleMode.wideScale.x,
       618 * FullScreenScaleMode.wideScale.y,
       0,
-      'Skip [ ' + PlayState.instance.controls.getDialogueNameFromToken("CUTSCENE_ADVANCE", true) + ' ]',
+      'Skip [ ' + PlayState.instance.controls.getDialogueNameFromToken("CUTSCENE_NEXT", true) + ' ]',
       20
     );
 
@@ -123,7 +128,8 @@ class EggnogErectSong extends Song
 
     // FlxTween.tween(PlayState.instance.camHUD, {alpha: 0}, 1);
 
-    PlayState.instance.isInCutscene = true;
+    PlayState.instance.gameplayState.enterCutscene();
+
     hasPlayedCutscene = true;
 
     PlayState.instance.currentStage.getBoyfriend().danceEvery = 0;
@@ -133,13 +139,13 @@ class EggnogErectSong extends Song
     // PlayState.instance.tweenCameraToPosition(santaDead.x + 300, santaDead.y, 2.8, FlxEase.expoOut);
     PlayState.instance.tweenCameraZoom(0.73, 2, true, FlxEase.quadInOut);
 
-    santaSound = FunkinSound.load(Paths.sound('gameplay/stages/mallXmasErect/cutscene/santa-speaks'), 1);
+    santaSound = FunkinSound.loadSound(NewPaths.sound('gameplay/stages/mallXmasErect/cutscene/santa-speaks'), {volume: 1});
     santaSound.volume = 1;
     santaSound.play(false);
 
     if (Preferences.subtitles) PlayState.instance.subtitles.assignSubtitles('gameplay/songs/eggnog/subtitles/erect/santa-emotions', santaSound);
 
-    shootSound = FunkinSound.load(Paths.sound('gameplay/stages/mallXmasErect/cutscene/parents-shoot'), 1);
+    shootSound = FunkinSound.loadSound(NewPaths.sound('gameplay/stages/mallXmasErect/cutscene/parents-shoot'), {volume: 1});
     shootSound.volume = 1;
 
     new FlxTimer().start(2.8, function(tmr)
@@ -181,7 +187,7 @@ class EggnogErectSong extends Song
     });
   }
 
-  function onUpdate(event:UpdateScriptEvent)
+  override function onUpdate(event:UpdateScriptEvent)
   {
     super.onUpdate(event);
 
@@ -189,9 +195,10 @@ class EggnogErectSong extends Song
     isMobilePauseButtonPressed = TouchUtil.overlapsComplex(PlayState.instance.pauseButton) && TouchUtil.justPressed;
     #end
 
-    if (PlayState.instance.isInCutscene)
+    if (PlayState.instance.gameplayState.isCutscene())
     {
-      if ((PlayState.instance.controls.CUTSCENE_ADVANCE || isMobilePauseButtonPressed) && !cutsceneSkipped)
+      @:privateAccess
+      if ((PlayState.instance.controls.CUTSCENE_NEXT || isMobilePauseButtonPressed) && !cutsceneSkipped)
       {
         if (!canSkipCutscene)
         {
@@ -210,7 +217,8 @@ class EggnogErectSong extends Song
       }
     }
 
-    if ((PlayState.instance.controls.CUTSCENE_ADVANCE || isMobilePauseButtonPressed) && canSkipCutscene && !cutsceneSkipped)
+    @:privateAccess
+    if ((PlayState.instance.controls.CUTSCENE_NEXT || isMobilePauseButtonPressed) && canSkipCutscene && !cutsceneSkipped)
     {
       PlayState.instance.camCutscene.fade(0xFF000000, 0.5, false, null, true);
       FlxTween.tween(skipText, {
@@ -231,11 +239,27 @@ class EggnogErectSong extends Song
   /**
    * Replay the cutscene after leaving the song.
    */
-  function onCreate(event:ScriptEvent):Void
+  override function onCreate(event:ScriptEvent):Void
   {
     super.onCreate(event);
     cutsceneSkipped = false;
     canSkipCutscene = false;
     hasPlayedCutscene = false;
+  }
+
+  public static function queryAssets(type:funkin.assets.Assets.AssetType, entryId:String, ?params:SongEntryParams):Array<AssetPath>
+  {
+    var results:Array<AssetPath> = Song.queryAssets(type, entryId, params);
+    switch (type)
+    {
+      case 'SOUND':
+        results.push(NewPaths.sound('gameplay/stages/mallXmasErect/cutscene/santa-speaks'));
+        results.push(NewPaths.sound('gameplay/stages/mallXmasErect/cutscene/parents-shoot'));
+      case 'TEXT':
+        results.push(NewPaths.srt('gameplay/songs/eggnog/subtitles/erect/santa-emotions'));
+    }
+    results = results.concat(SantaDiesSprite.queryAssets(type));
+    results = results.concat(DadShootsSprite.queryAssets(type));
+    return results;
   }
 }

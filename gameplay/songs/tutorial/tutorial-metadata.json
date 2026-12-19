@@ -5,17 +5,19 @@
   "charter": "ninjamuffin99 + MtH",
   "offsets": {},
   "playData": {
+    "songVariations": [],
     "difficulties": ["easy", "normal", "hard"],
     "characters": {
       "player": "bf",
       "opponent": "gf",
+      "altInstrumentals": [],
       "opponentVocals": ["gf"],
       "playerVocals": ["bf"]
     },
     "stage": "mainStage",
     "noteStyle": "funkin",
     "stickerPack": "bonus-tutorial",
-    "ratings": { "easy": 0, "normal": 0, "hard": 1 },
+    "ratings": { "easy": 1, "normal": 1, "hard": 1 },
     "album": "volume1"
   },
   "generatedBy": "Friday Night Funkin' - v0.8.1",

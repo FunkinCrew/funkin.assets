@@ -17,7 +17,6 @@ import funkin.play.character.CharacterType;
 import funkin.play.character.SparrowCharacter;
 import funkin.play.PlayState;
 import funkin.audio.FunkinSound;
-import funkin.play.cutscene.CutsceneType;
 import funkin.play.PlayStatePlaylist;
 import funkin.play.stage.Stage;
 import funkin.play.event.CustomSongEvent;
@@ -256,6 +255,8 @@ class SserafimStage extends Stage
       {
         arrow.visible = false;
       }
+
+      PlayState.instance.opponentStrumline.background.visible = false;
     }
   }
 
@@ -878,7 +879,7 @@ class SserafimStage extends Stage
 
   function endStuff()
   {
-    FunkinSound.playOnce(Paths.sound('gameplay/stages/sserafim/sounds/cutscene/end-1'), 1.0);
+    FunkinSound.playSoundOnce(NewPaths.sound('gameplay/stages/sserafim/sounds/cutscene/end-1'), {volume: 1.0});
 
     new FlxTimer().start(0.05, function(tmr)
     {
@@ -888,8 +889,7 @@ class SserafimStage extends Stage
       getNamedProp('solidCover').alpha = 1;
       PlayState.instance.camHUD.visible = false;
       PlayState.instance.togglePauseButton();
-      PlayState.instance.isInCutscene = true;
-      PlayState.instance.mayPauseGame = false;
+      PlayState.instance.gameplayState.enterCutscene();
     });
 
     new FlxTimer().start(4, function(tmr)
@@ -933,15 +933,14 @@ class SserafimStage extends Stage
 
   function introCutscene()
   {
-    PlayState.instance.isInCutscene = true;
-    PlayState.instance.mayPauseGame = false;
+    PlayState.instance.gameplayState.enterCutscene();
 
     @:privateAccess
     skipText = new FlxText(
       936 * FullScreenScaleMode.wideScale.x,
       618 * FullScreenScaleMode.wideScale.y,
       0,
-      'Skip [ ' + PlayState.instance.controls.getDialogueNameFromToken("CUTSCENE_ADVANCE", true) + ' ]',
+      'Skip [ ' + PlayState.instance.controls.getDialogueNameFromToken("CUTSCENE_NEXT", true) + ' ]',
       20
     );
 
@@ -1127,7 +1126,6 @@ class SserafimStage extends Stage
       }
 
       PlayState.instance.startCountdown();
-
       PlayState.instance.togglePauseButton(true);
       PlayState.instance.isInCutscene = false;
 	  if (Preferences.subtitles)
@@ -1156,8 +1154,6 @@ class SserafimStage extends Stage
       cutsceneTimerManager.clear();
       cutsceneSounds.stop();
 
-      PlayState.instance.isInCutscene = false;
-      PlayState.instance.mayPauseGame = true;
       PlayState.instance.startCountdown();
 
       skipText.visible = false;

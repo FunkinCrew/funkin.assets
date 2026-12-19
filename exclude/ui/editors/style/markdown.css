@@ -1,0 +1,192 @@
+.md-content {
+  padding: 10px;
+  spacing: 8px;
+}
+
+.md-text {
+  font-family: "assets/ui/fonts/Inconsolata Regular.ttf";
+  font-size: 14px;
+  font-bold: false;
+}
+
+.md-bold {
+  font-bold: true;
+}
+
+.md-italic {
+  font-italic: true;
+}
+
+.md-strike {
+  color: #888888;
+}
+
+.md-link {
+  color: #4FA3FF;
+  cursor: pointer;
+}
+
+.md-link-hover, .md-link-hover:hover {
+  color: #8CC4FF;
+}
+
+.md-code {
+  font-family: "assets/ui/fonts/Inconsolata Regular.ttf";
+  font-bold: false;
+  color: #E6C07B;
+  background-color: #2B2B2B;
+  padding-left: 2px;
+  padding-right: 2px;
+}
+
+.md-key {
+  font-size: 12px;
+  font-bold: true;
+  color: #EEEEEE;
+  background-color: #3A3A3A;
+  border: 1px solid #666666;
+  border-radius: 3px;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+.md-flow {
+  horizontal-spacing: 0px;
+  vertical-spacing: 2px;
+}
+
+.md-word {
+  horizontal-spacing: 0px;
+}
+
+.md-space {
+  padding-right: 5px;
+}
+
+.md-heading {
+  font-bold: true;
+}
+
+.md-heading-box {
+  padding-top: 6px;
+}
+
+.md-heading-underline {
+  border-bottom: 1px solid #555555;
+  padding-bottom: 4px;
+}
+
+.md-h1 {
+  font-size: 26px;
+}
+
+.md-h2 {
+  font-size: 21px;
+}
+
+.md-h3 {
+  font-size: 18px;
+}
+
+.md-h4 {
+  font-size: 16px;
+}
+
+.md-h5 {
+  font-size: 14px;
+}
+
+.md-h6 {
+  font-size: 14px;
+  color: #AAAAAA;
+}
+
+.md-quote {
+  spacing: 6px;
+  padding-left: 10px;
+  padding-top: 2px;
+  padding-bottom: 2px;
+  border-left-size: 3px;
+  border-left-color: #666666;
+}
+
+.md-callout-title {
+  font-bold: true;
+}
+
+.md-callout-note { border-left-color: #4FA3FF; }
+.md-callout-title-note { color: #4FA3FF; }
+.md-callout-tip { border-left-color: #3FB950; }
+.md-callout-title-tip { color: #3FB950; }
+.md-callout-important { border-left-color: #A371F7; }
+.md-callout-title-important { color: #A371F7; }
+.md-callout-warning { border-left-color: #D29922; }
+.md-callout-title-warning { color: #D29922; }
+.md-callout-caution { border-left-color: #F85149; }
+.md-callout-title-caution { color: #F85149; }
+
+.md-list {
+  spacing: 3px;
+}
+
+.md-list-item {
+  horizontal-spacing: 6px;
+}
+
+.md-list-body {
+  spacing: 6px;
+}
+
+.md-code-block {
+  background-color: #1E1E1E;
+  border: 1px solid #3A3A3A;
+  padding: 8px;
+}
+
+.md-code-text {
+  font-family: "assets/ui/fonts/Inconsolata Regular.ttf";
+  font-size: 13px;
+  font-bold: false;
+  color: #D4D4D4;
+}
+
+.md-table {
+  spacing: 0px;
+  border: 1px solid #5A5A5A;
+}
+
+.md-table-header {
+  background-color: #3C3C3C;
+}
+
+.md-table-row {
+  background-color: #262626;
+}
+
+.md-table-row-alt {
+  background-color: #303030;
+}
+
+.md-table-cell {
+  padding: 6px;
+}
+
+.md-missing {
+  color: #F85149;
+}
+
+.md-guide {
+  horizontal-spacing: 6px;
+}
+
+.md-guide-panel {
+  spacing: 0px;
+}
+
+.md-side {
+  horizontal-spacing: 12px;
+}
+
+.md-side-body {
+  spacing: 8px;
+}

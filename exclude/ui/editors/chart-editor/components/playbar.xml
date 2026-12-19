@@ -6,11 +6,13 @@
 	<hbox>
 		<label horizontalAlign="left" id="playbarSongPos" text="0:32" styleName="playbarDuration" />
 		<rule direction="vertical" height="80%" />
-		<label horizontalAlign="left" verticalAlign="center" id="playbarBeatNum" text="Beat: 0" styleName="playbarStatus" tooltip="The current position in the song in beats and fractions of a measure." />
+		<label horizontalAlign="left" verticalAlign="center" id="playbarBeatNum" text="Beat: 0" styleName="playbarTimeStatus" tooltip="The current position in the song in beats and fractions of a measure." />
 		<rule direction="vertical" height="80%" />
-		<label horizontalAlign="left" verticalAlign="center" id="playbarStepNum" text="Step: 0" styleName="playbarStatus" tooltip="The current position in the song in steps." />
+		<label horizontalAlign="left" verticalAlign="center" id="playbarStepNum" text="Step: 0" styleName="playbarTimeStatus" tooltip="The current position in the song in steps." />
+		<rule direction="vertical" height="80%" />
+		<label horizontalAlign="left" verticalAlign="center" id="playbarSelectedNotes" text="Selected: 0" styleName="playbarTimeStatus" tooltip="The current number of selected notes and events." />
 	</hbox>
-	<hbox horizontalAlign="center">
+	<hbox id="playbarControls" horizontalAlign="center">
 		<button allowFocus="false" styleName="playbarButton" tooltip="Skip to Start" id="playbarStart" text="|<" />
 		<button allowFocus="false" styleName="playbarButton" tooltip="Skip Back" id="playbarBack" text="<<" />
 		<button allowFocus="false" styleName="playbarButton" tooltip="Play/Pause" id="playbarPlay" text=">" />
@@ -23,6 +25,10 @@
 		<label id="playbarBPM" verticalAlign="center" text="BPM: 120" styleName="playbarStatus" tooltip="Left Click to Increase BPM\nRight Click to Decrease BPM\nCtrl+Click to open Metadata Window" />
 		<rule direction="vertical" height="80%" />
 		<label id="playbarNoteSnap" verticalAlign="center" text="1/4" styleName="playbarStatus" tooltip="Note Snap Level\nLeft Click to Increase\nRight Click to Decrease\nShift+Click to set to default snapping (1/16)" />
+		<rule direction="vertical" height="80%" />
+		<label id="playbarZoom" verticalAlign="center" text="1x" styleName="playbarStatus" tooltip="Grid Zoom\nLeft Click or Ctrl+Scroll Up to Zoom In\nRight Click or Ctrl+Scroll Down to Zoom Out\nShift+Click to reset" />
+		<rule direction="vertical" height="80%" />
+		<label id="playbarSpeed" verticalAlign="center" text="Speed: 1x" styleName="playbarStatus" tooltip="Playback Speed\nLeft Click or Shift+Right Arrow to Speed Up\nRight Click or Shift+Left Arrow to Slow Down\nShift+Click to reset" />
 		<rule direction="vertical" height="80%" />
 		<label id="playbarSongRemaining" text="-1:00" styleName="playbarDuration" />
 	</hbox>

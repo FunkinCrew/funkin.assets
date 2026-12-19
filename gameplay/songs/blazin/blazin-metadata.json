@@ -5,15 +5,17 @@
   "charter": "fabs + PhantomArcade",
   "offsets": {},
   "playData": {
+    "songVariations": [],
     "difficulties": ["easy", "normal", "hard"],
     "characters": {
       "player": "pico-blazin",
       "girlfriend": "nene",
-      "opponent": "darnell-blazin"
+      "opponent": "darnell-blazin",
+      "altInstrumentals": []
     },
     "stage": "phillyBlazin",
     "noteStyle": "funkin",
-    "ratings": { "easy": 3, "normal": 4, "hard": 5 },
+    "ratings": { "easy": 4, "normal": 4, "hard": 7 },
     "stickerPack": "bonus-weekend1",
     "album": "volume3"
   },

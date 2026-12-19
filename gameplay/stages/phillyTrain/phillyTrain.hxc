@@ -5,14 +5,18 @@ import funkin.Conductor;
 import funkin.play.PlayState;
 import funkin.play.stage.Stage;
 import funkin.util.HapticUtil;
+import funkin.assets.Paths as NewPaths;
+import funkin.play.stage.Stage;
+
 
 class PhillyTrainStage extends Stage
 {
-  function new()
+  public function new()
   {
     super('phillyTrain');
   }
 
+  var curLight:Int;
   var lightColors:Array<FlxColor> = [
     0xFF31A2FD,
     0xFF31FD8C,
@@ -25,9 +29,9 @@ class PhillyTrainStage extends Stage
   var trainSound:FunkinSound;
   var trainEnabled:Bool = true;
 
-  public override function queryAssets(type:String):Array<AssetPath>
+  public static function queryAssets(type:String, id:String, params:Dynamic):Array<AssetPath>
   {
-    var results = super.queryAssets(type);
+    var results = Stage.queryAssets(type, id, params);
 
     trace('Querying train stage assets for ' + type);
 
@@ -36,9 +40,9 @@ class PhillyTrainStage extends Stage
     switch (type)
     {
       case "SOUND":
-        results.push(Paths.sound('gameplay/stages/phillyTrain/sounds/train-passes'));
+        results.push(NewPaths.sound('gameplay/stages/phillyTrain/sounds/train-passes'));
       case "SHADER":
-        results.push(Paths.frag('ui/shaders/building'));
+        results.push(NewPaths.frag('ui/shaders/building'));
       default:
         // nothing
     }
@@ -46,7 +50,7 @@ class PhillyTrainStage extends Stage
     return results;
   }
 
-  function buildStage()
+  override function buildStage()
   {
     super.buildStage();
     trainEnabled = true;
@@ -55,17 +59,10 @@ class PhillyTrainStage extends Stage
 
     // NOTE: You pass the constructor variables directly, not as an array.
     lightShader = new BuildingEffectShader(1.0);
-    trainSound = FunkinSound.load(Paths.sound('gameplay/stages/phillyTrain/sounds/train-passes'), 1.0, false, false, false);
+    trainSound = FunkinSound.loadSound(NewPaths.sound('gameplay/stages/phillyTrain/sounds/train-passes'), {volume: 1.0, looped: false, autoDestroy: false, autoPlay: false});
 
     lightWindow = getNamedProp('lights');
     lightWindow.shader = lightShader;
-  }
-
-  function fetchAssetPaths():Array<String>
-  {
-    var results:Array<String> = super.fetchAssetPaths();
-    results.push(Paths.sound('gameplay/stages/phillyTrain/sounds/train-passes'));
-    return results;
   }
 
   var trainMoving:Bool = false;
@@ -74,7 +71,7 @@ class PhillyTrainStage extends Stage
   var trainFinishing:Bool = false;
   var trainCooldown:Int = 0;
 
-  function onUpdate(event:UpdateScriptEvent):Void
+  override function onUpdate(event:UpdateScriptEvent):Void
   {
     super.onUpdate(event);
     // Update beat lights
@@ -94,7 +91,7 @@ class PhillyTrainStage extends Stage
     }
   }
 
-  function onBeatHit(event:SongTimeScriptEvent):Void
+  override function onBeatHit(event:SongTimeScriptEvent):Void
   {
     super.onBeatHit(event);
     if (trainEnabled)
@@ -117,12 +114,12 @@ class PhillyTrainStage extends Stage
       lightShader.reset();
 
       // Switch to a different light
-      curLight = FlxG.random.int(0, lightColors.length - 1);
+      var curLight = FlxG.random.int(0, lightColors.length - 1);
       lightWindow.color = lightColors[curLight];
     }
   }
 
-  function onStepHit(event:SongTimeScriptEvent):Void
+  override function onStepHit(event:SongTimeScriptEvent):Void
   {
     if (trainEnabled && trainSound?.time >= 4700 && trainMoving)
     {
@@ -130,7 +127,7 @@ class PhillyTrainStage extends Stage
     }
   }
 
-  public override function onSongEnd(event:CountdownScriptEvent):Void
+  override function onSongEnd(event:CountdownScriptEvent):Void
   {
     trainMoving = false;
     trainEnabled = false;
@@ -205,7 +202,7 @@ class PhillyTrainStage extends Stage
     }
   }
 
-  function kill()
+  override function kill()
   {
     super.kill();
     lightShader = null;

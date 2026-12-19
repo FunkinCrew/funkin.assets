@@ -19,10 +19,12 @@ import funkin.graphics.FunkinTiledSprite;
 import funkin.graphics.FunkinBackdrop;
 import funkin.graphics.shaders.AdjustColorShader;
 import StringTools;
+import funkin.assets.Assets.AssetType;
+import funkin.assets.Paths as NewPaths;
 
 class PhillyStreetsErectStage extends Stage
 {
-  var rainShader:RuntimeRainShader = new RuntimeRainShader();
+  var rainShader:RuntimeRainShader;
   var rainShaderFilter:ShaderFilter;
   var blurFilter:BlurFilter = new BlurFilter(6, 6);
   // as song goes on, these are used to make the rain more intense throught the song
@@ -42,27 +44,26 @@ class PhillyStreetsErectStage extends Stage
   var scrollingSky:FunkinTiledSprite;
   var colorShader:AdjustColorShader;
 
-  function new()
+  public function new()
   {
     super('phillyStreetsErect');
   }
 
-  function queryAssets(type:AssetType):Array<AssetPath>
+  public static function queryAssets(type:String, id:String, params:Dynamic):Array<AssetPath>
   {
-    trace('Querying assets for Philly Streets Erect...');
-    var results = super.queryAssets(type);
+    var results = Stage.queryAssets(type, id, params);
 
     // These files get used by the script, but the loading screen has no way of knowing we need them.
     // So we have to declare them here.
     switch (type)
     {
       case "IMAGE":
-        results.push(Paths.image('gameplay/stages/phillyStreetsErect/mist-middle'));
-        results.push(Paths.image('gameplay/stages/phillyStreetsErect/mist-back'));
-        results.push(Paths.image('gameplay/stages/phillyStreetsErect/philly-skybox'));
+        results.push(NewPaths.image('gameplay/stages/phillyStreetsErect/mist-middle'));
+        results.push(NewPaths.image('gameplay/stages/phillyStreetsErect/mist-back'));
+        results.push(NewPaths.image('gameplay/stages/phillyStreetsErect/philly-skybox'));
       case "SHADER":
-        results.push(Paths.frag('ui/shaders/rain'));
-        results.push(Paths.frag('ui/shaders/adjust-color'));
+        results.push(NewPaths.frag('ui/shaders/rain'));
+        results.push(NewPaths.frag('ui/shaders/adjust-color'));
       default:
         // nothing
     }
@@ -135,6 +136,7 @@ class PhillyStreetsErectStage extends Stage
   override function onCreate(event:ScriptEvent):Void
   {
     super.onCreate(event);
+    rainShader ??= new RuntimeRainShader();
 
     // rainSndAmbience = FunkinSound.load(Paths.sound("gameplay/stages/phillyStreetsErect/sounds/ambience-rain", "weekend1"), true, false, true);
     // rainSndAmbience.volume = 0;
@@ -546,7 +548,7 @@ class PhillyStreetsErectStage extends Stage
     if (scrollingSky != null) scrollingSky.scrollX -= FlxG.elapsed * 22;
   }
 
-  function onBeatHit(event:SongTimeScriptEvent)
+  override function onBeatHit(event:SongTimeScriptEvent)
   {
     super.onBeatHit(event);
 
@@ -590,7 +592,7 @@ class PhillyStreetsErectStage extends Stage
     if (event.beat == (lastChange + changeInterval)) changeLights(event.beat);
   }
 
-  override function setupFrameBuffers()
+  function setupFrameBuffers()
   {
     // frameBufferMan.createFrameBuffer("mask", 0xFF000000);
     // frameBufferMan.createFrameBuffer("lightmap", 0xFF000000);
@@ -607,7 +609,7 @@ class PhillyStreetsErectStage extends Stage
     // rainShader.blurredScreen = screen;
   }
 
-  public override function onPause(event:PauseScriptEvent)
+  override function onPause(event:PauseScriptEvent)
   {
     super.onPause(event);
 
@@ -622,7 +624,7 @@ class PhillyStreetsErectStage extends Stage
     // }
   }
 
-  public override function onResume(event:ScriptEvent)
+  override function onResume(event:ScriptEvent)
   {
     super.onResume(event);
 

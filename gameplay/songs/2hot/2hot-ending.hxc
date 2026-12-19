@@ -1,0 +1,250 @@
+import flixel.FlxG;
+import flixel.tweens.FlxEase;
+import flixel.tweens.FlxTween;
+import funkin.Conductor;
+import funkin.graphics.FunkinSprite;
+import funkin.play.cutscene.Cutscene;
+import funkin.play.PlayState;
+import funkin.ui.FullScreenScaleMode;
+import funkin.assets.Paths as NewPaths;
+
+/**
+ * The ending cutscene for 2hot
+ */
+class TwoHotEndingCutscene extends Cutscene
+{
+  final VIDEO_REVEAL_TIME:Float = 6;
+
+  var video:Null<Dynamic> = null;
+  var blackScreen:Null<FunkinSprite> = null;
+  var cutsceneConductor:Null<Conductor> = null;
+
+  var savedBfDanceEvery:Float = 1;
+  var savedDadDanceEvery:Float = 1;
+  var savedCameraX:Float = 0;
+  var savedCameraY:Float = 0;
+  var savedCameraZoom:Float = 1;
+
+  public function new()
+  {
+    super('2hot-ending');
+  }
+
+  override function onCreate(event):Void
+  {
+    super.onCreate(event);
+
+    customChildUpdate = true;
+
+    buildChildren();
+    buildConductor();
+    buildSequence();
+  }
+
+  function buildChildren():Void
+  {
+    blackScreen = new FunkinSprite(0, 0);
+    blackScreen.makeSolidColor(FlxG.width, FlxG.height, 0xFF000000);
+    blackScreen.scrollFactor.set(0, 0);
+    blackScreen.cameras = [PlayState.instance.camCutscene];
+    blackScreen.visible = false;
+    add(blackScreen);
+
+    video = createPlatformVideo(NewPaths.video('gameplay/songs/2hot/cutscene'), onVideoFinished);
+    if (video != null)
+    {
+      video.cameras = [PlayState.instance.camCutscene];
+      add(video);
+    }
+  }
+
+  function buildConductor():Void
+  {
+    cutsceneConductor = new Conductor();
+    cutsceneConductor.forceBPM(86.5);
+    cutsceneConductor.onBeatHit.add(function()
+    {
+      var gf = PlayState.instance.currentStage.getGirlfriend();
+      if (gf.isAnimationFinished()) gf.dance(true);
+    });
+  }
+
+  function buildSequence():Void
+  {
+    initializeSequence();
+
+    sequence.onComplete.removeAll();
+
+    addSequenceEvent(0, function()
+    {
+      PlayState.instance.camHUD.visible = false;
+
+      PlayState.instance.currentStage.getBoyfriend().danceEvery = 0;
+      PlayState.instance.currentStage.getDad().danceEvery = 0;
+
+      var gf = PlayState.instance.currentStage.getGirlfriend();
+      gf.hasDanced = false;
+      gf.dance(true);
+    });
+
+    addSequenceEvent(1, function()
+    {
+      PlayState.instance.tweenCameraToPosition(1539, 833.5, 2, FlxEase.quadInOut);
+      PlayState.instance.tweenCameraZoom(0.69, 2, true, FlxEase.quadInOut);
+    });
+
+    addSequenceEvent(2, function()
+    {
+      PlayState.instance.currentStage.getBoyfriend().playAnimation('intro1', true, true);
+
+      #if FEATURE_TOUCH_CONTROLS
+      FlxTween.tween(PlayState.instance.pauseButton, {
+        x: (FlxG.width - PlayState.instance.pauseButton.width) - (40 + (FullScreenScaleMode.gameCutoutSize.x / 2))
+      }, 3.0, {
+        ease: FlxEase.quintOut
+      });
+      #end
+
+      FullScreenScaleMode.addCutouts(3.0, FlxEase.quintOut);
+    });
+
+    addSequenceEvent(2.5, function()
+    {
+      PlayState.instance.currentStage.getDad().playAnimation('pissed', true, true);
+    });
+
+    addSequenceEvent(VIDEO_REVEAL_TIME, function()
+    {
+      trace('Revealing the video');
+
+      if (blackScreen != null) blackScreen.visible = true;
+      if (video != null) {
+        video.alpha = 1;
+        video.showBitmap();
+      }
+    });
+  }
+
+  override function onCutsceneStart(event):Void
+  {
+    super.onCutsceneStart(event);
+
+    if (!playing || event.eventCanceled) return;
+
+    if (!restarting) saveStageState();
+
+    if (blackScreen != null) blackScreen.visible = false;
+    if (video != null)
+    {
+      video.alpha = 0;
+      if (restarting) video.restartPlayback();
+      else
+        video.startPlayback();
+    }
+
+    if (cutsceneConductor != null)
+    {
+      cutsceneConductor.forceBPM(86.5);
+      cutsceneConductor.update(0);
+    }
+    PlayState.instance.currentStage.getBoyfriend().playAnimation('idle', true, true);
+    PlayState.instance.currentStage.getDad().playAnimation('idle', true, true);
+    startSequence();
+  }
+
+  override function prepareRestart():Void
+  {
+    // Undo what the sequence did so it can run again from the start.
+    FullScreenScaleMode.removeCutouts();
+    resetPauseButton();
+    if (blackScreen != null) blackScreen.visible = false;
+    if (video != null) {
+      video.alpha = 0;
+      video.hideBitmap();
+    }
+
+    restoreStageState();
+  }
+
+  function saveStageState():Void
+  {
+    var stage = PlayState.instance.currentStage;
+
+    savedBfDanceEvery = stage.getBoyfriend().danceEvery;
+    savedDadDanceEvery = stage.getDad().danceEvery;
+
+    savedCameraX = PlayState.instance.cameraFollowPoint.x;
+    savedCameraY = PlayState.instance.cameraFollowPoint.y;
+    savedCameraZoom = PlayState.instance.currentCameraZoom;
+  }
+
+  function restoreStageState():Void
+  {
+    var stage = PlayState.instance.currentStage;
+    var bf = stage.getBoyfriend();
+    var dad = stage.getDad();
+    var gf = stage.getGirlfriend();
+
+    PlayState.instance.cancelAllCameraTweens();
+    PlayState.instance.cameraFollowPoint.setPosition(savedCameraX, savedCameraY);
+    PlayState.instance.currentCameraZoom = savedCameraZoom;
+    PlayState.instance.resetCamera(false, false, true);
+
+    bf.danceEvery = savedBfDanceEvery;
+    dad.danceEvery = savedDadDanceEvery;
+    bf.dance(true);
+    dad.dance(true);
+
+    gf.hasDanced = false;
+    gf.dance(true);
+  }
+
+  function resetPauseButton():Void
+  {
+    #if FEATURE_TOUCH_CONTROLS
+    FlxTween.cancelTweensOf(PlayState.instance.pauseButton);
+    PlayState.instance.pauseButton.x = (FlxG.width - PlayState.instance.pauseButton.width) - Math.max(40, FullScreenScaleMode.gameNotchSize.x);
+    #end
+  }
+
+  override function onCutscenePause(event):Void
+  {
+    super.onCutscenePause(event);
+    if (event.eventCanceled) return;
+
+    if (video != null) video.pausePlayback();
+    PlayState.instance.camHUD.visible = true;
+  }
+
+  override function onCutsceneResume(event):Void
+  {
+    super.onCutsceneResume(event);
+    if (event.eventCanceled) return;
+
+    if (video != null) video.resumePlayback();
+    PlayState.instance.camHUD.visible = false;
+  }
+
+  override function onUpdate(event):Void
+  {
+    super.onUpdate(event);
+
+    if (cutsceneConductor != null) cutsceneConductor.update(cutsceneConductor.songPosition + event.elapsed * 1000);
+  }
+
+  function onVideoFinished():Void
+  {
+    if (playing) endCutscene();
+  }
+
+  override function onCutsceneEnd(event):Void
+  {
+    if (video != null) video.pausePlayback();
+    if (cutsceneConductor != null) cutsceneConductor.onBeatHit.removeAll();
+
+    resetPauseButton();
+    FullScreenScaleMode.removeCutouts();
+
+    super.onCutsceneEnd(event);
+  }
+}

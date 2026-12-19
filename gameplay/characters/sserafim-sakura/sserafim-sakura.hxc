@@ -9,10 +9,14 @@ import flixel.util.FlxSort;
 import funkin.Conductor;
 import funkin.util.SortUtil;
 import Lambda;
+#if FEATURE_CAMERA_EDITOR
+import funkin.ui.debug.cameraeditor.CameraEditorState;
+#end
 
 class SserafimSakuraCharacter extends MultiAnimateAtlasCharacter
 {
   var lipSyncSprite:SserafimLipSyncSprite;
+  var lipSyncElement:FlxSpriteElement;
 
   /**
    * A map of animation names to lip sync data.
@@ -57,28 +61,31 @@ class SserafimSakuraCharacter extends MultiAnimateAtlasCharacter
     }
   ];
 
-  function new()
+  public function new()
   {
     super('sserafim-sakura');
   }
 
-  function onCreate(event:ScriptEvent):Void
+  override function onCreate(event:ScriptEvent):Void
   {
     super.onCreate(event);
 
     lipSyncSprite = new SserafimLipSyncSprite(0, 0);
     lipSyncSprite.flipX = true;
 
-    var element:FlxSpriteElement = new FlxSpriteElement(lipSyncSprite);
-    element.active = false; // We disable the element here so we can control when it updates.
+    lipSyncElement = new FlxSpriteElement(lipSyncSprite);
+    lipSyncElement.active = false; // We disable the element here so we can control when it updates.
+    if (this.debug) lipSyncElement.owner = this;
 
     for (frame in this.getFramesWithKeyword("mouth edit"))
     {
-      frame.add(element);
+      frame.add(lipSyncElement);
     }
+
+    applyLipSyncData('idle');
   }
 
-  function onNoteHit(event:HitNoteScriptEvent)
+  override function onNoteHit(event:HitNoteScriptEvent)
   {
     // Override the hit note animation.
     switch (event.note.kind)
@@ -100,7 +107,7 @@ class SserafimSakuraCharacter extends MultiAnimateAtlasCharacter
     super.onNoteHit(event);
   }
 
-  function onNoteMiss(event:NoteScriptEvent)
+  override function onNoteMiss(event:NoteScriptEvent)
   {
     // Override the miss note animation.
     switch (event.note.kind)
@@ -116,17 +123,11 @@ class SserafimSakuraCharacter extends MultiAnimateAtlasCharacter
     super.onNoteMiss(event);
   }
 
-  override public function playAnimation(name:String, restart:Bool = false, ignoreOther:Bool = false, reversed:Bool = false):Void
+  override function playAnimation(name:String, restart:Bool = false, ignoreOther:Bool = false, reversed:Bool = false):Void
   {
     super.playAnimation(name, restart, ignoreOther, reversed);
 
-    if (LIP_SYNC_OFFSETS.exists(name) && lipSyncSprite != null)
-    {
-      var data:LipSyncData = LIP_SYNC_OFFSETS.get(name);
-
-      lipSyncSprite.offset.set(data.offset[0], data.offset[1]);
-      lipSyncSprite.angle = data.angle;
-    }
+    applyLipSyncData(name);
 
     if (name == "firstDeath")
     {
@@ -143,12 +144,32 @@ class SserafimSakuraCharacter extends MultiAnimateAtlasCharacter
     }
   }
 
+  function applyLipSyncData(name:String):Void
+  {
+    if (LIP_SYNC_OFFSETS.exists(name) && lipSyncSprite != null)
+    {
+      var data:LipSyncData = LIP_SYNC_OFFSETS.get(name);
+
+      lipSyncSprite.offset.set(data.offset[0], data.offset[1]);
+      lipSyncSprite.angle = data.angle;
+    }
+  }
+
+  override function destroy():Void
+  {
+    for (frame in this.getFramesWithKeyword("mouth edit"))
+    {
+      frame.remove(lipSyncElement);
+    }
+
+    super.destroy();
+  }
+
   override function update(elapsed:Float):Void
   {
     super.update(elapsed);
     lipSyncSprite.update(elapsed);
-
-    lipSyncSprite.shouldSing = this.characterType == CharacterType.BF;
+    lipSyncSprite.shouldSing = this.characterType == CharacterType.BF && (!this.debug #if FEATURE_CAMERA_EDITOR || Std.isOfType(FlxG.state, CameraEditorState) #end);
 
     synchronizeShader();
   }

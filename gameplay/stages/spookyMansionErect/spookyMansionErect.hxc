@@ -1,7 +1,7 @@
 import flixel.tweens.FlxEase;
 import flixel.tweens.FlxTween;
 import funkin.audio.FunkinSound;
-import funkin.data.character.CharacterDataParser;
+import funkin.data.character.CharacterRegistry;
 import funkin.graphics.shaders.RuntimeRainShader;
 import funkin.play.PlayState;
 import funkin.play.character.BaseCharacter;
@@ -16,6 +16,7 @@ import funkin.util.Sequence;
 //
 import funkin.assets.Assets as NewAssets;
 import funkin.assets.Paths as NewPaths;
+import funkin.assets.Assets.AssetType;
 
 class SpookyMansionErectStage extends Stage
 {
@@ -24,14 +25,16 @@ class SpookyMansionErectStage extends Stage
     super('spookyMansionErect');
   }
 
-  override public function queryAssets(type:AssetType):Array<AssetPath>
+  public static function queryAssets(type:String, id:String, params:Dynamic):Array<AssetPath>
   {
-    var results:Array<AssetPath> = super.queryAssets(type);
-
+    var results = Stage.queryAssets(type, id, params);
     switch (type)
     {
-      case 'SHADER':
-        results.push(Paths.frag('ui/shaders/rain'));
+      case "SOUND":
+        for (snd in ['thunder-1', 'thunder-2']) results.push(NewPaths.sound('gameplay/stages/spookyMansion/sounds/$snd'));
+
+      case "SHADER":
+        results.push(NewPaths.frag('ui/shaders/rain'));
       default:
         // nothing
     }
@@ -40,16 +43,16 @@ class SpookyMansionErectStage extends Stage
   }
 
   var rainShaderTarget:FlxSprite;
-  var rainShader:RuntimeRainShader = new RuntimeRainShader();
+  var rainShader:RuntimeRainShader;
   var lightningStrikeBeat:Int = 0;
   var lightningStrikeOffset:Int = 8;
   var lightningSequence:Sequence;
   var lightningSequenceData:Array<SequenceData>;
 
-  override public function onCreate(event:ScriptEvent):Void
+  override function onCreate(event:ScriptEvent):Void
   {
     super.onCreate(event);
-
+    rainShader ??= new RuntimeRainShader();
     // adjust this value so that the rain looks nice
     rainShader.scale = FlxG.height / 200 * 2;
     rainShader.intensity = 0.4;
@@ -58,9 +61,19 @@ class SpookyMansionErectStage extends Stage
     rainShaderTarget = getNamedProp('bgTrees');
     rainShaderTarget.shader = rainShader;
     rainShaderTarget.animation.onFrameChange.add(onBranchFrame);
+  }
 
-    // Precache the thunder sounds.
-    for (snd in ['thunder-1', 'thunder-2']) NewAssets.cacheSound(NewPaths.sound('gameplay/stages/spookyMansion/sounds/$snd'));
+  function onBranchFrame(name:String, frameNum:Int, frameIndex:Int):Void
+  {
+    rainShader.updateFrameInfo(rainShaderTarget.frame);
+  }
+
+  override function buildStage():Void
+  {
+    super.buildStage();
+
+    getNamedProp('bgLight').alpha = 0.0001;
+    getNamedProp('stairsLight').alpha = 0.0001;
 
     lightningSequenceData = [
       {
@@ -103,20 +116,7 @@ class SpookyMansionErectStage extends Stage
     ];
   }
 
-  public function onBranchFrame(name:String, frameNum:Int, frameIndex:Int):Void
-  {
-    rainShader.updateFrameInfo(rainShaderTarget.frame);
-  }
-
-  override function buildStage():Void
-  {
-    super.buildStage();
-
-    getNamedProp('bgLight').alpha = 0.0001;
-    getNamedProp('stairsLight').alpha = 0.0001;
-  }
-
-  override public function onUpdate(event:UpdateScriptEvent):Void
+  override function onUpdate(event:UpdateScriptEvent):Void
   {
     super.onUpdate(event);
 
@@ -129,7 +129,7 @@ class SpookyMansionErectStage extends Stage
 
     if (playSound)
     {
-      FunkinSound.playOnce(NewPaths.soundRandom('gameplay/stages/spookyMansion/sounds/thunder-', 1, 2).toFlxSoundAsset(), 1.0);
+      FunkinSound.playSoundOnce(NewPaths.soundRandom('gameplay/stages/spookyMansion/sounds/thunder-', 1, 2), {volume: 1.0});
     }
 
     getNamedProp('bgLight').alpha = 1;
@@ -165,7 +165,7 @@ class SpookyMansionErectStage extends Stage
     doPostShockHaptics = true;
   }
 
-  override public function onBeatHit(event:SongTimeScriptEvent):Void
+  override function onBeatHit(event:SongTimeScriptEvent):Void
   {
     super.onBeatHit(event);
 
@@ -189,7 +189,7 @@ class SpookyMansionErectStage extends Stage
   var postShockCounter:Int = 0;
   var counterTargetNum:Int = 10;
 
-  override public function onStepHit(event:SongTimeScriptEvent):Void
+  override function onStepHit(event:SongTimeScriptEvent):Void
   {
     super.onStepHit(event);
 
@@ -208,7 +208,7 @@ class SpookyMansionErectStage extends Stage
     }
   }
 
-  override public function onPause(event:PauseScriptEvent):Void
+  override function onPause(event:PauseScriptEvent):Void
   {
     super.onPause(event);
 
@@ -222,7 +222,7 @@ class SpookyMansionErectStage extends Stage
     if (getGirlfriend() != null) FlxTweenUtil.pauseTweensOf(getGirlfriend(), ['alpha']);
   }
 
-  override public function onResume(event:ScriptEvent):Void
+  override function onResume(event:ScriptEvent):Void
   {
     super.onResume(event);
 
@@ -236,7 +236,7 @@ class SpookyMansionErectStage extends Stage
     if (getGirlfriend() != null) FlxTweenUtil.resumeTweensOf(getGirlfriend(), ['alpha']);
   }
 
-  override public function onSongRetry(event:SongRetryEvent):Void
+  override function onSongRetry(event:SongRetryEvent):Void
   {
     super.onSongRetry(event);
 
@@ -245,7 +245,7 @@ class SpookyMansionErectStage extends Stage
     lightningStrikeOffset = 8;
   }
 
-  override public function onCountdownStart(event:CountdownScriptEvent):Void
+  override function onCountdownStart(event:CountdownScriptEvent):Void
   {
     super.onCountdownStart(event);
 
@@ -254,7 +254,7 @@ class SpookyMansionErectStage extends Stage
     lightningStrikeOffset = 8;
   }
 
-  override public function onGameOver(event:ScriptEvent):Void
+  override function onGameOver(event:ScriptEvent):Void
   {
     super.onGameOver(event);
 

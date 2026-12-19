@@ -3,21 +3,26 @@ import funkin.play.PlayState;
 import flixel.FlxSprite;
 import funkin.graphics.FunkinSprite;
 import funkin.save.Save;
-import funkin.play.PlayStatePlaylist;
 import funkin.audio.FunkinSound;
 import flixel.tweens.FlxTween;
 import flixel.tweens.FlxEase;
 import funkin.ui.options.PreferencesMenu;
 import funkin.data.dialogue.ConversationRegistry;
 import funkin.util.HapticUtil;
+import funkin.assets.Assets.AssetType;
+import funkin.assets.Paths as NewPaths;
+import funkin.play.PlayStatePlaylist;
+import funkin.play.cutscene.CutsceneQueue;
+import funkin.play.cutscene.type.CutsceneType;
+import funkin.play.song.Song;
+import funkin.play.song.Song.SongState;
+import funkin.play.PlayState;
 
 class RosesSong extends Song
 {
-  var hasPlayedCutscene:Bool;
-
-  public override function queryAssets(type:AssetType):Array<AssetPath>
+  public static function queryAssets(type:funkin.assets.Assets.AssetType, entryId:String, ?params:SongEntryParams):Array<AssetPath>
   {
-    var results = super.queryAssets(type);
+    var results:Array<AssetPath> = Song.queryAssets(type, entryId, params);
 
     results = results.concat(ConversationRegistry.instance.queryAssets(type, 'roses'));
     results = results.concat(ConversationRegistry.instance.queryAssets(type, 'roses-censored'));
@@ -25,7 +30,7 @@ class RosesSong extends Song
     switch (type)
     {
       case "SOUND":
-        results.push(Paths.sound('gameplay/dialogue/boxes/roses/angry-appear'));
+        results.push(NewPaths.sound('gameplay/dialogue/boxes/roses/angry-appear'));
       default:
         // nothing
     }
@@ -38,11 +43,11 @@ class RosesSong extends Song
     super('roses');
   }
 
-  public override function listAltInstrumentalIds(difficultyId:String, variationId:String):Array<String>
+  override function listAltInstrumentalIds(difficultyId:String, variationId:String):Array<String>
   {
     var results:Array<String> = super.listAltInstrumentalIds(difficultyId, variationId);
 
-    if (difficultyId == 'easy' || difficultyId == 'normal' || difficultyId == 'hard')
+    if (Constants.DEFAULT_DIFFICULTY_LIST.contains(difficultyId))
     {
       var hasBeatenPicoMix = Save.instance.hasBeatenSong(this.id, null, 'pico');
 
@@ -52,100 +57,35 @@ class RosesSong extends Song
     return results;
   }
 
-  public override function onCountdownStart(event:CountdownScriptEvent):Void
+  override function onCreate(event:ScriptEvent):Void
   {
-    super.onCountdownStart(event);
+    var targetDialogue:String = 'roses';
 
-    // Skip the cutscene unless we are in Story Mode, or Pico Mix specifically.
-    if (!PlayStatePlaylist.isStoryMode) hasPlayedCutscene = true;
-
-    // Skip the cutscene if we're playtesting in the Chart Editor.
-    if (PlayState.instance.isChartingMode && !hasPlayedCutscene) hasPlayedCutscene = true;
-
-    if (!hasPlayedCutscene)
+    if (!Preferences.naughtyness)
     {
-      trace('Pausing countdown to play cutscene.');
-
-      hasPlayedCutscene = true;
-
-      event.cancel(); // CANCEL THE COUNTDOWN!
-
-      // Play a SFX
-      FunkinSound.playOnce(Paths.sound('gameplay/dialogue/boxes/roses/angry-appear'), 1.0);
-
-      HapticUtil.vibrate(0.1, 0.5, 1, 1);
-
-      // ERIC: There's a known bug where, on the School stage, pausing the stage animations then trying
-      // to restart them causes the animations to freeze.
-      // TODO: Commenting out this line causes the animations to work but they play even during the dialogue, which is supposed to pause everything.
-      // PlayState.instance.currentStage.pause();
-
-      startDialogue();
+      targetDialogue += "-censored";
     }
-  }
-
-  function startDialogue()
-  {
-    var targetDialogue = 'roses';
-    if (!Preferences.naughtyness) targetDialogue += "-censored";
 
     trace('Playing dialogue...');
-    PlayState.instance.startConversation(targetDialogue);
-  }
 
-  /**
-   * Don't replay the cutscene between restarts.
-   */
-  function onSongRetry(event:ScriptEvent)
-  {
-    super.onSongRetry(event);
+    var queue:CutsceneQueue = new CutsceneQueue('rosesIntro');
+    queue.queueCutscene(targetDialogue, CutsceneType.CONVERSATION);
+    queue.onCutsceneQueueStarted.add(() -> {
+      FunkinSound.playSoundOnce(NewPaths.sound('gameplay/dialogue/boxes/roses/angry-appear'), {volume: 1.0});
 
-    hasPlayedCutscene = true;
-  }
+      HapticUtil.vibrate(0.1, 0.5, 1, 1);
+    });
+    queue.cutsceneList[0].onCutsceneRestarted.add(() -> {
+      FunkinSound.playSoundOnce(NewPaths.sound('gameplay/dialogue/boxes/roses/angry-appear'), {volume: 1.0});
 
-  /**
-   * Replay the cutscene after leaving the song.
-   */
-  function onCreate(event:ScriptEvent):Void
-  {
+      HapticUtil.vibrate(0.1, 0.5, 1, 0);
+    });
+    PlayState.instance.cutscenePlayer.setAutoPlayQueue(queue, SongState.Starting);
+
+    var endingQueue:CutsceneQueue = new CutsceneQueue('rosesOutro');
+    endingQueue.queueCutscene('rosesOutro');
+    PlayState.instance.cutscenePlayer.setAutoPlayQueue(endingQueue, SongState.Ending);
+
     super.onCreate(event);
-
-    hasPlayedCutscene = false;
-  }
-
-  function onBeatHit(event:SongTimeScriptEvent)
-  {
-    // When overriding onBeatHit, make sure to call super.onBeatHit,
-    // otherwise boppers will not work.
-    super.onBeatHit(event);
-
-    if (event.beat == 180 && PlayStatePlaylist.isStoryMode)
-    {
-      trace('Hit end of song! Starting outro.');
-
-      PlayState.instance.camCutscene.visible = true;
-
-      var red = new FunkinSprite(-20, -20).makeSolidColor(FlxG.width * 1.5, FlxG.height * 1.5, 0xFFFF1B31);
-      red.cameras = [PlayState.instance.camCutscene];
-
-      red.alpha = 0.0;
-      FlxTween.tween(PlayState.instance.camHUD, {
-        alpha: 0.0
-      }, 1.5, {
-        ease: FlxEase.linear
-      });
-      FlxTween.tween(red, {
-        alpha: 1.0
-      }, 2.0, {
-        ease: FlxEase.linear
-      });
-      PlayState.instance.add(red);
-    }
-  }
-
-  public override function onDialogueEnd()
-  {
-    // We may need to wait for the outro to play.
-    Countdown.performCountdown();
   }
 }

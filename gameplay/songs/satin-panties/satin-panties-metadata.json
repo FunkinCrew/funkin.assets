@@ -11,12 +11,13 @@
       "player": "bf-car",
       "girlfriend": "gf-car",
       "opponent": "mom-car",
+      "altInstrumentals": [],
       "opponentVocals": ["mom-car"],
       "playerVocals": ["bf-car"]
     },
     "stage": "limoRide",
     "noteStyle": "funkin",
-    "ratings": { "easy": 1, "normal": 2, "hard": 2 },
+    "ratings": { "easy": 1, "normal": 3, "hard": 4 },
     "album": "volume1"
   },
   "generatedBy": "Friday Night Funkin' - v0.8.1",

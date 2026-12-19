@@ -18,15 +18,19 @@ import flixel.tweens.FlxTween;
 import funkin.util.TouchUtil;
 import funkin.util.HapticUtil;
 import funkin.ui.FullScreenScaleMode;
+import funkin.assets.Paths as NewPaths;
+import funkin.play.stage.Stage;
+
 
 class PhillyTrainErectStage extends Stage
 {
-  function new()
+  public function new()
   {
     super('phillyTrainErect');
     hasPlayedInGameCutscene = false;
   }
 
+  var curLight:Int;
   var lightColors:Array<FlxColor> = [
     0xFFB66F43,
     0xFF329A6D,
@@ -45,22 +49,29 @@ class PhillyTrainErectStage extends Stage
   var trainEnabled:Bool = true;
   var isMobilePauseButtonPressed:Bool = false;
 
-  function queryAssets(type:AssetType):Array<AssetPath>
+  public static function queryAssets(type:String, id:String, params:Dynamic):Array<AssetPath>
   {
-    var results = super.queryAssets(type);
-
-    // These files get used by the script, but the loading screen has no way of knowing we need them.
-    // So we have to declare them here.
+    var results = Stage.queryAssets(type, id, params);
     switch (type)
     {
+      case "IMAGE":
+        results.push(NewPaths.image('gameplay/stages/phillyTrainErect/cigarette'));
+      case "XML":
+        results.push(NewPaths.xml('gameplay/stages/phillyTrainErect/cigarette'));
+
       case "SOUND":
-        results.push(Paths.sound('gameplay/stages/phillyTrain/sounds/train-passes'));
+        results.push(NewPaths.sound('gameplay/stages/phillyTrain/sounds/train-passes'));
+        results.push(NewPaths.music("gameplay/stages/phillyTrainErect/cutscene/cutscene").audio());
+        results.push(NewPaths.sound("gameplay/stages/phillyTrainErect/cutscene/cutscene/cutscene2"));
       case "SHADER":
-        results.push(Paths.frag('ui/shaders/building'));
-        results.push(Paths.frag('ui/shaders/adjust-color'));
+        results.push(NewPaths.frag('ui/shaders/building'));
+        results.push(NewPaths.frag('ui/shaders/adjust-color'));
       default:
         // nothing
     }
+
+    results = results.concat(PicoBloodPool.queryAssets(type));
+    results = results.concat(PicoDopplegangerSprite.queryAssets(type));
 
     return results;
   }
@@ -68,7 +79,7 @@ class PhillyTrainErectStage extends Stage
   /**
    * Replay the cutscene after leaving the song.
    */
-  function onCreate(event:ScriptEvent):Void
+  override function onCreate(event:ScriptEvent):Void
   {
     super.onCreate(event);
 
@@ -81,7 +92,7 @@ class PhillyTrainErectStage extends Stage
     cutsceneConductor = null;
   }
 
-  public override function onCountdownStart(event:CountdownScriptEvent):Void
+  override function onCountdownStart(event:CountdownScriptEvent):Void
   {
     super.onCountdownStart(event);
 
@@ -117,14 +128,14 @@ class PhillyTrainErectStage extends Stage
   function doppleGangerCutscene():Void
   {
     // Disable player input during cutscene, so you can't get a gameover during cutscene
-    PlayState.instance.isInCutscene = true;
-    PlayState.instance.mayPauseGame = false;
+    PlayState.instance.gameplayState.enterCutscene();
 
+    @:privateAccess
     skipText = new FlxText(
       936 * FullScreenScaleMode.wideScale.x,
       618 * FullScreenScaleMode.wideScale.y,
       0,
-      'Skip [ ' + PlayState.instance.controls.getDialogueNameFromToken("CUTSCENE_ADVANCE", true) + ' ]',
+      'Skip [ ' + PlayState.instance.controls.getDialogueNameFromToken("CUTSCENE_NEXT", true) + ' ]',
       20
     );
 
@@ -144,7 +155,7 @@ class PhillyTrainErectStage extends Stage
     cutsceneTimerManager = new FlxTimerManager();
 
     cutsceneConductor = new Conductor();
-    var songMusicData:Null<SongMusicData> = SongRegistry.instance.parseMusicData('cutscene');
+    var songMusicData:Null<SongMusicData> = SongRegistry.instance.parseMusicData('assets/gameplay/stages/phillyTrainErect/cutscene/cutscene/cutscene');
     if (songMusicData != null)
     {
       cutsceneConductor.mapTimeChanges(songMusicData.timeChanges);
@@ -175,7 +186,7 @@ class PhillyTrainErectStage extends Stage
       cigarette.zIndex = PlayState.instance.currentStage.getDad().zIndex - 2;
       cigarette.flipX = true;
 
-      bloodPool.setPosition(PlayState.instance.currentStage.getDad().x - 30, PlayState.instance.currentStage.getDad().y + 460);
+      bloodPool.setPosition(PlayState.instance.currentStage.getDad().x - 30, PlayState.instance.currentStage.getDad().y + 500);
       cigarette.setPosition(PlayState.instance.currentStage.getBoyfriend().x - 10, PlayState.instance.currentStage.getBoyfriend().y + 260);
 
       shooterPos = [
@@ -193,7 +204,7 @@ class PhillyTrainErectStage extends Stage
       bloodPool.zIndex = picoPlayer.zIndex - 1;
       cigarette.zIndex = PlayState.instance.currentStage.getDad().zIndex - 1;
 
-      bloodPool.setPosition(PlayState.instance.currentStage.getBoyfriend().x + 640, PlayState.instance.currentStage.getBoyfriend().y + 460);
+      bloodPool.setPosition(PlayState.instance.currentStage.getBoyfriend().x + 640, PlayState.instance.currentStage.getBoyfriend().y + 500);
       cigarette.setPosition(PlayState.instance.currentStage.getBoyfriend().x - 350, PlayState.instance.currentStage.getBoyfriend().y + 260);
 
       cigarettePos = [
@@ -229,11 +240,11 @@ class PhillyTrainErectStage extends Stage
 
     if (!explode)
     {
-      cutsceneMusic = FunkinSound.load(Paths.music("gameplay/stages/phillyTrainErect/cutscene/cutscene/cutscene"), true);
+      cutsceneMusic = FunkinSound.loadSound(NewPaths.music("gameplay/stages/phillyTrainErect/cutscene/cutscene").audio(), {looped: true});
     }
     else
     {
-      cutsceneMusic = FunkinSound.load(Paths.music("gameplay/stages/phillyTrainErect/cutscene/cutscene/cutscene2"), true);
+      cutsceneMusic = FunkinSound.loadSound(NewPaths.sound("gameplay/stages/phillyTrainErect/cutscene/cutscene/cutscene2"), {looped: false});
     }
     cutsceneMusic.volume = 1;
     cutsceneMusic.play(false);
@@ -294,8 +305,6 @@ class PhillyTrainErectStage extends Stage
         {
           picoPlayer.visible = false;
           PlayState.instance.currentStage.getBoyfriend().visible = true;
-          PlayState.instance.isInCutscene = false;
-          PlayState.instance.mayPauseGame = true;
           PlayState.instance.startCountdown();
         }
         else
@@ -318,8 +327,6 @@ class PhillyTrainErectStage extends Stage
       }
       else
       {
-        PlayState.instance.isInCutscene = false;
-        PlayState.instance.mayPauseGame = true;
         picoPlayer.visible = false;
         PlayState.instance.currentStage.getBoyfriend().visible = true;
         picoOpponent.visible = false;
@@ -327,7 +334,6 @@ class PhillyTrainErectStage extends Stage
         PlayState.instance.startCountdown();
       }
 
-      hasPlayedCutscene = true;
       cutsceneMusic.stop();
     });
   }
@@ -336,7 +342,6 @@ class PhillyTrainErectStage extends Stage
   {
     cutsceneSkipped = true;
     explode = false;
-    hasPlayedCutscene = true;
     PlayState.instance.camCutscene.fade(0xFF000000, 0.5, false, null, true);
     cutsceneMusic.fadeOut(0.5, 0);
 
@@ -350,8 +355,6 @@ class PhillyTrainErectStage extends Stage
       picoOpponent.cancelSounds();
       cutsceneMusic.stop();
 
-      PlayState.instance.isInCutscene = false;
-      PlayState.instance.mayPauseGame = true;
       PlayState.instance.startCountdown();
 
       skipText.visible = false;
@@ -370,7 +373,7 @@ class PhillyTrainErectStage extends Stage
     }
   }
 
-  function onNoteHit(event:HitNoteScriptEvent)
+  override function onNoteHit(event:HitNoteScriptEvent)
   {
     super.onNoteHit(event);
     if (PlayState.instance.currentStage == null) return;
@@ -382,7 +385,7 @@ class PhillyTrainErectStage extends Stage
     }
   }
 
-  function buildStage()
+  override function buildStage()
   {
     super.buildStage();
 
@@ -391,7 +394,7 @@ class PhillyTrainErectStage extends Stage
 
     // NOTE: You pass the constructor variables directly, not as an array.
     lightShader = new BuildingEffectShader(1.0);
-    trainSound = FunkinSound.load(Paths.sound('gameplay/stages/phillyTrain/sounds/train-passes'), 1.0, false, false, false);
+    trainSound = FunkinSound.loadSound(NewPaths.sound('gameplay/stages/phillyTrain/sounds/train-passes'), {volume: 1.0, looped: false, autoDestroy: false, autoPlay: false});
 
     colorShader = new AdjustColorShader();
     colorShader.hue = -26;
@@ -401,17 +404,8 @@ class PhillyTrainErectStage extends Stage
 
     getNamedProp('train').shader = colorShader;
 
-    FlxG.sound.list.add(trainSound);
-
     lightWindow = getNamedProp('lights');
     lightWindow.shader = lightShader;
-  }
-
-  function fetchAssetPaths():Array<String>
-  {
-    var results:Array<String> = super.fetchAssetPaths();
-    results.push(Paths.sound('gameplay/stages/phillyTrain/sounds/train-passes'));
-    return results;
   }
 
   var trainMoving:Bool = false;
@@ -420,7 +414,7 @@ class PhillyTrainErectStage extends Stage
   var trainFinishing:Bool = false;
   var trainCooldown:Int = 0;
 
-  function onUpdate(event:UpdateScriptEvent):Void
+  override function onUpdate(event:UpdateScriptEvent):Void
   {
     super.onUpdate(event);
     if (cutsceneTimerManager != null) cutsceneTimerManager.update(event.elapsed);
@@ -448,7 +442,8 @@ class PhillyTrainErectStage extends Stage
     isMobilePauseButtonPressed = TouchUtil.overlapsComplex(PlayState.instance.pauseButton) && TouchUtil.justPressed;
     #end
 
-    if ((PlayState.instance.controls.CUTSCENE_ADVANCE || isMobilePauseButtonPressed) && !cutsceneSkipped)
+    @:privateAccess
+    if ((PlayState.instance.controls.CUTSCENE_NEXT || isMobilePauseButtonPressed) && !cutsceneSkipped)
     {
       if (!canSkipCutscene)
       {
@@ -468,7 +463,8 @@ class PhillyTrainErectStage extends Stage
         }
       }
     }
-    if ((PlayState.instance.controls.CUTSCENE_ADVANCE || isMobilePauseButtonPressed) && !cutsceneSkipped && canSkipCutscene)
+    @:privateAccess
+    if ((PlayState.instance.controls.CUTSCENE_NEXT || isMobilePauseButtonPressed) && !cutsceneSkipped && canSkipCutscene)
     {
       skipCutscene();
       trace('skipped');
@@ -500,7 +496,7 @@ class PhillyTrainErectStage extends Stage
     character.useRenderTexture = true;
   }
 
-  function onBeatHit(event:SongTimeScriptEvent):Void
+  override function onBeatHit(event:SongTimeScriptEvent):Void
   {
     super.onBeatHit(event);
     if (trainEnabled)
@@ -523,12 +519,12 @@ class PhillyTrainErectStage extends Stage
       lightShader.reset();
 
       // Switch to a different light
-      curLight = FlxG.random.int(0, lightColors.length - 1);
+      var curLight = FlxG.random.int(0, lightColors.length - 1);
       lightWindow.color = lightColors[curLight];
     }
   }
 
-  function onStepHit(event:SongTimeScriptEvent):Void
+  override function onStepHit(event:SongTimeScriptEvent):Void
   {
     if (trainEnabled && trainSound?.time >= 4700 && trainMoving)
     {
@@ -616,7 +612,7 @@ class PhillyTrainErectStage extends Stage
     }
   }
 
-  public override function onSongEnd(event:CountdownScriptEvent):Void
+  override function onSongEnd(event:CountdownScriptEvent):Void
   {
     // Disable train movement sfx during song ending.
     trainMoving = false;
@@ -630,7 +626,7 @@ class PhillyTrainErectStage extends Stage
     super.onSongEnd(event);
   }
 
-  function kill()
+  override function kill()
   {
     super.kill();
     if (cutsceneTimerManager != null) cutsceneTimerManager.destroy();

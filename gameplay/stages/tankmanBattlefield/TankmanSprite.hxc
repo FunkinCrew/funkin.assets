@@ -18,7 +18,7 @@ class TankmanSprite extends FunkinSprite
   // the side the tankman is running from
   public var goingRight:Bool = false;
 
-  function new()
+  public function new()
   {
     super();
 
@@ -36,7 +36,7 @@ class TankmanSprite extends FunkinSprite
   // shamelessly stolen from pico thank u ericc
   var tankmanFlicker:FlxFlicker = null;
 
-  function deathFlicker()
+  public function deathFlicker()
   {
     // ERIC: You have to use super instead of this or it breaks.
     // This is because typeof(this) is PolymodAbstractClass.
@@ -52,7 +52,7 @@ class TankmanSprite extends FunkinSprite
 
   var rim:DropShadowShader;
 
-  public function addRimlight()
+  function addRimlight()
   {
     rim = new DropShadowShader();
 
@@ -81,7 +81,7 @@ class TankmanSprite extends FunkinSprite
     rim.angle = 135; // goingRight ? 135 : 45;
   }
 
-  function initAnim()
+  public function initAnim()
   {
     // Called when the sprite is created as well as when it is revived.
 
@@ -92,7 +92,7 @@ class TankmanSprite extends FunkinSprite
     offset.x = 0;
   }
 
-  function revive()
+  override public function revive()
   {
     // Sprite has been revived! This allows it to be reused without reinstantiating.
     super.revive();
@@ -100,7 +100,7 @@ class TankmanSprite extends FunkinSprite
     initAnim();
   }
 
-  function update(elapsed:Float):Void
+  override public function update(elapsed:Float):Void
   {
     super.update(elapsed);
 

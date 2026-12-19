@@ -11,12 +11,12 @@ class PicoBlazinCharacter extends AnimateAtlasCharacter
 {
   var deathSequence:Sequence;
 
-  function new()
+  public function new()
   {
     super('pico-blazin');
   }
 
-  function onCreate(event:ScriptEvent)
+  override function onCreate(event:ScriptEvent)
   {
     super.onCreate(event);
 
@@ -31,7 +31,7 @@ class PicoBlazinCharacter extends AnimateAtlasCharacter
     PauseSubState.musicSuffix = '-pico';
   }
 
-  function resetCharacter(resetCamera:Bool = true):Void
+  override function resetCharacter(resetCamera:Bool = true):Void
   {
     super.resetCharacter(resetCamera);
     this.danceEvery = 0;
@@ -39,7 +39,7 @@ class PicoBlazinCharacter extends AnimateAtlasCharacter
 
   var cantUppercut = false;
 
-  function onNoteHit(event:HitNoteScriptEvent)
+  override function onNoteHit(event:HitNoteScriptEvent)
   {
     holdTimer = 0;
 
@@ -133,11 +133,15 @@ class PicoBlazinCharacter extends AnimateAtlasCharacter
     }
   }
 
-  function playAnimation(name:String, restart:Bool = false, ignoreOther:Bool = false, reversed:Bool = false)
+  override function playAnimation(name:String, restart:Bool = false, ignoreOther:Bool = false, reversed:Bool = false)
   {
     if (name == "firstDeath")
     {
       // TODO: ACTUALLY play one of the three death animations here.
+
+      // Snap the camera in place.
+      PlayState.instance.cameraFollowPoint.y += 350;
+      PlayState.instance.resetCamera(false, true);
 
       var deathSequenceEvents:Array<SequenceEvent> = [{
         time: 1.25,
@@ -167,9 +171,10 @@ class PicoBlazinCharacter extends AnimateAtlasCharacter
 
       deathSequence = new Sequence(deathSequenceEvents);
     }
-    else
+    else if (name == "deathConfirm")
     {
-      super.playAnimation(name, restart, ignoreOther, reversed);
+      deathSequence?.destroy();
+      deathSequence = null;
     }
 
     super.playAnimation(name, restart, ignoreOther, reversed);
@@ -181,7 +186,7 @@ class PicoBlazinCharacter extends AnimateAtlasCharacter
     playAnimation('deathLoop', true, false);
   }
 
-  function onNoteMiss(event:NoteScriptEvent)
+  override function onNoteMiss(event:NoteScriptEvent)
   {
     holdTimer = 0;
 
@@ -285,7 +290,7 @@ class PicoBlazinCharacter extends AnimateAtlasCharacter
     return (PlayState.instance.health + event.healthChange) <= 0.0;
   }
 
-  function onNoteGhostMiss(event:GhostMissNoteScriptEvent)
+  override function onNoteGhostMiss(event:GhostMissNoteScriptEvent)
   {
     if (willMissBeLethal(event))
     {
@@ -327,16 +332,14 @@ class PicoBlazinCharacter extends AnimateAtlasCharacter
 
   function moveToBack()
   {
-    if (this.debug) return;
     this.zIndex = 2000;
-    currentStage.refresh();
+    if (currentStage != null) currentStage.refresh();
   }
 
   function moveToFront()
   {
-    if (this.debug) return;
     this.zIndex = 3000;
-    currentStage.refresh();
+    if (currentStage != null) currentStage.refresh();
   }
 
   function isDarnellPreppingUppercut():Void

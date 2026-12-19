@@ -3,15 +3,33 @@ import flixel.tweens.FlxTween;
 import funkin.play.cutscene.dialogue.ConversationState;
 import funkin.play.cutscene.dialogue.DialogueBox;
 import funkin.audio.FunkinSound;
+import funkin.assets.Assets.AssetType;
+import funkin.assets.Assets as NewAssets;
+import funkin.assets.Paths as NewPaths;
 
 class RosesDialogueBox extends DialogueBox
 {
-  function new()
+  public function new()
   {
     super('roses');
   }
 
-  function onAnimationFinished(name:String):Void
+  public static function queryAssets(type:AssetType, entryId:String, ?params:DialogueBoxEntryParams):Array<AssetPath>
+  {
+    var results = DialogueBox.queryAssets(type, entryId, params);
+
+    switch (type)
+    {
+      case 'SOUND':
+        results.push(NewPaths.sound('gameplay/dialogue/boxes/roses/click-advance'));
+      default:
+        // Nothing
+    }
+
+    return results;
+  }
+
+  override function onAnimationFinished(name:String):Void
   {
     super.onAnimationFinished(name);
 
@@ -19,29 +37,26 @@ class RosesDialogueBox extends DialogueBox
     {
       playAnimation('idle');
     }
-    if (name == 'click')
+    if (name == 'click' || name == 'angrySenpai')
     {
       playAnimation('speaking');
     }
   }
 
-  function onTypingComplete():Void
+  override function onDialogueTypingComplete(event:DialogueScriptEvent):Void
   {
     playAnimation('sentenceEnd');
-    super.onTypingComplete();
+
+    super.onDialogueTypingComplete(event);
   }
 
-  public function onDialogueStart(event:DialogueScriptEvent):Void
-  {
-    super.onDialogueStart(event);
-  }
-
-  public function onDialogueLine(event:DialogueScriptEvent):Void
+  override function onDialogueLine(event:DialogueScriptEvent):Void
   {
     // Override the default box animation behavior by switching the state
+    @:privateAccess
     event.conversation.state = ConversationState.Opening;
 
-    FunkinSound.playOnce(Paths.sound('gameplay/dialogue/boxes/roses/click-advance'), 0.6);
+    FunkinSound.playSoundOnce(NewPaths.sound('gameplay/dialogue/boxes/roses/click-advance'), {volume: 0.6});
 
     super.onDialogueLine(event);
 
@@ -56,17 +71,13 @@ class RosesDialogueBox extends DialogueBox
     }
   }
 
-  public function onDialogueEnd(event:DialogueScriptEvent):Void
+  override function onCutsceneEnd(event:CutsceneScriptEvent):Void
   {
-    super.onDialogueEnd(event);
     // Play 'enter' in reverse
-    this.textDisplay.visible = false;
+    this.textDisplay.localVisible = false;
 
     playAnimation('exit', false);
-  }
 
-  override function onDestroy(event:ScriptEvent)
-  {
-    super.onDestroy(event);
+    super.onCutsceneEnd(event);
   }
 }

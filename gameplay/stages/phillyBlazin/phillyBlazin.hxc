@@ -12,6 +12,8 @@ import funkin.play.stage.StageProp;
 import flixel.addons.display.FlxTiledSprite;
 import funkin.util.MathUtil;
 import funkin.util.HapticUtil;
+import funkin.assets.Assets.AssetType;
+import funkin.assets.Paths as NewPaths;
 #if FEATURE_CAMERA_EDITOR
 import funkin.ui.debug.cameraeditor.CameraEditorState;
 #end
@@ -21,36 +23,29 @@ import funkin.ui.debug.cameraeditor.CameraEditorState;
  */
 class PhillyBlazinStage extends Stage
 {
-  function new()
+  public function new()
   {
     super('phillyBlazin');
   }
 
-  var rainShader:RuntimeRainShader = new RuntimeRainShader();
+  var rainShader:RuntimeRainShader;
+  var rainShaderFilter:ShaderFilter;
   var scrollingSky:FlxTiledSprite;
 
-  // var rainShaderFilter:ShaderFilter;
-
-  function queryAssets(type:AssetType):Array<AssetPath>
+  public static function queryAssets(type:String, id:String, params:Dynamic):Array<AssetPath>
   {
-    var results = super.queryAssets(type);
+    var results = Stage.queryAssets(type, id, params);
 
-    // These files get used by the script, but the loading screen has no way of knowing we need them.
-    // So we have to declare them here.
     switch (type)
     {
-      case "IMAGE":
-        results.push(Paths.spritesheet('gameplay/stages/phillyBlazin/sky-blur').image());
-        results.push(Paths.image('gameplay/stages/phillyBlazin/lightning'));
-        results.push(Paths.image('gameplay/stages/phillyBlazin/street-blur'));
       case "SOUND":
-        results.push(Paths.sound('gameplay/stages/phillyBlazin/sounds/lightning-1'));
-        results.push(Paths.sound('gameplay/stages/phillyBlazin/sounds/lightning-2'));
-        results.push(Paths.sound('gameplay/stages/phillyBlazin/sounds/lightning-3'));
-      case "XML":
-        results.push(Paths.spritesheet('gameplay/stages/phillyBlazin/sky-blur').xml());
+        results.push(NewPaths.sound('gameplay/stages/phillyBlazin/sounds/lightning-1'));
+        results.push(NewPaths.sound('gameplay/stages/phillyBlazin/sounds/lightning-2'));
+        results.push(NewPaths.sound('gameplay/stages/phillyBlazin/sounds/lightning-3'));
+
       case "SHADER":
-        results.push(Paths.frag('ui/shaders/rain'));
+        results.push(NewPaths.frag('ui/shaders/rain'));
+
       default:
         // nothing
     }
@@ -61,6 +56,7 @@ class PhillyBlazinStage extends Stage
   override function onCreate(event:ScriptEvent)
   {
     super.onCreate(event);
+    rainShader ??= new RuntimeRainShader();
     cameraInitialized = false;
     cameraDarkened = false;
     lightningActive = true;
@@ -72,11 +68,14 @@ class PhillyBlazinStage extends Stage
     FlxG.camera.filters = [rainShaderFilter];
   }
 
+  var hasDied:Bool = false;
   override function onGameOver(event:ScriptEvent):Void
   {
     super.onGameOver(event);
     // Make it so the rain shader doesn't show over the game over screen
     FlxG.camera.filters = [];
+
+    hasDied = true;
   }
 
   override function onSongRetry(event:ScriptEvent):Void
@@ -85,6 +84,12 @@ class PhillyBlazinStage extends Stage
     // Make it so the rain shader doesn't show over the game over screen
     FlxG.camera.filters = [rainShaderFilter];
     lightningActive = true;
+
+    if (hasDied)
+    {
+      cameraInitialized = false;
+      hasDied = false;
+    }
   }
 
   override function buildStage()
@@ -161,7 +166,7 @@ class PhillyBlazinStage extends Stage
     }
   }
 
-  public function onNoteHit(event:HitNoteScriptEvent)
+  override function onNoteHit(event:HitNoteScriptEvent)
   {
     super.onNoteHit(event);
     rainTimeScale += 0.7;
@@ -218,7 +223,7 @@ class PhillyBlazinStage extends Stage
     FlxTween.color(girlfriend, LIGHTNING_FADE_DURATION, 0xFF606060, 0xFF888888);
 
     // Sound
-    FunkinSound.playOnce(Paths.soundRandom('gameplay/stages/phillyBlazin/sounds/lightning-', 1, 3), 1.0);
+    FunkinSound.playSoundOnce(NewPaths.soundRandom('gameplay/stages/phillyBlazin/sounds/lightning-', 1, 3), {volume: 1.0});
 
     triggerLightningHaptics();
   }
@@ -235,7 +240,7 @@ class PhillyBlazinStage extends Stage
   var postShockCounter:Int = 0;
   var counterTargetNum:Int = 10;
 
-  function onStepHit(event:SongTimeScriptEvent)
+  override function onStepHit(event:SongTimeScriptEvent)
   {
     super.onStepHit(event);
 
@@ -254,7 +259,7 @@ class PhillyBlazinStage extends Stage
     }
   }
 
-  public override function onSongEnd(event:CountdownScriptEvent):Void
+  override function onSongEnd(event:CountdownScriptEvent):Void
   {
     super.onSongEnd(event);
     // Disable lightning during ending cutscene.
@@ -283,6 +288,7 @@ class PhillyBlazinStage extends Stage
       PlayState.instance.cameraFollowPoint.setPosition(xTarget, yTarget);
       PlayState.instance.resetCamera();
 
+      @:privateAccess
       PlayState.instance.comboPopUps.offsets = [480, -50];
 
       PlayState.instance.camGame.fade(0xFF000000, 1.5, true, null, true);

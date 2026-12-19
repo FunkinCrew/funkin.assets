@@ -4,6 +4,7 @@ import funkin.play.PlayState;
 import funkin.play.PlayStatePlaylist;
 import funkin.play.cutscene.VideoCutscene;
 import funkin.assets.Paths as NewPaths;
+import funkin.assets.Assets.AssetType;
 
 class StressSong extends Song
 {
@@ -17,16 +18,20 @@ class StressSong extends Song
     hasPlayedCutscene = false;
   }
 
-  public override function queryAssets(type:AssetType):Array<AssetPath>
+  public static function queryAssets(type:funkin.assets.Assets.AssetType, entryId:String, ?params:SongEntryParams):Array<AssetPath>
   {
-    var results = super.queryAssets(type);
+    var results:Array<AssetPath> = Song.queryAssets(type, entryId, params);
 
     switch (type)
     {
       case "VIDEO":
-        if (Constants.CENSOR_EXPLETIVES) results = results.concat([NewPaths.video('gameplay/songs/stress/story/cutscene-censored')]);
+        if (Constants.CENSOR_EXPLETIVES) results.push(NewPaths.video('gameplay/songs/stress/story/cutscene-censored'));
         else
-          results = results.concat([NewPaths.video('gameplay/songs/stress/story/cutscene')]);
+          results.push(NewPaths.video('gameplay/songs/stress/story/cutscene'));
+      case "IMAGE":
+        results.push(Paths.image('gameplay/stages/tankmanBattlefield/tankman-killed'));
+      case "XML":
+        results.push(Paths.xml('gameplay/stages/tankmanBattlefield/tankman-killed'));
       default:
         // nothing
     }
@@ -34,11 +39,11 @@ class StressSong extends Song
     return results;
   }
 
-  public override function listAltInstrumentalIds(difficultyId:String, variationId:String):Array<String>
+  override function listAltInstrumentalIds(difficultyId:String, variationId:String):Array<String>
   {
     var results:Array<String> = super.listAltInstrumentalIds(difficultyId, variationId);
 
-    if (difficultyId == 'easy' || difficultyId == 'normal' || difficultyId == 'hard')
+    if (Constants.DEFAULT_DIFFICULTY_LIST.contains(difficultyId))
     {
       var hasBeatenPicoMix = Save.instance.hasBeatenSong(this.id, null, 'pico');
 
@@ -48,7 +53,7 @@ class StressSong extends Song
     return results;
   }
 
-  public override function onCountdownStart(event:CountdownScriptEvent):Void
+  override function onCountdownStart(event:CountdownScriptEvent):Void
   {
     super.onCountdownStart(event);
 
@@ -113,7 +118,7 @@ class StressSong extends Song
   /**
    * Don't replay the cutscene between restarts.
    */
-  function onSongRetry(event:ScriptEvent)
+  override function onSongRetry(event:ScriptEvent)
   {
     super.onSongRetry(event);
 
@@ -134,7 +139,7 @@ class StressSong extends Song
   /**
    * Pause the tankman flicker when the game is paused
    */
-  function onPause(event:ScriptEvent):Void
+  override function onPause(event:ScriptEvent):Void
   {
     super.onPause(event);
     if (tankmanGroup != null)
@@ -146,7 +151,7 @@ class StressSong extends Song
     }
   }
 
-  function onResume(event:ScriptEvent):Void
+  override function onResume(event:ScriptEvent):Void
   {
     super.onResume(event);
     if (tankmanGroup != null)
@@ -158,7 +163,7 @@ class StressSong extends Song
     }
   }
 
-  function onDestroy(event:ScriptEvent):Void
+  override function onDestroy(event:ScriptEvent):Void
   {
     super.onDestroy(event);
     cleanupTankmanGroup();
@@ -176,7 +181,7 @@ class StressSong extends Song
   /**
    * Replay the cutscene after leaving the song.
    */
-  function onCreate(event:ScriptEvent):Void
+  override function onCreate(event:ScriptEvent):Void
   {
     super.onCreate(event);
 

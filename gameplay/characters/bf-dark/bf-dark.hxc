@@ -1,25 +1,21 @@
 import funkin.play.character.BaseCharacter;
-import funkin.data.character.CharacterDataParser;
+import funkin.data.character.CharacterRegistry;
 import funkin.play.PlayState;
 import funkin.play.character.MultiAnimateAtlasCharacter;
 import funkin.util.HapticUtil;
+import funkin.assets.Assets.AssetType;
 
 class BoyfriendDarkCharacter extends MultiAnimateAtlasCharacter
 {
-  function new()
+  public function new()
   {
     super('bf-dark');
   }
 
-  /**
-   * If your character uses additional assets not specified in the JSON,
-   * make sure to specify them like this, or they won't get cached in the loading screen.
-   */
-  function queryAssets(type:AssetType):Array<AssetPath>
+  public static function queryAssets(type:AssetType, charId:String):Array<AssetPath>
   {
-    var results = super.queryAssets(type);
-
-    results = results.concat(CharacterDataParser.queryAssets("bf", type));
+    var results:Array<AssetPath> = MultiAnimateAtlasCharacter.queryAssets(type, charId);
+    results = results.concat(MultiAnimateAtlasCharacter.queryAssets(type, 'bf'));
 
     return results;
   }
@@ -59,7 +55,7 @@ class BoyfriendDarkCharacter extends MultiAnimateAtlasCharacter
     return val;
   }
 
-  public override function playAnimation(name:String, restart:Bool = false, ignoreOther:Bool = false, reversed:Bool = false):Void
+  override public function playAnimation(name:String, restart:Bool = false, ignoreOther:Bool = false, reversed:Bool = false):Void
   {
     super.playAnimation(name, restart, ignoreOther, reversed);
 
@@ -70,13 +66,13 @@ class BoyfriendDarkCharacter extends MultiAnimateAtlasCharacter
     }
   }
 
-  public override function onCreate(event:ScriptEvent):Void
+  override public function onCreate(event:ScriptEvent):Void
   {
     super.onCreate(event);
 
     if (!this.debug)
     {
-      normalChar = CharacterDataParser.fetchCharacter('bf');
+      normalChar = CharacterRegistry.instance.fetchEntry('bf');
       normalChar.zIndex = 199;
       normalChar.alpha = 0.0001;
       normalChar.flipX = false;

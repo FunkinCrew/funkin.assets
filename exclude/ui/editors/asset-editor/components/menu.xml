@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menubar id="menubar" width="100%" paddingLeft="256">
+  <style>
+    .menu {
+      width: 160px;
+    }
+    #menubarOpenRecent {
+      width: auto;
+      initial-width: none;
+      min-width: 160px;
+      max-width: 800px;
+    }
+    #iconSelector {
+      width: 575px;
+      height: 190px;
+    }
+  </style>
+
+  <menu text="File" id="menubarMenuFile">
+    <menu-item id="menubarItemNewCharacter" text="New Character" />
+    <menu-item id="menubarItemNewStage" text="New Stage" />
+    <menu-item id="menubarItemOpenCharacter" text="Open Character..." />
+    <menu-item id="menubarItemOpenStage" text="Open Stage..." />
+    <menu id="menubarOpenRecent" text="Open Recent" />
+    <menu-item id="menubarItemOpenBackups" text="Open Backups Folder" tooltip="Show the folder auto-saves and crash backups are written to." />
+    <menu-separator />
+    <menu-item id="menubarItemSave" text="Save" shortcutText="Ctrl+S" />
+    <menu text="Save As">
+      <menu-item id="menubarItemSaveAs" text="File" shortcutText="Ctrl+Shift+S" tooltip="Save the selected object as one .fnfchar or .fnfs file." />
+      <menu-item id="menubarItemSaveAsFolder" text="Folder" tooltip="Save the selected object as a JSON, with its textures beside it, in a folder." />
+    </menu>
+    <menu-separator />
+    <menu-item id="menubarItemPreferences" text="Preferences" />
+    <menu-separator />
+    <menu-item id="menubarItemExit" text="Exit" shortcutText="Ctrl+Q" />
+  </menu>
+
+  <menu text="Edit" width="240px;">
+    <menu-item id="menubarItemUndo" text="Undo" shortcutText="Ctrl+Z" disabled="true" />
+    <menu-item id="menubarItemRedo" text="Redo" shortcutText="Ctrl+Y" disabled="true" />
+    <menu-separator />
+    <menu-item id="menubarItemDelete" text="Delete" shortcutText="Delete" />
+  </menu>
+
+  <menu text="View" width="208px;">
+    <menu-item id="menubarItemResetCameraScroll" text="Reset Camera Scroll" shortcutText="Ctrl+R" />
+    <menu-item id="menubarItemResetCameraZoom" text="Reset Camera Zoom" shortcutText="Ctrl+G" />
+    <menu-separator />
+    <menu-checkbox width="100%" id="menubarItemIgnoreScrollFactors" text="Ignore Scroll Factors" />
+    <menu-separator />
+    <menu-checkbox width="100%" id="menubarItemShowGameCamera" text="Show Game Camera" tooltip="Show what the game's camera sees, and drag it around. It snaps to the characters unless Alt is held. Scroll factors are drawn from where it is." />
+  </menu>
+
+  <menu text="Help">
+    <menu-item id="menubarItemWelcomeDialog" text="Welcome Dialog" shortcutText="Ctrl+N" />
+    <menu-item id="menubarItemUserGuide" text="User Guide" shortcutText="F1" />
+  </menu>
+</menubar>

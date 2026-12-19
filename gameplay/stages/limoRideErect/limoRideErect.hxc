@@ -31,24 +31,21 @@ class LimoRideErectStage extends Stage
   var shootingStarBeat:Int = 0;
   var shootingStarOffset:Int = 2;
 
-  override public function queryAssets(type:String):Array<AssetPath>
+  public static function queryAssets(type:String, id:String, params:Dynamic):Array<AssetPath>
   {
-    var results:Array<AssetPath> = super.queryAssets(type);
-
-    // These files get used by the script, but the loading screen has no way of knowing we need them.
-    // So we have to declare them here.
+    var results = Stage.queryAssets(type, id, params);
     switch (type)
     {
       case 'IMAGE':
         results.push(NewPaths.image('gameplay/stages/limoRide/limo-overlay'));
         results.push(NewPaths.image('gameplay/stages/limoRideErect/mist-front'));
         results.push(NewPaths.image('gameplay/stages/limoRideErect/mist-back'));
-        results.push(NewPaths.spritesheet('gameplay/stages/limoRide/limo-drive').image());
+        results.push(NewPaths.image('gameplay/stages/limoRide/limo-drive'));
       case 'SOUND':
         results.push(NewPaths.sound('gameplay/stages/limoRide/sounds/car-pass-1'));
         results.push(NewPaths.sound('gameplay/stages/limoRide/sounds/car-pass-2'));
       case 'XML':
-        results.push(NewPaths.spritesheet('gameplay/stages/limoRide/limo-drive').xml());
+        results.push(NewPaths.xml('gameplay/stages/limoRide/limo-drive'));
       case 'SHADER':
         results.push(NewPaths.frag('ui/shaders/adjust-color'));
       default:
@@ -171,7 +168,7 @@ class LimoRideErectStage extends Stage
   var carSequenceData:Array<SequenceData>;
   var doCarHaptics:Bool = false;
 
-  override public function onUpdate(event:UpdateScriptEvent):Void
+  override function onUpdate(event:UpdateScriptEvent):Void
   {
     super.onUpdate(event);
 
@@ -199,7 +196,7 @@ class LimoRideErectStage extends Stage
     shootingStarOffset = FlxG.random.int(4, 8);
   }
 
-  override public function onBeatHit(event:SongTimeScriptEvent):Void
+  override function onBeatHit(event:SongTimeScriptEvent):Void
   {
     // When overriding onBeatHit, make sure to call super.onBeatHit,
     // otherwise boppers will not work.
@@ -233,7 +230,7 @@ class LimoRideErectStage extends Stage
 
   function fastCarDrive():Void
   {
-    FunkinSound.playOnce(NewPaths.soundRandom('gameplay/stages/limoRide/sounds/car-pass-', 1, 2).toFlxSoundAsset(), 0.7);
+    FunkinSound.playSoundOnce(NewPaths.soundRandom('gameplay/stages/limoRide/sounds/car-pass-', 1, 2), {volume: 0.7});
 
     var fastCar = getNamedProp('fastCar');
     fastCar.velocity.x = (FlxG.random.int(170, 220) / FlxG.elapsed) * 3;
@@ -245,7 +242,7 @@ class LimoRideErectStage extends Stage
   /**
    * Make sure the fast car is reset when the song restarts.
    */
-  override public function onSongRetry(event:SongRetryEvent):Void
+  override function onSongRetry(event:SongRetryEvent):Void
   {
     super.onSongRetry(event);
 
@@ -258,14 +255,14 @@ class LimoRideErectStage extends Stage
   /**
    * Make sure the fast car is reset when the song restarts.
    */
-  override public function onCountdownStart(event:CountdownScriptEvent):Void
+  override function onCountdownStart(event:CountdownScriptEvent):Void
   {
     super.onCountdownStart(event);
 
     resetFastCar();
   }
 
-  override public function onCreate(event:ScriptEvent):Void
+  override function onCreate(event:ScriptEvent):Void
   {
     super.onCreate(event);
 
@@ -288,7 +285,7 @@ class LimoRideErectStage extends Stage
   /**
    * Apply the shader to the character as it is added.
    */
-  override public function addCharacter(character:BaseCharacter, charType:CharacterType):Void
+  override function addCharacter(character:BaseCharacter, charType:CharacterType):Void
   {
     // Apply the shader automatically to each character as it gets added.
     super.addCharacter(character, charType);
@@ -301,14 +298,14 @@ class LimoRideErectStage extends Stage
     character.useRenderTexture = true;
   }
 
-  override public function onPause(event:PauseScriptEvent):Void
+  override function onPause(event:PauseScriptEvent):Void
   {
     super.onPause(event);
 
     if (carSequence != null) carSequence.running = false;
   }
 
-  override public function onResume(event:ScriptEvent):Void
+  override function onResume(event:ScriptEvent):Void
   {
     super.onResume(event);
 

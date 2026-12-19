@@ -1,7 +1,4 @@
-import funkin.play.song.Song;
-import funkin.play.PlayState;
 import funkin.save.Save;
-import funkin.play.cutscene.VideoCutscene;
 import openfl.filters.ShaderFilter;
 import flixel.FlxCamera;
 import flixel.math.FlxPoint;
@@ -13,6 +10,12 @@ import flixel.tweens.FlxTween;
 import flixel.util.FlxTimer;
 import flixel.util.FlxTimerManager;
 import funkin.assets.Paths as NewPaths;
+import funkin.assets.Assets.AssetType;
+import funkin.play.cutscene.CutsceneQueue;
+import funkin.play.cutscene.type.CutsceneType;
+import funkin.play.song.Song;
+import funkin.play.song.Song.SongState;
+import funkin.play.PlayState;
 
 class StressPicoMixSong extends Song
 {
@@ -28,22 +31,25 @@ class StressPicoMixSong extends Song
     hasPlayedCutscene = false;
   }
 
-  public override function queryAssets(type:AssetType):Array<AssetPath>
+  public static function queryAssets(type:funkin.assets.Assets.AssetType, entryId:String, ?params:SongEntryParams):Array<AssetPath>
   {
-    var results = super.queryAssets(type);
+    var results:Array<AssetPath> = Song.queryAssets(type, entryId, params);
 
     switch (type)
     {
       case "IMAGE":
-        results.push(Paths.animateAtlas("gameplay/songs/stress/pico/tankman-ending").image());
+        results.push(NewPaths.animateAtlas("gameplay/songs/stress/pico/tankman-ending").image());
+        results.push(Paths.image('gameplay/stages/tankmanBattlefield/tankman-killed'));
+      case "XML":
+        results.push(Paths.xml('gameplay/stages/tankmanBattlefield/tankman-killed'));
       case "JSON":
-        results = results.concat(Paths.animateAtlas("gameplay/songs/stress/pico/tankman-ending").json());
+        results = results.concat(NewPaths.animateAtlas("gameplay/songs/stress/pico/tankman-ending").json());
       case "SOUND":
-        results.push(Paths.sound('gameplay/songs/stress/pico/sounds/end-cutscene'));
+        results.push(NewPaths.sound('gameplay/songs/stress/pico/sounds/end-cutscene'));
       case "VIDEO":
-        if (Constants.CENSOR_EXPLETIVES) results = results.concat([NewPaths.video('gameplay/songs/stress/pico/cutscene-censored', 'mkv')]);
+        if (Constants.CENSOR_EXPLETIVES) results.push(NewPaths.video('gameplay/songs/stress/pico/cutscene-censored', 'mkv'));
         else
-          results = results.concat([NewPaths.video('gameplay/songs/stress/pico/cutscene', 'mkv')]);
+          results.push(NewPaths.video('gameplay/songs/stress/pico/cutscene', 'mkv'));
       default:
         // nothing
     }
@@ -51,7 +57,7 @@ class StressPicoMixSong extends Song
     return results;
   }
 
-  public override function onCountdownStart(event:CountdownScriptEvent):Void
+  override function onCountdownStart(event:CountdownScriptEvent):Void
   {
     super.onCountdownStart(event);
 
@@ -100,7 +106,7 @@ class StressPicoMixSong extends Song
     }
   }
 
-  function onSongStart(event:ScriptEvent):Void
+  override function onSongStart(event:ScriptEvent):Void
   {
     super.onSongStart(event);
   }
@@ -115,13 +121,15 @@ class StressPicoMixSong extends Song
     }
 
     // Use MKV for subtitles.
-    VideoCutscene.play(NewPaths.video(videoPath, 'mkv'));
+    var queue:CutsceneQueue = new CutsceneQueue();
+    queue.queueCutscene('stressPicoIntro', CutsceneType.VIDEO, {storyOnly: false, videoAsset: NewPaths.video(videoPath, 'mkv')});
+    PlayState.instance.cutscenePlayer.playQueue(queue);
   }
 
   /**
    * Don't replay the cutscene between restarts.
    */
-  function onSongRetry(event:ScriptEvent)
+  override function onSongRetry(event:ScriptEvent)
   {
     super.onSongRetry(event);
 
@@ -154,7 +162,7 @@ class StressPicoMixSong extends Song
   /**
    * Replay the cutscene after leaving the song.
    */
-  function onCreate(event:ScriptEvent):Void
+  override function onCreate(event:ScriptEvent):Void
   {
     super.onCreate(event);
 
@@ -163,11 +171,11 @@ class StressPicoMixSong extends Song
 
   var hasPlayedEndCutscene:Bool = false;
 
-  function onUpdate(event:UpdateScriptEvent):Void
+  override function onUpdate(event:UpdateScriptEvent):Void
   {
     super.onUpdate(event);
 
-    if (PlayState.instance.isInCutscene)
+    if (PlayState.instance.gameplayState.isCutscene())
     {
       if (cutsceneTimerManager != null) cutsceneTimerManager.update(event.elapsed);
     }
@@ -175,7 +183,7 @@ class StressPicoMixSong extends Song
 
   var bgSprite:FunkinSprite;
 
-  public override function onSongEnd(event:CountdownScriptEvent):Void
+  override function onSongEnd(event:CountdownScriptEvent):Void
   {
     super.onSongEnd(event);
 
@@ -189,7 +197,7 @@ class StressPicoMixSong extends Song
       event.cancel();
 
       // trace('Adding black background behind cutscene over UI');
-      bgSprite = new FunkinSprite(0, 0);
+      bgSprite = new FunkinSprite();
       bgSprite.makeSolidColor(2000, 2500, 0xFF000000);
       bgSprite.cameras = [PlayState.instance.camCutscene]; // Show over the HUD but below the video.
       // this
@@ -228,7 +236,7 @@ class StressPicoMixSong extends Song
     cutsceneTimerManager = new FlxTimerManager();
 
     // Disable player input during cutscene, so you can't get a gameover during cutscene
-    PlayState.instance.isInCutscene = true;
+   PlayState.instance.gameplayState.enterCutscene();
     PlayState.instance.camHUD.visible = false;
 
     PlayState.instance.tweenCameraToPosition(tankmanPos[0] + 320, tankmanPos[1] - 70, 2.8, FlxEase.expoOut);
@@ -268,7 +276,7 @@ class StressPicoMixSong extends Song
   /**
    * Pause the tankman flicker when the game is paused
    */
-  function onPause(event:ScriptEvent):Void
+  override function onPause(event:ScriptEvent):Void
   {
     super.onPause(event);
     if (tankmanGroup != null)
@@ -280,7 +288,7 @@ class StressPicoMixSong extends Song
     }
   }
 
-  function onResume(event:ScriptEvent):Void
+  override function onResume(event:ScriptEvent):Void
   {
     super.onResume(event);
     if (tankmanGroup != null)
@@ -292,7 +300,7 @@ class StressPicoMixSong extends Song
     }
   }
 
-  function onDestroy(event:ScriptEvent):Void
+  override function onDestroy(event:ScriptEvent):Void
   {
     super.onDestroy(event);
     cleanupTankmanGroup();

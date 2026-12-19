@@ -4,8 +4,7 @@
   "artist": "Kawai Sprite",
   "charter": "ninjamuffin99 + MtH + Spazkid",
   "offsets": {
-    "altInstrumentals": { "pico": -4000.0 },
-    "altVocals": { "pico": { "senpai-angry": 4000.0, "bf-pixel": 4000.0 } }
+    "altInstrumentals": { "pico": 8.0 }
   },
   "playData": {
     "songVariations": ["erect", "pico"],

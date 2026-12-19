@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "text": "Asset Editor",
+  "icon": "animation-editor",
+  "description": "Build and modify stages and characters.",
+  "action": "none",
+  "panel": "mainmenu",
+  "order": 2
+}

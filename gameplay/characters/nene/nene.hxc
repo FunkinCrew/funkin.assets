@@ -4,6 +4,9 @@ import funkin.play.character.AnimateAtlasCharacter;
 import funkin.play.PlayState;
 import funkin.graphics.FunkinSprite;
 import funkin.audio.visualize.ABotVis;
+import funkin.assets.Assets.AssetType;
+import funkin.assets.Paths as NewPaths;
+
 
 /**
  * One of two states that the A-Bot's pupils can be in.
@@ -166,7 +169,7 @@ class NeneBaseCharacter extends AnimateAtlasCharacter
 
   public function new(characterId:String)
   {
-    // This tells CharacterDataParser to load Nene instead of an invalid character!
+    // This tells CharacterRegistry to load Nene instead of an invalid character!
     if (characterId == "UNKNOWN")
     {
       characterId = "nene";
@@ -181,22 +184,22 @@ class NeneBaseCharacter extends AnimateAtlasCharacter
   var eyeWhites:FunkinSprite;
   var pupil:FunkinSprite;
 
-  function queryAssets(type:AssetType):Array<AssetPath>
+  public static function queryAssets(type:AssetType, charId:String):Array<AssetPath>
   {
-    var results = super.queryAssets(type);
+    var results = AnimateAtlasCharacter.queryAssets(type, charId);
 
     switch (type)
     {
       case "IMAGE":
-        results.push(Paths.image('gameplay/characters/nene/stereo-bg'));
-        results.push(Paths.animateAtlas("gameplay/characters/nene/abot-eyes").image());
-        results.push(Paths.animateAtlas("gameplay/characters/nene/abot-system").image());
-        results.push(Paths.spritesheet('gameplay/characters/nene/abot-viz').image());
+        results.push(NewPaths.image('gameplay/characters/nene/stereo-bg'));
+        results = results.concat(NewPaths.animateAtlas("gameplay/characters/nene/abot-eyes").image());
+        results = results.concat(NewPaths.animateAtlas("gameplay/characters/nene/abot-system").image());
+        results.push(NewPaths.image('gameplay/characters/nene/abot-viz'));
       case "JSON":
-        results = results.concat(Paths.animateAtlas("gameplay/characters/nene/abot-eyes").json());
-        results = results.concat(Paths.animateAtlas("gameplay/characters/nene/abot-system").json());
+        results = results.concat(NewPaths.animateAtlas("gameplay/characters/nene/abot-eyes").json());
+        results = results.concat(NewPaths.animateAtlas("gameplay/characters/nene/abot-system").json());
       case "XML":
-        results.push(Paths.spritesheet("gameplay/characters/nene/abot-viz").xml());
+        results.push(NewPaths.xml("gameplay/characters/nene/abot-viz"));
       default:
         // nothing
     }
@@ -204,15 +207,15 @@ class NeneBaseCharacter extends AnimateAtlasCharacter
     return results;
   }
 
-  public override function onCreate(event:ScriptEvent):Void
+  override function onCreate(event:ScriptEvent):Void
   {
     super.onCreate(event);
 
-    stereoBG = new FunkinSprite(0, 0, Paths.image('gameplay/characters/nene/stereo-bg'));
+    stereoBG = new FunkinSprite().loadTexture('gameplay/characters/nene/stereo-bg');
 
     eyeWhites = new FunkinSprite().makeSolidColor(160, 60);
 
-    pupil = FunkinSprite.createTextureAtlas(0, 0, "gameplay/characters/nene/abot-eyes");
+    pupil = new FunkinSprite().loadTextureAtlas("gameplay/characters/nene/abot-eyes");
     pupil.x = this.x;
     pupil.y = this.y;
     pupil.zIndex = this.zIndex - 5;
@@ -276,7 +279,7 @@ class NeneBaseCharacter extends AnimateAtlasCharacter
     abotViz.alpha = 0;
   }
 
-  public override function dance(forceRestart:Bool):Void
+  override function dance(forceRestart:Bool):Void
   {
     if (abot?.animation != null)
     {
@@ -323,7 +326,7 @@ class NeneBaseCharacter extends AnimateAtlasCharacter
   /**
    * Called when the chart hits a song event.
    */
-  public override function onSongEvent(scriptEvent:SongEventScriptEvent)
+  override function onSongEvent(scriptEvent:SongEventScriptEvent)
   {
     super.onSongEvent(scriptEvent);
     if (scriptEvent.eventData.eventKind == "FocusCamera")
@@ -355,7 +358,7 @@ class NeneBaseCharacter extends AnimateAtlasCharacter
   function moveByNoteKind(kind:String):Void
   {
     // Force ABot to look where the action is happening.
-    switch (event.note.kind)
+    switch (kind)
     {
       case "weekend-1-lightcan":
         movePupilsLeft();
@@ -371,19 +374,19 @@ class NeneBaseCharacter extends AnimateAtlasCharacter
     }
   }
 
-  public override function onNoteHit(event:HitNoteScriptEvent):Void
+  override function onNoteHit(event:HitNoteScriptEvent):Void
   {
     super.onNoteHit(event);
     moveByNoteKind(event.note.kind);
   }
 
-  public override function onNoteMiss(event:NoteScriptEvent):Void
+  override function onNoteMiss(event:NoteScriptEvent):Void
   {
     super.onNoteMiss(event);
     moveByNoteKind(event.note.kind);
   }
 
-  public override function onUpdate(event:UpdateScriptEvent):Void
+  override function onUpdate(event:UpdateScriptEvent):Void
   {
     super.onUpdate(event);
 
@@ -423,7 +426,7 @@ class NeneBaseCharacter extends AnimateAtlasCharacter
     }
   }
 
-  override public function onAdd(event:ScriptEvent):Void
+  override function onAdd(event:ScriptEvent):Void
   {
     super.onAdd(event);
 
@@ -459,7 +462,6 @@ class NeneBaseCharacter extends AnimateAtlasCharacter
     currentStage.add(stereoBG);
 
     currentStage.refresh();
-    hasSetupAbot = true;
   }
 
   var currentShader:FlxRuntimeShader = null;
@@ -483,20 +485,20 @@ class NeneBaseCharacter extends AnimateAtlasCharacter
     trace("Synchronized shader between children!");
   }
 
-  public override function onSongStart(event:ScriptEvent):Void
+  override function onSongStart(event:ScriptEvent):Void
   {
     abotViz.snd = FlxG.sound.music;
     abotViz.initAnalyzer();
     abotViz.alpha = 1;
   }
 
-  public override function onSongRetry(event:SongRetryEvent):Void
+  override function onSongRetry(event:SongRetryEvent):Void
   {
     super.onSongRetry();
-    abotViz.dumpSound();
+    abotViz.alpha = 0;
   }
 
-  public override function onSongEnd(event:ScriptEvent):Void
+  override function onSongEnd(event:ScriptEvent):Void
   {
     super.onSongEnd();
     abotViz.dumpSound();

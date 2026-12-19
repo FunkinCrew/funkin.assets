@@ -2,15 +2,37 @@ import funkin.play.PlayState;
 import funkin.play.stage.Stage;
 import funkin.play.character.CharacterType;
 import funkin.graphics.shaders.DropShadowShader;
+import funkin.assets.Assets as NewAssets;
+import funkin.assets.Paths as NewPaths;
+
 
 class SchoolErectStage extends Stage
 {
-  function new()
+  public function new()
   {
     super('schoolErect');
   }
 
-  function buildStage()
+  public static function queryAssets(type:String, id:String, params:Dynamic):Array<AssetPath>
+  {
+    var results = Stage.queryAssets(type, id, params);
+    switch (type)
+    {
+      case 'IMAGE':
+        results.push(NewPaths.image('gameplay/characters/nene-pixel/nene-pixel-mask'));
+        results.push(NewPaths.image('gameplay/characters/pico-pixel/pico-pixel-mask'));
+        results.push(NewPaths.image('gameplay/characters/bf-pixel/bf-pixel-mask'));
+        results.push(NewPaths.image('gameplay/characters/gf-pixel/gf-pixel-mask'));
+        results.push(NewPaths.image('gameplay/characters/senpai/senpai-mask'));
+      default:
+        // nothing
+    }
+
+    return results;
+  }
+
+
+  override function buildStage()
   {
     super.buildStage();
 
@@ -113,10 +135,10 @@ class SchoolErectStage extends Stage
     }
   }
 
-  function onSongEnd(event:ScriptEvent):Void
+  override function onSongEnd(event:ScriptEvent):Void
   {
     super.onSongEnd(event);
-    if (event.eventcanceled)
+    if (event.eventCanceled)
     {
       // onSongEnd event was cancelled by the gameplay module.
       return;

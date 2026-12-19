@@ -7,6 +7,7 @@ import funkin.util.HapticUtil;
 // ~Imports for the new Paths system.~
 // Temporary import aliases until we decide to remove backwards compatibility for mods.
 //
+import funkin.assets.Assets.AssetType;
 import funkin.assets.Assets as NewAssets;
 import funkin.assets.Paths as NewPaths;
 
@@ -17,24 +18,26 @@ class BoyfriendCharacter extends MultiAnimateAtlasCharacter
     super('bf');
   }
 
-  override public function queryAssets(type:AssetType):Array<AssetPath>
+  public static function queryAssets(type:AssetType, charId:String):Array<AssetPath>
   {
-    var results:Array<AssetPath> = super.queryAssets(type);
+    var results = MultiAnimateAtlasCharacter.queryAssets(type, charId);
 
     switch (type)
     {
       case 'IMAGE':
-        results.push(NewPaths.animateAtlas('gameplay/characters/bf/bf-fakeout').image());
+        results = results.concat(NewPaths.animateAtlas('gameplay/characters/bf/bf-fakeout').image());
       case 'JSON':
         results = results.concat(NewPaths.animateAtlas('gameplay/characters/bf/bf-fakeout').json());
       case 'SOUND':
         results.push(NewPaths.sound('gameplay/playable-characters/bf/game-over/loss-sfx-fakeout'));
+        for (i in 1...25)
+          results.push(NewPaths.sound('gameplay/characters/bf-holding-gf/sounds/jeff-gameover-$i'));
     }
 
     return results;
   }
 
-  override public function onCreate(event:ScriptEvent):Void
+  override function onCreate(event:ScriptEvent):Void
   {
     super.onCreate(event);
 
@@ -61,7 +64,7 @@ class BoyfriendCharacter extends MultiAnimateAtlasCharacter
     }
   }
 
-  override public function playAnimation(name:String, restart:Bool = false, ignoreOther:Bool = false, reversed:Bool = false):Void
+  override function playAnimation(name:String, restart:Bool = false, ignoreOther:Bool = false, reversed:Bool = false):Void
   {
     super.playAnimation(name, restart, ignoreOther, reversed);
 
@@ -73,7 +76,7 @@ class BoyfriendCharacter extends MultiAnimateAtlasCharacter
 
   function doFakeoutDeath():Void
   {
-    FunkinSound.playOnce(NewPaths.sound('gameplay/playable-characters/bf/game-over/loss-sfx-fakeout').toFlxSoundAsset(), 1.0);
+    FunkinSound.playSoundOnce(NewPaths.sound('gameplay/playable-characters/bf/game-over/loss-sfx-fakeout'), {volume: 1.0});
 
     // We don't want people to miss this.
     GameOverSubState.instance.mustNotExit = true;
@@ -86,7 +89,7 @@ class BoyfriendCharacter extends MultiAnimateAtlasCharacter
     });
   }
 
-  override public function getDeathQuote():Null<String>
+  override function getDeathQuote():Null<String>
   {
     switch (PlayState.instance?.currentStage?.getDad()?.characterId)
     {

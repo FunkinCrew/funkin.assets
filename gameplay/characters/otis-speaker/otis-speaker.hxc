@@ -5,6 +5,8 @@ import funkin.Conductor;
 import funkin.graphics.FunkinSprite;
 import funkin.audio.visualize.ABotVis;
 import funkin.graphics.shaders.AdjustColorShader;
+import funkin.assets.Assets.AssetType;
+import funkin.assets.Paths as NewPaths;
 #if FEATURE_CAMERA_EDITOR
 import funkin.ui.debug.cameraeditor.CameraEditorState;
 #end
@@ -23,26 +25,26 @@ class OtisSpeakerCharacter extends AnimateAtlasCharacter
   var pupil:FunkinSprite;
   var muzzleFlash:FlxSprite;
 
-  function queryAssets(type:AssetType):Array<AssetPath>
+  public static function queryAssets(type:AssetType, charId:String):Array<AssetPath>
   {
-    var results = super.queryAssets(type);
+    var results = AnimateAtlasCharacter.queryAssets(type, charId);
 
     switch (type)
     {
       case "IMAGE":
-        results.push(Paths.image('gameplay/characters/nene/stereo-bg'));
-        results.push(Paths.animateAtlas("gameplay/characters/nene/abot-eyes").image());
-        results.push(Paths.animateAtlas("gameplay/characters/nene/abot-system").image());
-        results.push(Paths.spritesheet('gameplay/characters/nene/abot-viz').image());
-        results.push(Paths.spritesheet('gameplay/characters/otis-speaker/otis-flashes').image());
+        results.push(NewPaths.image('gameplay/characters/nene/stereo-bg'));
+        results = results.concat(NewPaths.animateAtlas("gameplay/characters/nene/abot-eyes").image());
+        results = results.concat(NewPaths.animateAtlas("gameplay/characters/nene/abot-system").image());
+        results.push(NewPaths.image('gameplay/characters/nene/abot-viz'));
+        results.push(NewPaths.image('gameplay/characters/otis-speaker/otis-flashes'));
       case "JSON":
-        results = results.concat(Paths.animateAtlas("gameplay/characters/nene/abot-eyes").json());
-        results = results.concat(Paths.animateAtlas("gameplay/characters/nene/abot-system").json());
+        results = results.concat(NewPaths.animateAtlas("gameplay/characters/nene/abot-eyes").json());
+        results = results.concat(NewPaths.animateAtlas("gameplay/characters/nene/abot-system").json());
       case "XML":
-        results.push(Paths.spritesheet("gameplay/characters/nene/abot-viz").xml());
-        results.push(Paths.spritesheet("gameplay/characters/otis-speaker/otis-flashes").xml());
+        results.push(NewPaths.xml("gameplay/characters/nene/abot-viz"));
+        results.push(NewPaths.xml("gameplay/characters/otis-speaker/otis-flashes"));
       case "SHADER":
-        results.push(Paths.frag('ui/shaders/adjust-color'));
+        results.push(NewPaths.frag('ui/shaders/adjust-color'));
       default:
         // nothing
     }
@@ -50,7 +52,7 @@ class OtisSpeakerCharacter extends AnimateAtlasCharacter
     return results;
   }
 
-  function new()
+  public function new()
   {
     super('otis-speaker');
 
@@ -81,11 +83,11 @@ class OtisSpeakerCharacter extends AnimateAtlasCharacter
     vizAdjustColor.contrast = 0;
     vizAdjustColor.saturation = -10;
 
-    stereoBG = new FunkinSprite(0, 0, Paths.image('gameplay/characters/nene/stereo-bg'));
+    stereoBG = new FunkinSprite().loadTexture('gameplay/characters/nene/stereo-bg');
 
     eyeWhites = new FunkinSprite().makeSolidColor(160, 60);
 
-    pupil = FunkinSprite.createTextureAtlas(0, 0, "gameplay/characters/nene/abot-eyes");
+    pupil = new FunkinSprite().loadTextureAtlas("gameplay/characters/nene/abot-eyes");
     pupil.x = this.x;
     pupil.y = this.y;
     pupil.zIndex = this.zIndex - 5;
@@ -199,7 +201,7 @@ class OtisSpeakerCharacter extends AnimateAtlasCharacter
 
   var refershedLol:Bool = false;
 
-  function reset():Void
+  override function reset():Void
   {
     initTimemap();
   }
@@ -244,7 +246,7 @@ class OtisSpeakerCharacter extends AnimateAtlasCharacter
     }
   }
 
-  override public function onAdd(event:ScriptEvent):Void
+  override function onAdd(event:ScriptEvent):Void
   {
     super.onAdd(event);
 
@@ -351,7 +353,7 @@ class OtisSpeakerCharacter extends AnimateAtlasCharacter
   /**
    * Called when the chart hits a song event.
    */
-  public override function onSongEvent(scriptEvent:SongEventScriptEvent)
+  override function onSongEvent(scriptEvent:SongEventScriptEvent)
   {
     super.onSongEvent(scriptEvent);
     if (scriptEvent.eventData.eventKind == "FocusCamera")

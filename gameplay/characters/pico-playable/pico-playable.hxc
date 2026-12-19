@@ -2,6 +2,7 @@ package funkin.play.character;
 
 import flixel.effects.FlxFlicker;
 import flixel.group.FlxTypedSpriteGroup;
+import flixel.tweens.FlxEase;
 import flixel.tweens.FlxTween;
 import funkin.util.Sequence;
 import funkin.audio.FunkinSound;
@@ -19,59 +20,44 @@ import funkin.util.HapticUtil;
 //
 import funkin.assets.Assets as NewAssets;
 import funkin.assets.Paths as NewPaths;
+import funkin.assets.Assets.AssetType;
 
 class PicoPlayerBaseCharacter extends MultiAnimateAtlasCharacter
 {
-  public var CACHE_IMAGE_PATHS(get, never):Array<String>;
-
-  function get_CACHE_IMAGE_PATHS():Array<String>
+  public static function queryAssets(type:AssetType, charId:String):Array<AssetPath>
   {
-    return [
-      'gameplay/characters/nene/nene-knifetoss',
-      'gameplay/characters/pico-playable/pico-death-explosion/spritemap1',
-      'gameplay/characters/pico-playable/pico-casing'
-    ];
-  }
-
-  public var CACHE_SOUND_PATHS(get, never):Array<String>;
-
-  function get_CACHE_SOUND_PATHS():Array<String>
-  {
-    return [
-      'gameplay/characters/pico-playable/sounds/singed',
-      'gameplay/characters/pico-playable/sounds/gun-prep',
-      'gameplay/characters/pico-playable/sounds/bonk',
-      'gameplay/characters/pico-playable/sounds/shot-1',
-      'gameplay/characters/pico-playable/sounds/shot-2',
-      'gameplay/characters/pico-playable/sounds/shot-3',
-      'gameplay/characters/pico-playable/sounds/shot-4'
-    ];
-  }
-
-  override public function queryAssets(type:AssetType):Array<AssetPath>
-  {
-    var results:Array<AssetPath> = super.queryAssets(type);
+    var results = MultiAnimateAtlasCharacter.queryAssets(type, charId);
 
     switch (type)
     {
-      case 'IMAGE':
-        for (img in CACHE_IMAGE_PATHS)
-        {
-          results.push(NewPaths.image(img));
-        }
-      case 'SOUND':
-        for (snd in CACHE_SOUND_PATHS)
-        {
-          results.push(NewPaths.sound(snd));
-        }
-    }
+      case "IMAGE":
+        results.push(NewPaths.image('gameplay/characters/nene/nene-knifetoss'));
+        results.push(NewPaths.image('gameplay/characters/pico-playable/pico-casing'));
 
+      case "XML":
+        results.push(NewPaths.xml('gameplay/characters/nene/nene-knifetoss'));
+        results.push(NewPaths.xml('gameplay/characters/pico-playable/pico-casing'));
+
+      case "SOUND":
+          results.push(NewPaths.sound("gameplay/characters/pico-playable/sounds/singed"));
+          results.push(NewPaths.sound("gameplay/characters/pico-playable/sounds/gun-prep"));
+          results.push(NewPaths.sound("gameplay/characters/pico-playable/sounds/bonk"));
+          results.push(NewPaths.sound("gameplay/characters/pico-playable/sounds/shot-1"));
+          results.push(NewPaths.sound("gameplay/characters/pico-playable/sounds/shot-2"));
+          results.push(NewPaths.sound("gameplay/characters/pico-playable/sounds/shot-3"));
+          results.push(NewPaths.sound("gameplay/characters/pico-playable/sounds/shot-4"));
+          for (i in 1...10)
+            results.push(NewPaths.sound('gameplay/characters/pico-holding-nene/sounds/jeff-gameover-$i'));
+
+      default:
+        // nothing
+    }
     return results;
   }
 
   public function new(characterId:String)
   {
-    // This tells CharacterDataParser to load Pico (Playable) instead of an invalid character!
+    // This tells CharacterRegistry to load Pico (Playable) instead of an invalid character!
     if (characterId == 'UNKNOWN')
     {
       characterId = 'pico-playable';
@@ -82,7 +68,7 @@ class PicoPlayerBaseCharacter extends MultiAnimateAtlasCharacter
     ignoreExclusionPref.push('shoot');
   }
 
-  override public function onCreate(event:ScriptEvent):Void
+  override function onCreate(event:ScriptEvent):Void
   {
     super.onCreate(event);
 
@@ -91,20 +77,6 @@ class PicoPlayerBaseCharacter extends MultiAnimateAtlasCharacter
     GameOverSubState.animationSuffix = '';
 
     PauseSubState.musicSuffix = '-pico';
-
-    for (img in CACHE_IMAGE_PATHS)
-    {
-      NewAssets.cacheFlxGraphic(NewPaths.image(img));
-    }
-
-    // We don't need these sounds outside of Weekend 1.
-    if (Paths.currentLevel == 'weekend1')
-    {
-      for (snd in CACHE_SOUND_PATHS)
-      {
-        NewAssets.cacheSound(NewPaths.sound(snd, 'weekend1'));
-      }
-    }
   }
 
   var deathSpriteNene:FunkinSprite;
@@ -121,7 +93,7 @@ class PicoPlayerBaseCharacter extends MultiAnimateAtlasCharacter
       deathSpriteNene.revive();
     }
 
-    deathSpriteNene = FunkinSprite.createSparrow(0, 0, 'gameplay/characters/nene/nene-knifetoss');
+    deathSpriteNene = new FunkinSprite().loadSparrow('gameplay/characters/nene/nene-knifetoss');
     deathSpriteNene.x = gf.originalPosition.x + 120;
     deathSpriteNene.y = gf.originalPosition.y;
     deathSpriteNene.zIndex = this.zIndex - 5;
@@ -132,7 +104,7 @@ class PicoPlayerBaseCharacter extends MultiAnimateAtlasCharacter
     });
   }
 
-  override public function onNoteHit(event:HitNoteScriptEvent):Void
+  override function onNoteHit(event:HitNoteScriptEvent):Void
   {
     if (event.eventCanceled)
     {
@@ -166,7 +138,7 @@ class PicoPlayerBaseCharacter extends MultiAnimateAtlasCharacter
     }
   }
 
-  override public function onNoteMiss(event:NoteScriptEvent):Void
+  override function onNoteMiss(event:NoteScriptEvent):Void
   {
     // Override the miss note animation.
     switch (event.note.kind)
@@ -180,35 +152,27 @@ class PicoPlayerBaseCharacter extends MultiAnimateAtlasCharacter
     }
   }
 
-  override public function playAnimation(name:String, restart:Bool = false, ignoreOther:Bool = false, reversed:Bool = false):Void
+  override function playAnimation(name:String, restart:Bool = false, ignoreOther:Bool = false, reversed:Bool = false):Void
   {
     // Reset the volume of the vocals to ensure that the burps always play
     if (name == 'burpShit' || name == 'burpSmile' || name == 'burpSmileLong') PlayState.instance?.vocals?.playerVolume = 1;
 
-    if (name == 'firstDeath')
+    if (name == 'firstDeath-explosion')
     {
-      if (GameOverSubState.blueBallSuffix == '-pico-explode')
-      {
-        // Explosion death animation.
-        doExplosionDeath();
-        return;
-      }
-      else
-      {
-        // Standard death animation.
-        createDeathSprites();
-
-        GameOverSubState.instance.add(deathSpriteNene);
-        deathSpriteNene.animation.play('throw');
-      }
+      // Explosion death animation.
+      doExplosionDeath();
     }
-    else if (name == 'deathConfirm')
+    else if (name == 'firstDeath')
     {
-      if (GameOverSubState.blueBallSuffix == '-pico-explode')
-      {
-        doExplosionConfirm();
-        return;
-      }
+      // Standard death animation.
+      createDeathSprites();
+
+      GameOverSubState.instance.add(deathSpriteNene);
+      deathSpriteNene.animation.play('throw');
+    }
+    else if (name == 'deathConfirm-explosion')
+    {
+      doExplosionConfirm();
     }
 
     super.playAnimation(name, restart, ignoreOther, reversed);
@@ -234,7 +198,7 @@ class PicoPlayerBaseCharacter extends MultiAnimateAtlasCharacter
     }
   }
 
-  override public function onPause(event:PauseScriptEvent):Void
+  override function onPause(event:PauseScriptEvent):Void
   {
     super.onPause(event);
 
@@ -245,7 +209,7 @@ class PicoPlayerBaseCharacter extends MultiAnimateAtlasCharacter
     }
   }
 
-  override public function onResume(event:ScriptEvent):Void
+  override function onResume(event:ScriptEvent):Void
   {
     super.onResume(event);
 
@@ -255,7 +219,7 @@ class PicoPlayerBaseCharacter extends MultiAnimateAtlasCharacter
     }
   }
 
-  override public function getDeathCameraOffsets():Array<Float>
+  override function getDeathCameraOffsets():Array<Float>
   {
     var result = super.getDeathCameraOffsets();
 
@@ -277,16 +241,14 @@ class PicoPlayerBaseCharacter extends MultiAnimateAtlasCharacter
     // Suffixed death sound will already play.
     GameOverSubState.instance.resetCameraZoom();
 
-    // Move the camera up.
-    GameOverSubState.instance.cameraFollowPoint.y -= 100;
-
     HapticUtil.vibrate(0, 0.5);
 
     // Death by Darnell's can.
     var deathSequenceEvents:Array<SequenceEvent> = [
       {
         time: 1.85,
-        callback: () -> {
+        callback: () ->
+        {
           // Pico falls on his knees.
           HapticUtil.vibrate(0, 0.1, 0.1, 1);
         }
@@ -308,8 +270,15 @@ class PicoPlayerBaseCharacter extends MultiAnimateAtlasCharacter
     // Start the (standard) death music, 3.5 seconds after the explosion starts,
     // not when the explosion sound finishes or when the loop starts.
     GameOverSubState.instance.startDeathMusic(1.0, false);
-    singed = FunkinSound.load(NewPaths.sound('gameplay/characters/pico-playable/sounds/singed').toFlxSoundAsset(), true, false, true);
-    // singed.fadeIn(0.5, 0.3, 1.0);
+    singed = FunkinSound.loadSound(NewPaths.sound('gameplay/characters/pico-playable/sounds/singed'), {volume: 0, looped: true, autoDestroy: false, autoPlay: true});
+
+    // Use FlxTween here instead of fadeIn.
+    // The linear fade doesn't sound quite right with the music.
+    FlxTween.tween(singed, {
+      volume: 1.0
+    }, 12, {
+      ease: FlxEase.cubeIn
+    });
   }
 
   function doExplosionConfirm():Void
@@ -324,7 +293,7 @@ class PicoPlayerBaseCharacter extends MultiAnimateAtlasCharacter
     deathSequence = null;
   }
 
-  override public function onSongRetry(event:ScriptEvent):Void
+  override function onSongRetry(event:ScriptEvent):Void
   {
     super.onSongRetry(event);
 
@@ -339,19 +308,7 @@ class PicoPlayerBaseCharacter extends MultiAnimateAtlasCharacter
     PauseSubState.musicSuffix = '-pico';
   }
 
-  override function checkRenderTexture():Bool
-  {
-    // Pico's `shootMISS` animation uses an overlay blend, which renders as a shader on some devices
-    // We enable render texture here on devices that don't support KHR_blend_equation_advanced to save on performance
-    if (!FunkinCamera.hasKhronosExtension && animation.curAnim.name == 'shootMISS')
-    {
-      return true;
-    }
-
-    return super.checkRenderTexture();
-  }
-
-  function onAnimationFrame(name:String, frameNumber:Int, frameIndex:Int)
+  override function onAnimationFrame(name:String, frameNumber:Int, frameIndex:Int)
   {
     super.onAnimationFrame(name, frameNumber, frameIndex);
 
@@ -373,6 +330,11 @@ class PicoPlayerBaseCharacter extends MultiAnimateAtlasCharacter
       // doesn't check this in gameover substate !
       // also no animation suffix 🤔
       GameOverSubState.instance.boyfriend.playAnimation('deathLoop');
+    }
+
+    if (name == 'firstDeath-explosion' && frameNumber == this.animation.curAnim.numFrames - 1)
+    {
+      GameOverSubState.instance.boyfriend.playAnimation('deathLoop-explosion');
     }
 
     if (name == 'cock' && frameNumber == 3)
@@ -407,8 +369,9 @@ class PicoPlayerBaseCharacter extends MultiAnimateAtlasCharacter
       casingGroup = new FlxTypedSpriteGroup();
       casingGroup.x = this.x + 250;
       casingGroup.y = this.y + 100;
-      casingGroup.zIndex = 1000;
+      casingGroup.zIndex = this.zIndex - 1;
       addToStage(casingGroup);
+      if (!this.debug) currentStage.refresh();
     }
 
     var casing:CasingSprite = new CasingSprite(0, 0);
@@ -453,7 +416,7 @@ class PicoPlayerBaseCharacter extends MultiAnimateAtlasCharacter
 
     addToStage(picoFade);
 
-    FunkinSound.playOnce(NewPaths.sound('gameplay/characters/pico-playable/sounds/gun-prep').toFlxSoundAsset(), 1.0);
+    FunkinSound.playSoundOnce(NewPaths.sound('gameplay/characters/pico-playable/sounds/gun-prep'), {volume: 1.0});
   }
 
   /**
@@ -462,7 +425,7 @@ class PicoPlayerBaseCharacter extends MultiAnimateAtlasCharacter
   function playFireGunAnim():Void
   {
     this.playAnimation('shoot', true, true);
-    FunkinSound.playOnce(NewPaths.soundRandom('gameplay/characters/pico-playable/sounds/shot-', 1, 4).toFlxSoundAsset());
+    FunkinSound.playSoundOnce(NewPaths.soundRandom('gameplay/characters/pico-playable/sounds/shot-', 1, 4));
   }
 
   /**
@@ -472,7 +435,7 @@ class PicoPlayerBaseCharacter extends MultiAnimateAtlasCharacter
   {
     this.playAnimation('shootMISS', true, true);
     // Donk.
-    FunkinSound.playOnce(NewPaths.sound('gameplay/characters/pico-playable/sounds/bonk').toFlxSoundAsset(), 1.0);
+    FunkinSound.playSoundOnce(NewPaths.sound('gameplay/characters/pico-playable/sounds/bonk'), {volume: 1.0});
   }
 
   function addToStage(sprite:FunkinSprite):Void
@@ -492,7 +455,7 @@ class PicoPlayerBaseCharacter extends MultiAnimateAtlasCharacter
     }
   }
 
-  override public function getDeathQuote():Null<String>
+  override function getDeathQuote():Null<String>
   {
     switch (PlayState.instance?.currentStage?.getDad()?.characterId)
     {

@@ -5,14 +5,14 @@ class DarkenColorShader extends FlxRuntimeShader
   // ARGB = FlxColor
   public var color:Int = 0xFFFFFFFF;
 
-  function new(color:Int = 0xFFFFFFFF)
+  public function new(color:Int = 0xFFFFFFFF)
   {
     var fragText:String = Assets.getText(Paths.frag('ui/shaders/darken-color'));
     super(fragText);
     setColor(color);
   }
 
-  function setColor(value:Int):Void
+  public function setColor(value:Int):Void
   {
     this.color = value;
 

@@ -16,7 +16,6 @@
   "stickerPack": "standard-pico",
   "freeplayDJ": {
     "assetPath": "ui/freeplay/dj/pico/freeplay-pico",
-    "scriptClass": "funkin.ui.freeplay.dj.PicoFreeplayDJ",
     "text1": "PICO",
     "text2": "GOD DAMN HE DOWN ON THE NUT",
     "text3": "ZEBOIM DAMN IMA NUT",
@@ -79,19 +78,20 @@
     "position": 3,
     "assetPath": "ui/character-select/characters/pico",
     "gf": {
-      "assetPath": "ui/character-select/characters/nene",
-      "animInfoPath": "ui/character-select/characters/nene",
-      "visualizer": true
+      "characterData": {
+        "assetPath": "ui/character-select/characters/nene",
+        "scriptClass": "funkin.ui.charSelect.characters.NeneCharacterSelect"
+      }
     }
   },
   "results": {
     "music": {
-      "PERFECT_GOLD": "gameplay/playable-characters/pico/results/music/results-perfect/results-perfect",
-      "PERFECT": "gameplay/playable-characters/pico/results/music/results-perfect/results-perfect",
-      "EXCELLENT": "gameplay/playable-characters/pico/results/music/results-excellent/results-excellent",
-      "GREAT": "gameplay/playable-characters/pico/results/music/results-normal/results-normal",
-      "GOOD": "gameplay/playable-characters/pico/results/music/results-normal/results-normal",
-      "SHIT": "gameplay/playable-characters/pico/results/music/results-shit/results-shit"
+      "PERFECT_GOLD": "gameplay/playable-characters/pico/results/music/results-perfect",
+      "PERFECT": "gameplay/playable-characters/pico/results/music/results-perfect",
+      "EXCELLENT": "gameplay/playable-characters/pico/results/music/results-excellent",
+      "GREAT": "gameplay/playable-characters/pico/results/music/results-normal",
+      "GOOD": "gameplay/playable-characters/pico/results/music/results-normal",
+      "SHIT": "gameplay/playable-characters/pico/results/music/results-shit"
     },
     "perfectGold": [
       {
@@ -142,6 +142,7 @@
     "good": [
       {
         "renderType": "animateatlas",
+        "assetPath": "gameplay/playable-characters/pico/results/graphics/results-good",
         "scriptClass": "PicoGoodResults",
         "zIndex": 500,
         "scale": 1.25,
@@ -152,6 +153,7 @@
       {
         "renderType": "animateatlas",
         "assetPath": "gameplay/playable-characters/pico/results/graphics/results-shit",
+        "scriptClass": "PicoLossResults",
         "zIndex": 500,
         "offsets": [-50, 60],
         "loopFrame": 0
