@@ -18,9 +18,9 @@ class TankmanBloodyCharacter extends MultiAnimateAtlasCharacter
     super('tankman-bloody');
   }
 
-  function queryAssets(type:AssetType):Array<AssetPath>
+  public static function queryAssets(type:AssetType, entryId:String, ?params:CharacterEntryParams):Array<AssetPath>
   {
-    var results:Array<AssetPath> = super.queryAssets(type);
+    var results:Array<AssetPath> = MultiAnimateAtlasCharacter.queryAssets(type, entryId, params);
 
     switch (type)
     {
@@ -29,14 +29,6 @@ class TankmanBloodyCharacter extends MultiAnimateAtlasCharacter
     }
 
     return results;
-  }
-
-  override function onCreate(event:ScriptEvent):Void
-  {
-    super.onCreate(event);
-
-    // Precache the ending cutscene sound.
-    NewAssets.cacheSound(NewPaths.sound('gameplay/songs/stress/pico/sounds/end-cutscene'));
   }
 
   var isBloody:Bool = false;
