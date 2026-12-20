@@ -81,6 +81,8 @@
                     <number-stepper id="inputPreviewLength" pos="15" step="0.1" precision="3" min="0.1" width="100%" tooltip="How long the Freeplay preview plays, in seconds." />
                     <spacer />
                     <button allowFocus="false" id="buttonPreviewToSelection" text="To selection" width="100%" tooltip="Set the preview start and length to the stretch selected with Tab." />
+                    <spacer />
+                    <button allowFocus="false" id="buttonViewPreview" text="View preview" width="100%" tooltip="Show the current preview in the chart." />
                 </grid>
             </frame>
             <frame text="Alt Instrumentals" width="100%" id="frameAltInstrumentals">
