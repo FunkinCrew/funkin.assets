@@ -17,7 +17,9 @@
     "noteStyle": "funkin",
     "ratings": { "easy": 4, "normal": 4, "hard": 7 },
     "stickerPack": "bonus-weekend1",
-    "album": "volume3"
+    "album": "volume3",
+    "previewStart": 0.173910329692474,
+    "previewEnd": 0.30434511500535
   },
   "generatedBy": "Friday Night Funkin' - v0.8.1",
   "timeChanges": [{ "t": 0, "b": 0, "bpm": 180, "bt": [4, 4, 4, 4] }]

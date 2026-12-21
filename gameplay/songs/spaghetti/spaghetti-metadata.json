@@ -18,7 +18,9 @@
     "stage": "sserafim",
     "noteStyle": "funkin",
     "ratings": { "easy": 3, "normal": 3, "hard": 5 },
-    "album": "spaghetti"
+    "album": "spaghetti",
+    "previewStart": 0.223197038510423,
+    "previewEnd": 0.322398282655309
   },
   "generatedBy": "Friday Night Funkin' - v0.8.1",
   "timeChanges": [{ "t": 0, "b": 0, "bpm": 111.5, "bt": [4, 4, 4, 4] }]

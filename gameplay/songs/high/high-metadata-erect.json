@@ -17,7 +17,9 @@
     "stage": "limoRideErect",
     "noteStyle": "funkin",
     "ratings": { "erect": 6, "nightmare": 6 },
-    "album": "volume3"
+    "album": "volume3",
+    "previewStart": 0.181818184445384,
+    "previewEnd": 0.327272732001691
   },
   "generatedBy": "Friday Night Funkin' - v0.8.1",
   "timeChanges": [{ "t": 0, "b": 0, "bpm": 125, "bt": [4, 4, 4, 4] }]

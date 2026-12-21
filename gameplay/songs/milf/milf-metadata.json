@@ -18,7 +18,9 @@
     "stage": "limoRide",
     "noteStyle": "funkin",
     "ratings": { "easy": 1, "normal": 3, "hard": 5 },
-    "album": "volume1"
+    "album": "volume1",
+    "previewStart": 0.106889666110276,
+    "previewEnd": 0.277922752197174
   },
   "generatedBy": "Friday Night Funkin' - v0.8.1",
   "timeChanges": [{ "t": 0, "b": 0, "bpm": 180, "bt": [4, 4, 4, 4] }]

@@ -18,7 +18,9 @@
     "stage": "mainStage",
     "noteStyle": "funkin",
     "ratings": { "easy": 1, "normal": 1, "hard": 1 },
-    "album": "volume1"
+    "album": "volume1",
+    "previewStart": 0.23529412204694,
+    "previewEnd": 0.470588244093881
   },
   "generatedBy": "Friday Night Funkin' - v0.8.1",
   "timeChanges": [{ "t": 0, "b": 0, "bpm": 100, "bt": [4, 4, 4, 4] }]

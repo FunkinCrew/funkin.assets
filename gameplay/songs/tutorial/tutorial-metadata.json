@@ -18,7 +18,9 @@
     "noteStyle": "funkin",
     "stickerPack": "bonus-tutorial",
     "ratings": { "easy": 1, "normal": 1, "hard": 1 },
-    "album": "volume1"
+    "album": "volume1",
+    "previewStart": 0.285714298689447,
+    "previewEnd": 0.571428597378894
   },
   "generatedBy": "Friday Night Funkin' - v0.8.1",
   "timeChanges": [{ "t": 0, "b": 0, "bpm": 100, "bt": [4, 4, 4, 4] }]

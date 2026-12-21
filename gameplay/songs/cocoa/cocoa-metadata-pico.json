@@ -17,7 +17,9 @@
     "stage": "mallXmasErect",
     "noteStyle": "funkin",
     "ratings": { "easy": 2, "normal": 4, "hard": 5 },
-    "album": "expansion2"
+    "album": "expansion2",
+    "previewStart": 0.15649516046867,
+    "previewEnd": 0.312990320937341
   },
   "generatedBy": "Friday Night Funkin' - v0.8.1",
   "timeChanges": [{ "t": 0, "b": 0, "bpm": 100, "bt": [4, 4, 4, 4] }]

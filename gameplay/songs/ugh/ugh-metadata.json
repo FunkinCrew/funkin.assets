@@ -18,7 +18,9 @@
     "stage": "tankmanBattlefield",
     "noteStyle": "funkin",
     "ratings": { "easy": 1, "normal": 4, "hard": 5 },
-    "album": "volume2"
+    "album": "volume2",
+    "previewStart": 0.277081266347975,
+    "previewEnd": 0.415621899521963
   },
   "generatedBy": "Friday Night Funkin' - v0.8.1",
   "timeChanges": [{ "t": 0, "b": 0, "bpm": 160, "bt": [4, 4, 4, 4] }]

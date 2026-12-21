@@ -17,7 +17,9 @@
     "stage": "schoolErect",
     "noteStyle": "pixel",
     "ratings": { "erect": 5, "nightmare": 6 },
-    "album": "volume3"
+    "album": "volume3",
+    "previewStart": 0.150943384637921,
+    "previewEnd": 0.301886769275841
   },
   "generatedBy": "Friday Night Funkin' - v0.8.1",
   "timeChanges": [{ "t": 0, "b": 0, "bpm": 128, "bt": [4, 4, 4, 4] }]

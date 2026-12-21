@@ -17,7 +17,9 @@
     "stage": "mainStageErect",
     "noteStyle": "funkin",
     "ratings": { "erect": 8, "nightmare": 8 },
-    "album": "volume3"
+    "album": "volume3",
+    "previewStart": 0.151662310393214,
+    "previewEnd": 0.303317116837569
   },
   "generatedBy": "Friday Night Funkin' - v0.8.1",
   "timeChanges": [{ "t": 0, "b": 0, "bpm": 190, "bt": [4, 4, 4, 4] }]

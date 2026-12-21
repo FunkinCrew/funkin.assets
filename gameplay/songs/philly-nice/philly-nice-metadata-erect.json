@@ -17,7 +17,9 @@
     "stage": "phillyTrainErect",
     "noteStyle": "funkin",
     "ratings": { "erect": 7, "nightmare": 7 },
-    "album": "volume3"
+    "album": "volume3",
+    "previewStart": 0.0952343775228494,
+    "previewEnd": 0.190477435601484
   },
   "generatedBy": "Friday Night Funkin' - v0.8.1",
   "timeChanges": [{ "t": 0, "b": 0, "bpm": 175, "bt": [4, 4, 4, 4] }]

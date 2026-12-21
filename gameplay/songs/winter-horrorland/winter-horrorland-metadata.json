@@ -18,7 +18,9 @@
     "stage": "mallEvil",
     "noteStyle": "funkin",
     "ratings": { "easy": 1, "normal": 2, "hard": 3 },
-    "album": "volume2"
+    "album": "volume2",
+    "previewStart": 0.250003416135191,
+    "previewEnd": 0.34090895846934
   },
   "generatedBy": "Friday Night Funkin' - v0.8.1",
   "timeChanges": [{ "t": 0, "b": 0, "bpm": 159, "bt": [4, 4, 4, 4] }]

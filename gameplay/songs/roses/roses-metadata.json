@@ -3,9 +3,7 @@
   "songName": "Roses",
   "artist": "Kawai Sprite",
   "charter": "ninjamuffin99 + MtH + Spazkid",
-  "offsets": {
-    "altInstrumentals": { "pico": 8.0 }
-  },
+  "offsets": { "altInstrumentals": { "pico": 8.0 } },
   "playData": {
     "songVariations": ["erect", "pico"],
     "difficulties": ["easy", "normal", "hard"],
@@ -20,7 +18,9 @@
     "stage": "school",
     "noteStyle": "pixel",
     "ratings": { "easy": 2, "normal": 3, "hard": 4 },
-    "album": "volume2"
+    "album": "volume2",
+    "previewStart": 0.173913043478261,
+    "previewEnd": 0.347826086956522
   },
   "generatedBy": "Friday Night Funkin' - v0.8.1",
   "timeChanges": [{ "t": 0, "b": 0, "bpm": 120, "bt": [4, 4, 4, 4] }]

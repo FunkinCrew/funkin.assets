@@ -18,7 +18,9 @@
     "stage": "schoolEvil",
     "noteStyle": "pixel",
     "ratings": { "easy": 1, "normal": 2, "hard": 3 },
-    "album": "volume2"
+    "album": "volume2",
+    "previewStart": 0.0975584262605845,
+    "previewEnd": 0.292684933252437
   },
   "generatedBy": "Friday Night Funkin' - v0.8.1",
   "timeChanges": [{ "t": 0, "b": 0, "bpm": 190, "bt": [4, 4, 4, 4] }]
