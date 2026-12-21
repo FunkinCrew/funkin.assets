@@ -10,8 +10,13 @@
     "id": "bf-pixel",
     "isPixel": true
   },
+  "pause": {
+    "musicSuffix": "-pixel"
+  },
   "death": {
-    "cameraOffsets": [0, 0]
+    "cameraOffsets": [0, 0],
+    "musicSuffix": "-pixel",
+    "blueBallSuffix": "-pixel"
   },
   "variation": {
     "parent": "bf",

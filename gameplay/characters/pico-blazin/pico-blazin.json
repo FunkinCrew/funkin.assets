@@ -8,10 +8,15 @@
   "flipX": true,
   "renderType": "animateatlas",
   "singTime": 999.0,
+  "pause": {
+    "musicSuffix": "-pico"
+  },
   "death": {
     "preTransitionDelay": 0.125,
     "cameraOffsets": [1100, 1280],
-    "cameraZoom": 0.8
+    "cameraZoom": 0.8,
+    "musicSuffix": "-pico",
+    "blueBallSuffix": "-pico-gutpunch"
   },
   "offsets": [611, 652],
   "atlasSettings": {
