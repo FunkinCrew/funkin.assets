@@ -1,0 +1,20 @@
+import funkin.ui.quickpanel.PanelEntry;
+
+/**
+ * The Mod Menu entry in the Quick Panel.
+ */
+class ModMenuEntry extends PanelEntry
+{
+  public function new()
+  {
+    super('mods');
+  }
+
+  #if !FEATURE_POLYMOD_MODS
+  override public function isDisabled():Bool
+  {
+   return true;
+  }
+  #end
+  
+}
