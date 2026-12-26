@@ -13,7 +13,7 @@
     <label text="Fallback Note Style ID"/>
     <textfield id="noteStyleFallback" width="100%" placeholder="Optional"/>
 
-    <label text="Leave empty to use the default fallback."style="color: #888888;"/>
+    <label text="Leave empty to use the default fallback." style="color: #888888;"/>
 
     <label id="noteStyleError" style="color: #E06060;"/>
 
