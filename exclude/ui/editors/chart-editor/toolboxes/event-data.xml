@@ -21,7 +21,7 @@
 		</grid>
 		<frame id="toolboxEventsDataFrame" text="Event Data" width="100%">
 			<scrollview id="toolboxEventsDataScroll" width="100%" height="240">
-				<vbox id="toolboxEventsDataBox"/>
+				<vbox id="toolboxEventsDataBox" width="330"/>
 			</scrollview>
 		</frame>
 	</vbox>
