@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<dialog title="New Note Style" width="400">
+  <vbox width="100%" style="spacing: 8px;">
+    <label text="Note Style ID"/>
+    <textfield id="noteStyleId" width="100%" placeholder="my-notestyle"/>
+
+    <label text="Name"/>
+    <textfield id="noteStyleName" width="100%" placeholder="My NoteStyle"/>
+
+    <label text="Author"/>
+    <textfield id="noteStyleAuthor" width="100%"/>
+
+    <label text="Fallback Note Style ID"/>
+    <textfield id="noteStyleFallback" width="100%" placeholder="Optional"/>
+
+    <label text="Leave empty to use the default fallback."style="color: #888888;"/>
+
+    <label id="noteStyleError" style="color: #E06060;"/>
+
+    <hbox width="100%" style="spacing: 8px;">
+      <spacer width="100%"/>
+      <button id="noteStyleCancel" text="Cancel"/>
+      <button id="noteStyleCreate" text="Create"/>
+    </hbox>
+  </vbox>
+</dialog>
