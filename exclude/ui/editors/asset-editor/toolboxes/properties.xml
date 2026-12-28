@@ -136,8 +136,8 @@
                         </hbox>
                         <hbox width="100%">
                             <label text="Workspace X/Y" width="110" verticalAlign="center" />
-                            <number-stepper id="metaWorkspaceX" pos="0" step="1" min="-99999" max="99999" width="50%" tooltip="Where the character is in the workspace. Not saved. Locked while the character is on a stage." />
-                            <number-stepper id="metaWorkspaceY" pos="0" step="1" min="-99999" max="99999" width="50%" tooltip="Where the character is in the workspace. Not saved. Locked while the character is on a stage." />
+                            <number-stepper id="metaWorkspaceX" pos="0" step="1" min="-99999" max="99999" width="50%" tooltip="Where the character is in the workspace. Not saved." />
+                            <number-stepper id="metaWorkspaceY" pos="0" step="1" min="-99999" max="99999" width="50%" tooltip="Where the character is in the workspace. Not saved." />
                         </hbox>
                         <hbox width="100%">
                             <label text="Camera offsets" width="110" verticalAlign="center" />
