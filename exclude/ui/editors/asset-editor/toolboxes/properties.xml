@@ -250,6 +250,49 @@
                         </vbox>
                     </vbox>
                 </scrollview>
+
+                <!-- NOTE STYLE -->
+                <scrollview text="Note Style" width="100%" height="100%" contentWidth="100%">
+                    <vbox id="noteStylePanel" width="100%" style="spacing: 6px; padding: 4px;">
+                        <hbox width="100%">
+                            <label text="Enabled" width="110" verticalAlign="center" />
+                            <checkbox id="noteStyleEnabled" text="Enable custom note style" />
+                        </hbox>
+                        <hbox width="100%">
+                            <label text="Offset type" width="110" verticalAlign="center" />
+                            <dropdown id="noteStyleOffsetType" width="100%">
+                                <data />
+                            </dropdown>
+                        </hbox>
+                        <hbox width="100%">
+                            <label text="Offsets" width="110" verticalAlign="center" />
+                            <number-stepper id="noteStyleOffsetX" pos="0" step="1" min="-9999" max="9999" width="50%" />
+                            <number-stepper id="noteStyleOffsetY" pos="0" step="1" min="-9999" max="9999" width="50%" />
+                        </hbox>
+                        <hbox width="100%">
+                            <label text="Scale" width="110" verticalAlign="center" />
+                            <number-stepper id="noteStyleScale" pos="1" step="0.05" precision="2" min="0.05" max="20" width="100%" />
+                        </hbox>
+                        <hbox width="100%">
+                            <label text="Alpha" width="110" verticalAlign="center" />
+                            <number-stepper id="noteStyleAlpha" pos="1" step="0.05" precision="2" min="0" max="1" width="100%" />
+                        </hbox>
+                        <hbox width="100%">
+                            <label text="Blend" width="110" verticalAlign="center" />
+                            <dropdown id="noteStyleBlend" width="100%">
+                                <data />
+                            </dropdown>
+                        </hbox>
+                        <hbox width="100%">
+                            <label text="Reference" width="110" verticalAlign="center" />
+                            <checkbox id="noteStyleReferenceVisible" text="Show reference" />
+                        </hbox>
+                        <vbox id="noteStyleSplashSettings" width="100%" style="spacing: 6px;" />
+                        <label text="JSON" width="100%" style="color: #888888;" />
+                        <textarea id="noteStyleJson" width="100%" height="120" />
+                        <label id="noteStyleStatus" text="" width="100%" style="color: #888888;" />
+                    </vbox>
+                </scrollview>
             </tabview>
         </vbox>
     </vbox>
