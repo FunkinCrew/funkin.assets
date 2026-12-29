@@ -6,7 +6,7 @@
 				<vbox width="100%" style="spacing: 6px;">
 					<link id="welcomeNewCharacter" width="100%" text="New Character" tooltip="Make a character from a texture atlas or spritesheet." />
 					<link id="welcomeNewStage" width="100%" text="New Stage" tooltip="Make an empty stage to build on." />
-					<link id="welcomeNewNoteStyle" width="100%" text="New NoteStyle" tooltip="Create a new NoteStyle." />
+					<link id="welcomeNewNoteStyle" width="100%" text="New NoteStyle" tooltip="Make a NoteStyle from textures." />
 					<spacer height="12" />
 					<link id="welcomeStartEmpty" width="100%" text="Start Empty" tooltip="Start with a blank workspace." />
 				</vbox>
@@ -15,7 +15,7 @@
 				<vbox width="100%" style="spacing: 6px;">
 					<link id="welcomeOpenCharacter" width="100%" text="Open Character..." tooltip="Open a .fnfchar, or a character JSON saved from the editor with its textures beside it." />
 					<link id="welcomeOpenStage" width="100%" text="Open Stage..." tooltip="Open a .fnfs or a stage JSON. Textures inside or beside it are used, or the game's if they aren't there." />
-					<link id="welcomeOpenNoteStyle" width="100%" text="Open NoteStyle..." tooltip="Open a NoteStyle JSON file." />
+					<link id="welcomeOpenNoteStyle" width="100%" text="Open NoteStyle..." tooltip="Open a .fnfn or a NoteStyle JSON file saved from editor with its textures beside it." />
 					<link id="welcomeRestoreBackup" width="100%" text="Restore Backup" tooltip="Open the characters and stages from the latest auto-save." hidden="true" />
 				</vbox>
 			</card>
