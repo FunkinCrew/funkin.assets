@@ -20,26 +20,20 @@
     <menu-item id="menubarItemNewCharacter" text="New Character" />
     <menu-item id="menubarItemNewStage" text="New Stage" />
     <menu-item id="menubarItemNewNoteStyle" text="New NoteStyle" />
-
     <menu-separator />
-
     <menu-item id="menubarItemOpenCharacter" text="Open Character..." />
     <menu-item id="menubarItemOpenStage" text="Open Stage..." />
     <menu-item id="menubarItemOpenNoteStyle" text="Open NoteStyle..." />
 
     <menu id="menubarOpenRecent" text="Open Recent" />
     <menu-item id="menubarItemOpenBackups" text="Open Backups Folder" tooltip="Show the folder auto-saves and crash backups are written to." />
-
     <menu-separator />
-
     <menu-item id="menubarItemSave" text="Save" shortcutText="Ctrl+S" />
     <menu text="Save As">
       <menu-item id="menubarItemSaveAs" text="File" shortcutText="Ctrl+Shift+S" tooltip="Save the selected object as one .fnfchar or .fnfs file." />
       <menu-item id="menubarItemSaveAsFolder" text="Folder" tooltip="Save the selected object as a JSON, with its textures beside it, in a folder." />
     </menu>
-
     <menu-separator />
-
     <menu-item id="menubarItemPreferences" text="Preferences" />
     <menu-separator />
     <menu-item id="menubarItemExit" text="Exit" shortcutText="Ctrl+Q" />
